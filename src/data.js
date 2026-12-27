@@ -1,5 +1,5 @@
 /* ===================== T-oes（ティー・オーズ）なかよし食堂 オーダーシステム ===================== */
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const NOTES = /*NOTES*/[];
 /* ---------- アイコン（すべて自作SVG） ---------- */
 const P = {
@@ -60,6 +60,10 @@ const P = {
   store:'<path d="M3 9l2-5h14l2 5M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8M10 21v-5h4v5"/>',
   full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
   unfull:'<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',
+  hash:'<path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/>',
+  ticket:'<path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  furi:'<path d="M5 20V11h6v9M8 11V8M14 6h6M17 6v3M14 13c2 0 4 1 4 3s-2 4-4 4"/><path d="M5 4h6"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
 };
 const IC = new Proxy({}, {get:(o, k) => (cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[k] || P.info}</svg>`});

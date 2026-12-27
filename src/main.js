@@ -13,6 +13,7 @@ function route(){
   else if (ROUTE.page === 'k' && ROUTE.store) startKitchen(ROUTE.store);
   else if (ROUTE.page === 'l' && ROUTE.store) startList(ROUTE.store);
   else if (ROUTE.page === 'a' && ROUTE.store) startAdmin(ROUTE.store);
+  else if (ROUTE.page === 'w' && ROUTE.store) startWait(ROUTE.store);
   else { ROUTE.page = ''; homeDraw(); }
 }
 function homeDraw(){
@@ -25,6 +26,7 @@ function homeDraw(){
       <div class="hcard m"><div class="hci">${IC.phone()}</div><b>モバイルオーダー</b><small>お客さまのスマートフォン（タブレットのQRコードからも開けます）</small><div class="hsel"><span>テーブル</span><input id="h_t2" inputmode="numeric" maxlength="2" value="${esc(tb)}"><button class="btn main" data-h="m">${IC.next()}開く</button></div></div>
       <button class="hcard k" data-h="k"><div class="hci">${IC.chef()}</div><b>オーダー受付（厨房）</b><small>届いた注文を確認して、調理・お届け</small></button>
       <button class="hcard l" data-h="l"><div class="hci">${IC.table()}</div><b>注文一覧</b><small>テーブルの状況と、本日の注文</small></button>
+      <button class="hcard w" data-h="w"><div class="hci">${IC.ticket()}</div><b>受付機（順番待ち）</b><small>入口に置いて、番号札を発行</small></button>
       <button class="hcard a" data-h="a"><div class="hci">${IC.gear()}</div><b>メニュー・設定</b><small>メニューの登録、お店の設定、端末をつなぐ</small></button>
     </div><p class="hnote">${IC.yen()}お会計は「なかよしレジ」で行います。タブレットまたはスマートフォンで「お会計」を押し、表示されたお会計番号をレジに入力してください</p></div>`;
 }

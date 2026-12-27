@@ -32,7 +32,8 @@ const SFX = {
 };
 function say(t){
   if (!SET.voice || !window.speechSynthesis) return;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ja-JP'; u.rate = 1.02; u.volume = SET.vol / 100; const v = speechSynthesis.getVoices().find(v => /ja/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch(e){}
+  let lang = 'ja-JP'; if (typeof langOn === 'function' && langOn() && LANG === 'en'){ const e = tr(t); if (e){ t = e; lang = 'en-US'; } }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = lang; u.rate = 1.02; u.volume = SET.vol / 100; const v = speechSynthesis.getVoices().find(v => lang === 'en-US' ? /^en/i.test(v.lang) : /ja/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch(e){}
 }
 /* ---------- QRコード ---------- */
 function qrSVG(text){

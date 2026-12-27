@@ -244,6 +244,80 @@ button{font-family:inherit;cursor:pointer;color:inherit}input,select,textarea{fo
 
 #fsbtn{position:fixed;left:10px;bottom:12px;z-index:150;width:42px;height:42px;border-radius:50%;border:0;background:rgba(40,44,56,.18);color:#fff;display:grid;place-items:center;opacity:.55;transition:opacity .2s}#fsbtn:hover,#fsbtn:active{opacity:1}#fsbtn .ic{width:20px;height:20px}
 body.pg-t #fsbtn{bottom:96px}body.pg-m #fsbtn{bottom:calc(76px + env(safe-area-inset-bottom));left:26px;background:rgba(40,44,56,.14)}
+/* ===================== v1.2.0 ===================== */
+ruby rt{font-size:.5em;font-weight:700;opacity:.85}
+.tbtn.sq{padding:4px 8px;flex-direction:column;gap:0;font-size:11px;min-width:64px}.tbtn.sq .ic{width:20px;height:20px}.tbtn.on{background:#fff;color:var(--t1)}
+.planchip{flex:1;display:flex;align-items:center;gap:8px;background:#fff;color:var(--t4);border-radius:20px;padding:6px 14px;font-weight:900}.planchip b{margin-left:auto;color:#e8402a;font-size:18px}
+.lobar{display:flex;align-items:center;gap:8px;font-weight:900;border-radius:12px;padding:6px 14px;flex:1}.lobar.soon{background:#fff1c2;color:#8a5a00}.lobar.closed{background:#ffe1dc;color:#b02a16}
+.mob .lobar{border-radius:0;flex:none;font-size:13px}
+.planbtn{margin-left:auto;border:0;background:var(--t1);color:#fff;border-radius:20px;padding:6px 14px;font-weight:900;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.planb{position:absolute;left:8px;bottom:8px;background:#16a35a;color:#fff;font-weight:900;font-size:13px;border-radius:10px;padding:2px 10px;z-index:2}
+.nob{position:absolute;right:8px;bottom:8px;background:rgba(36,50,74,.78);color:#fff;font-weight:900;font-size:12px;border-radius:8px;padding:2px 8px}
+.setb{font-style:normal;margin-left:8px;font-size:14px;background:var(--t1);color:#fff;border-radius:8px;padding:2px 8px;vertical-align:middle}.idlg.mob .setb{background:var(--m1)}
+.setb2{position:absolute;right:8px;top:8px;z-index:2;background:#5b3fd6;color:#fff;font-weight:900;font-size:12px;border-radius:12px;padding:3px 10px}
+.setstep{display:flex;align-items:center;justify-content:center;gap:4px;margin:12px 0 4px}.setstep span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#eef0f4;color:#888}.setstep span.on{background:var(--t1);color:#fff}.setstep span.ok{background:#16a35a;color:#fff}.setstep span .ic{width:18px;height:18px}.setstep i{width:24px;height:3px;background:#e2e4ea;border-radius:2px}
+.idlg.mob .setstep span.on{background:var(--m1)}
+.setq{text-align:center;font-weight:900!important;color:#3a3f4a!important}
+.setsum{background:#f7f8fa;border-radius:14px;padding:12px 14px;margin-top:12px}.setsum h3{margin:0 0 6px;display:flex;align-items:center;gap:6px}.setsum div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e2e4ea;font-weight:700}
+.ochs.pics{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.ochs.pics .och{flex-wrap:wrap}.ochp{width:100%;height:80px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,var(--t9),var(--t10));display:block;margin-bottom:4px}.idlg.mob .ochp{background:linear-gradient(160deg,var(--m4),var(--m7))}
+.sug{background:#fffbea;border-radius:16px;padding:10px 12px;margin:8px 0}.sug h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:6px;color:#8a5a00}.sugl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sugl button{border:2px solid #ffe7a6;background:#fff;border-radius:12px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:13px}.sugp{width:100%;height:60px;border-radius:8px;overflow:hidden;display:block}.sugl em{font-style:normal;color:#e8402a}
+.cdlg.mob .sugl,.msheet .sugl{grid-template-columns:repeat(2,1fr)}
+.callg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.callg button{border:2px solid #e2e4ea;background:#fff;border-radius:16px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:900;font-size:16px}.callg .ic{width:36px;height:36px;color:var(--t1)}
+.calldlg.mob .callg{grid-template-columns:repeat(2,1fr)}.calldlg.mob .callg .ic{color:var(--m1)}
+#notice{position:fixed;inset:0;z-index:260;display:none;align-items:center;justify-content:center;background:rgba(20,22,30,.45)}#notice.on{display:flex;animation:pop .2s}
+.ntc{background:#fff;border-radius:28px;padding:30px 40px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);max-width:90vw;border:6px solid var(--t1)}#notice.mob .ntc{border-color:var(--m1);padding:22px}
+.ntc .ic.big{color:var(--t1);width:90px;height:90px}#notice.mob .ntc .ic.big{color:var(--m1)}.ntc h2{font-size:32px;margin:8px 0}.ntc div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ntc span{background:var(--t6);border-radius:14px;padding:6px 14px;font-weight:900;font-size:18px}#notice.mob .ntc span{background:var(--m3)}.ntc small{display:block;margin-top:12px;color:#999;font-weight:700}
+.split{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;background:#f1fbf5;border-radius:14px;padding:10px;font-weight:800;margin:10px 0}.split>b{color:#11884a;font-size:20px}
+.rcpt{display:flex;flex-direction:column;align-items:stretch;max-width:560px;margin:0 auto;width:100%}
+.rpaper{background:#fff;border-radius:6px;padding:22px 24px;box-shadow:0 6px 20px rgba(0,0,0,.1);font-family:"BIZ UDGothic","Osaka-Mono",monospace;position:relative}
+.rpaper:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:linear-gradient(-45deg,transparent 6px,#fff 0) 0 0/12px 12px repeat-x,linear-gradient(45deg,transparent 6px,#fff 0) 0 0/12px 12px repeat-x}
+.rpaper h3{text-align:center;margin:0;font-size:22px}.rmeta{text-align:center;font-size:13px!important;color:#666!important;border-bottom:1px dashed #bbb;padding-bottom:10px}
+.rlines div{display:grid;grid-template-columns:1fr auto 80px;gap:8px;padding:5px 0;font-size:15px}.rlines em{font-style:normal;color:#777}.rlines b{text-align:right}.rlines .rdisc{color:#e8402a}
+.rsum{border-top:1px dashed #bbb;margin-top:8px;padding-top:8px}.rsum div{display:flex;justify-content:space-between;padding:3px 0}.rsum .big b{font-size:26px}.rsum .big{font-weight:900}
+.survey{background:#fff;border-radius:20px;padding:16px 18px;margin-top:14px;box-shadow:0 4px 16px rgba(0,0,0,.08);max-width:560px;width:100%}.survey h3{margin:0 0 10px;display:flex;gap:6px;align-items:center;justify-content:center}
+.svq{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #eee;font-weight:800;flex-wrap:wrap}.stars{display:flex;gap:2px}.stars button{border:0;background:none;color:#d8dbe2;padding:2px}.stars button .ic{width:32px;height:32px}.stars button.on{color:#ffb400}.stars button.on .ic{fill:#ffd23f}
+.svthx{color:#16a35a!important;font-weight:900!important}
+.paid{height:auto;min-height:100%}
+.numtabs{display:flex;gap:8px;margin-bottom:6px}.numtabs button{flex:1;border:2px solid #e2e4ea;background:#fff;border-radius:14px;padding:10px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px}.numtabs button.on{background:var(--t1);border-color:var(--t1);color:#fff}.numdlg.mob .numtabs button.on{background:var(--m1);border-color:var(--m1)}
+.numdisp{font-size:44px;font-weight:900;text-align:center;letter-spacing:.15em;border:3px solid #e2e4ea;border-radius:16px;padding:8px;min-height:72px;color:#24324a}.numdisp span{color:#c4c8d0;font-size:24px;letter-spacing:0}
+.numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.numpad button{height:60px;border-radius:14px;border:2px solid #e2e4ea;background:#fff;font-size:26px;font-weight:900}
+.numerr{color:#e8402a!important;font-weight:800!important;text-align:center}
+.ppl{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:30px 16px}.ppl small{font-weight:900;color:var(--t1);font-size:18px}.ppl h2{display:flex;align-items:center;gap:8px;margin:0;font-size:28px}.ppl.mob h2{font-size:20px}.ppl.mob small{color:var(--m1)}
+.pplrow{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}.pplc{background:#fff;border-radius:22px;padding:18px 24px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.07)}.pplc>b{display:flex;gap:6px;align-items:center;font-size:20px}.pplc .qbox b{font-size:34px;min-width:60px}.pplc .qbox button{width:64px;height:64px}
+#saver{position:fixed;inset:0;z-index:280;background:linear-gradient(135deg,var(--t9),#fff);display:none;flex-direction:column}#saver.on{display:flex}
+.svs{flex:1;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:30px;padding:40px;animation:pop .5s}.svp{height:62vh;border-radius:40px;overflow:hidden;background:linear-gradient(160deg,var(--t9),var(--t10));box-shadow:0 20px 50px rgba(0,0,0,.12)}.svp svg.food{padding:20px}
+.svt small{display:flex;align-items:center;gap:6px;color:var(--t1);font-weight:900;font-size:22px}.svt h1{font-size:56px;margin:10px 0}.svt p{font-size:22px;color:#666;font-weight:700}.svt>b{font-size:48px;color:#e8402a}.svt>b small{font-size:18px;color:#999}
+.svh{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--t1);color:#fff;font-size:26px;font-weight:900;padding:18px;animation:blink2 1.6s infinite}.svh .ic{width:34px;height:34px}@keyframes blink2{50%{opacity:.7}}
+.svname{position:absolute;top:16px;left:24px;font-weight:900;color:var(--t4)}
+.mplan{display:flex;align-items:center;gap:8px;width:100%;border:0;background:var(--m3);color:var(--m2);border-radius:14px;padding:12px 14px;margin-top:10px;font-weight:900}.mplan .ic:last-child{margin-left:auto}
+.mplanbar{padding:6px 10px;background:#fff;border-bottom:1px solid var(--m5)}.mplanbar .planchip{background:var(--m3);color:var(--m2)}
+.mno{text-decoration:none;font-size:11px;background:#24324a;color:#fff;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:middle}.msetb{text-decoration:none;font-size:11px;background:#5b3fd6;color:#fff;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.mset{display:flex;gap:10px;justify-content:center;margin:10px 0}.mic.on{color:var(--m1)}
+.hl.dn>span{color:#11884a}.dnb{text-decoration:none;display:inline-flex;align-items:center;gap:3px;background:#dff6e8;color:#11884a;border-radius:10px;padding:1px 8px;font-size:12px;margin-top:2px}.dnb .ic{width:14px;height:14px}
+.hl.cpl{color:#e8402a}.hl.cpl span{display:flex;align-items:center;gap:6px}.ho.plan{background:#f1fbf5}
+.kst{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:12px;padding:3px;margin-left:12px}.kst button{border:0;background:none;color:#fff;border-radius:9px;padding:6px 12px;font-weight:800;display:flex;align-items:center;gap:4px}.kst button.on{background:#fff;color:#24324a}
+.kl{align-items:center}.kl .klk{margin-left:auto;color:#aaa;flex:none}.kl .klk .ic{width:18px;height:18px}.kl u{text-decoration:none;font-size:12px;color:#888;white-space:nowrap;display:flex;align-items:center;gap:2px}.kl.ck{opacity:1;text-decoration:none;background:#eafaf0}.kl.ck span{text-decoration:line-through;opacity:.6}.kl.ck u{color:#11884a;font-weight:900}.kl u .ic{width:14px;height:14px}
+.kt.late{box-shadow:0 0 0 4px #e8402a;animation:blink 1.2s steps(2) infinite}
+.ltile small{font-weight:700;color:#777;font-size:12px}.lplan{font-style:normal;font-size:12px;font-weight:800;color:#11884a;display:flex;align-items:center;gap:3px}.lplan .ic{width:14px;height:14px}
+.lcpn{display:flex;align-items:center;gap:6px;background:#fff6e0;border-radius:12px;padding:8px 10px;font-weight:800;color:#8a5a00}
+.hbtn.red{background:#e8402a;border-color:#e8402a}button.hbtn{background:none;cursor:pointer}
+.wrow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #f0f1f4;flex-wrap:wrap}.wrow>b{font-size:28px;font-weight:900;min-width:56px;text-align:center;background:#f1f3f7;border-radius:12px}.wrow span{font-weight:800}.wrow small{color:#888;font-weight:700}.wrow .btn:first-of-type{margin-left:auto}.wrow.call{background:#fff6e8}.wrow.done{opacity:.6}
+.tpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}.tpick button{border:2px solid #e2e4ea;background:#fff;border-radius:14px;padding:12px 6px;font-size:24px;font-weight:900;display:flex;flex-direction:column;align-items:center}.tpick small{font-size:12px;color:#888}
+.wait{height:100%;display:flex;flex-direction:column;background:var(--t8)}.wtt{display:flex;align-items:center;gap:6px;font-size:20px}.wclock{font-size:24px;font-weight:900}
+.wmain{flex:1;display:grid;grid-template-columns:1.4fr 1fr;gap:16px;padding:16px;min-height:0}.wleft{background:#fff;border-radius:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.wtop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:20px}.wtop .logo{width:90px;height:90px}.wtop small{color:var(--t1);font-weight:900;font-size:20px}.wtop h1{margin:0;font-size:40px}.wtop p{font-weight:700;color:#666;font-size:18px;line-height:1.7}.wtop span{font-weight:900;color:var(--t4);font-size:18px}
+.wbig{font-size:30px!important;padding:22px 50px!important;border-radius:22px!important}
+.wiss{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}.wiss .ic.big{color:var(--t1)}.wiss small{font-weight:900;font-size:22px}.wiss>b{font-size:140px;line-height:1;color:#e8402a;font-weight:900}.wiss p{font-weight:800;font-size:20px;color:#555}.wiss span{font-weight:900;background:var(--t6);border-radius:14px;padding:8px 16px}
+.wright{background:#fff;border-radius:28px;padding:18px;overflow:auto}.wright h3{display:flex;align-items:center;gap:6px;margin:4px 0 10px}
+.wcalls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.wcalls b{font-size:56px;font-weight:900;color:#fff;background:#e8402a;border-radius:18px;padding:6px 22px;animation:blink 1.2s steps(2) infinite}
+.wlist{display:flex;flex-wrap:wrap;gap:8px}.wlist span{font-size:26px;font-weight:900;background:var(--t6);color:var(--t4);border-radius:12px;padding:4px 14px}
+.hcard.w .hci{background:#8a4fd6}
+.aform.wide{max-width:980px}.pled{border:2px solid #eef0f4;border-radius:14px;padding:10px;margin-bottom:8px;display:flex;flex-direction:column;gap:8px}.pled label{display:flex;align-items:center;gap:4px;font-weight:800;font-size:14px}.pled label input{width:90px;font-size:15px;padding:7px;border:2px solid #e2e4ea;border-radius:10px}.plcats{display:flex;flex-wrap:wrap;gap:6px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acat .cen{width:140px!important;flex:none!important}
+.ocr select{font-size:13px;padding:6px;border:2px solid #e2e4ea;border-radius:10px;max-width:150px}
+@media (max-width:900px){.svs{grid-template-columns:1fr}.svp{height:40vh}.wmain{grid-template-columns:1fr}.sugl{grid-template-columns:repeat(2,1fr)}}
+.paid{justify-content:flex-start}.paid>:first-child{margin-top:auto}.paid>:last-child{margin-bottom:auto}
 </style>
 </head>
 <body>
@@ -255,8 +329,8 @@ body.pg-t #fsbtn{bottom:96px}body.pg-m #fsbtn{bottom:calc(76px + env(safe-area-i
 <button id="fsbtn" aria-label="全画面"></button>
 <script>
 /* ===================== T-oes（ティー・オーズ）なかよし食堂 オーダーシステム ===================== */
-const VERSION = '1.1.0';
-const NOTES = [["1.1.0", "2026-12-27", "店舗タブレットとモバイルオーダーのアクセントカラーを選べるようにしました（タブレット：オレンジ・グリーン・ピンク、モバイルオーダー：ライトブルー・ピンク・ミント）。「メニュー・設定」→「お店の設定」から変更できます。すべての画面の左下に、全画面ボタンを追加しました。"], ["1.0.0", "2026-12-27", "T-oes を公開しました。店舗タブレット、モバイルオーダー、オーダー受付（厨房）、注文一覧、メニュー管理をご利用いただけます。お会計はなかよしレジで行えます。"]];
+const VERSION = '1.2.0';
+const NOTES = [["1.2.0", "2026-12-27", "ご来店人数の入力、待ち受け画面、受付機（順番待ち）、テーブル移動・合算、ご一緒にいかが、セットメニュー、食べ放題・飲み放題プラン、ラストオーダー、呼び出しの理由、お届けのお知らせ、English表示、ふりがな表示、厨房の料理・ドリンク分けと1品ずつの完成、割り勘、アンケート、お会計の明細、メニュー番号・クーポン番号の入力、見本のメニューを消すボタンを追加しました。"], ["1.1.0", "2026-12-27", "店舗タブレットとモバイルオーダーのアクセントカラーを選べるようにしました（タブレット：オレンジ・グリーン・ピンク、モバイルオーダー：ライトブルー・ピンク・ミント）。「メニュー・設定」→「お店の設定」から変更できます。すべての画面の左下に、全画面ボタンを追加しました。"], ["1.0.0", "2026-12-27", "T-oes を公開しました。店舗タブレット、モバイルオーダー、オーダー受付（厨房）、注文一覧、メニュー管理をご利用いただけます。お会計はなかよしレジで行えます。"]];
 /* ---------- アイコン（すべて自作SVG） ---------- */
 const P = {
   home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
@@ -316,6 +390,10 @@ const P = {
   store:'<path d="M3 9l2-5h14l2 5M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8M10 21v-5h4v5"/>',
   full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
   unfull:'<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',
+  hash:'<path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/>',
+  ticket:'<path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  furi:'<path d="M5 20V11h6v9M8 11V8M14 6h6M17 6v3M14 13c2 0 4 1 4 3s-2 4-4 4"/><path d="M5 4h6"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
 };
 const IC = new Proxy({}, {get:(o, k) => (cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[k] || P.info}</svg>`});
@@ -477,7 +555,8 @@ const SFX = {
 };
 function say(t){
   if (!SET.voice || !window.speechSynthesis) return;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ja-JP'; u.rate = 1.02; u.volume = SET.vol / 100; const v = speechSynthesis.getVoices().find(v => /ja/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch(e){}
+  let lang = 'ja-JP'; if (typeof langOn === 'function' && langOn() && LANG === 'en'){ const e = tr(t); if (e){ t = e; lang = 'en-US'; } }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = lang; u.rate = 1.02; u.volume = SET.vol / 100; const v = speechSynthesis.getVoices().find(v => lang === 'en-US' ? /^en/i.test(v.lang) : /ja/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch(e){}
 }
 /* ---------- QRコード ---------- */
 function qrSVG(text){
@@ -642,106 +721,186 @@ function busReady(ms){ busStart(); return new Promise(res => { if (busOK()) retu
 const netDot = () => `<i class="netdot ${busOK() ? 'on' : ''}"></i>`;
 
 /* ===================== 注文の共通処理（タブレット・モバイル） ===================== */
-const S = {store:'', t:'', from:'tablet', info:null, items:[], tdoc:null, orders:[], cart:[], draw:null, billSub:''};
+const S = {store:'', t:'', from:'tablet', info:null, items:[], tdoc:null, orders:[], cart:[], draw:null, billSub:'', pa:2, pc:0, split:0, sv:{}, svDone:0, planEndNote:0};
 const ST_NAME = {new:'受付済み', cooking:'調理中', done:'お届け準備完了', served:'お届け済み', cancel:'取消'};
 const ST_IC = {new:'check', cooking:'flame', done:'tray', served:'check', cancel:'ban'};
 const catsOf = () => (S.info && S.info.cats) || DEF_STORE.cats;
+const catKind = (cats, cid) => { const c = (cats || []).find(x => x.id === cid); return c && (c.drink || (c.drink == null && cid === 'drink')) ? 'd' : 'f'; };
 const itemsOf = (cat, sub) => S.items.filter(it => cat === 'rec' ? it.rec : it.cat === cat && (!sub || it.sub === sub));
 const optLine = l => (l.opts || []).map(o => o.n + (o.p ? `（${o.p > 0 ? '+' : ''}${yen(o.p).replace('¥-', '-¥')}）` : '')).join('・');
 const noMenu = () => `<div class="nomenu">${IC.fork('big')}<h2>メニューを準備中です</h2><p>管理画面（メニュー・設定）からメニューを追加してください</p></div>`;
-const cartTotal = () => S.cart.reduce((s, l) => s + l.unit * l.q, 0);
+/* ---------- 食べ放題・飲み放題プラン ---------- */
+const planNow = () => { const p = S.tdoc && S.tdoc.plan; return p && S.tdoc.session && Date.now() < p.end ? p : null; };
+const planCovers = it => { const p = planNow(); return !!(p && it && (p.cats || []).includes(it.cat)); };
+const basePrice = it => planCovers(it) ? 0 : it.price;
+const planLeft = () => { const p = planNow(); return p ? Math.max(0, Math.ceil((p.end - Date.now()) / 60000)) : 0; };
+const planChip = () => { const p = planNow(); return p ? `<span class="planchip">${IC.clock()}<span>${esc(p.name)}</span><b>残り ${planLeft()}分</b></span>` : ''; };
+/* ---------- ラストオーダー ---------- */
+function loState(){
+  const i = S.info || {}; if (i.loNow) return 'closed';
+  if (!i.loTime || !/^\d{1,2}:\d{2}$/.test(i.loTime)) return 'open';
+  const [h, m] = i.loTime.split(':').map(Number), d = new Date(); d.setHours(h, m, 0, 0);
+  const left = d - Date.now(); return left <= 0 ? 'closed' : left <= 15 * 60e3 ? 'soon' : 'open';
+}
+const loBanner = () => { const s = loState(); return s === 'open' ? '' : `<div class="lobar ${s}">${IC.clock()}<span>${s === 'soon' ? `まもなくラストオーダーです（${esc(S.info.loTime)}）` : 'ラストオーダーの時間を過ぎました。ご注文は締め切りました'}</span></div>`; };
+/* ---------- カート ---------- */
+const lineUnit = l => { const it = S.items.find(x => x.id === l.id); return (it ? basePrice(it) : l.unit) + (l.opts || []).reduce((s, o) => s + o.p, 0); };
+const cartTotal = () => S.cart.reduce((s, l) => s + lineUnit(l) * l.q, 0);
 const cartCount = () => S.cart.reduce((s, l) => s + l.q, 0);
 const sessOrders = () => S.tdoc && S.tdoc.session ? S.orders.filter(o => o.session === S.tdoc.session) : [];
-const sessTotal = () => sessOrders().filter(o => o.status !== 'cancel').reduce((s, o) => s + o.total, 0);
+const sessSub = () => sessOrders().filter(o => o.status !== 'cancel').reduce((s, o) => s + o.total, 0);
+const sessTotal = () => { const sub = sessSub(); return sub - couponOff(sub); };
 const billPending = () => S.tdoc && S.tdoc.bill && !S.tdoc.bill.paid;
+const people = () => { const p = S.tdoc && S.tdoc.people; return p ? (p.a || 0) + (p.c || 0) : 0; };
 function startOrder(store, table, from, draw){
-  Object.assign(S, {store, t:tno(table), from, draw, info:null, items:[], tdoc:null, orders:[], cart:LS.get(`toes:cart:${store}:${tno(table)}:${from}`, [])});
+  Object.assign(S, {store, t:tno(table), from, draw, info:null, items:[], tdoc:null, orders:[], split:0, cart:LS.get(`toes:cart:${store}:${tno(table)}:${from}`, [])});
   if (!dbInit()){ draw(); return; }
   dbEnsure(store);
   dbWatchStore(store, d => { S.info = d; draw(); });
   dbWatchItems(store, l => { S.items = l; S.cart = S.cart.filter(c => l.some(it => it.id === c.id)); draw(); });
-  dbWatchTable(store, S.t, d => { const was = billPending(); S.tdoc = d; billWatch(); if (was && S.tdoc && S.tdoc.bill && S.tdoc.bill.paid) S.justPaid = Date.now(); draw(); });
-  dbWatchOrdersTable(store, S.t, l => { const prev = S.orders; S.orders = l; prev.forEach(o => { const n = l.find(x => x.id === o.id); if (n && n.status !== o.status && n.session === (S.tdoc && S.tdoc.session) && n.status === 'done') toast(`ご注文の料理ができあがりました。まもなくお届けします`, 3500); }); draw(); });
+  dbWatchTable(store, S.t, d => {
+    const had = S.tdoc && S.tdoc.session; S.tdoc = d; billWatch();
+    if (had && !(d && d.session)){ setLang('ja'); S.split = 0; cartClear(); }
+    draw();
+  });
+  dbWatchOrdersTable(store, S.t, l => {
+    const prev = S.orders, ses = S.tdoc && S.tdoc.session, ready = [];
+    if (prev.length || S.ordersLoaded) l.forEach(o => { if (o.session !== ses || o.kind === 'plan') return; const p = prev.find(x => x.id === o.id); o.items.forEach((it, i) => { if (it.done && !(p && p.items[i] && p.items[i].done)) ready.push(it.name); }); });
+    S.orders = l; S.ordersLoaded = true; draw(); if (ready.length) deliverNotice(ready);
+  });
   draw();
 }
 const saveCart = () => LS.set(`toes:cart:${S.store}:${S.t}:${S.from}`, S.cart);
 function cartAdd(it, opts, q){
-  const unit = it.price + opts.reduce((s, o) => s + o.p, 0), key = it.id + '|' + opts.map(o => o.g + ':' + o.n).join(',');
+  const key = it.id + '|' + opts.map(o => o.g + ':' + o.n).join(',');
   const l = S.cart.find(x => x.key === key);
-  if (l) l.q = Math.min(20, l.q + q); else S.cart.push({key, id:it.id, name:it.name, unit, q, opts});
+  if (l) l.q = Math.min(20, l.q + q); else S.cart.push({key, id:it.id, name:it.name, unit:it.price + opts.reduce((s, o) => s + o.p, 0), q, opts});
   saveCart(); SFX.add();
 }
 function cartQty(i, d){ const l = S.cart[i]; if (!l) return; l.q += d; if (l.q <= 0){ S.cart.splice(i, 1); SFX.del(); } else SFX.tap(); if (l.q > 20) l.q = 20; saveCart(); }
 function cartClear(){ S.cart = []; saveCart(); }
-/* ---------- 商品の詳細とオプション ---------- */
+/* ---------- ご来店人数 ---------- */
+function peopleHTML(ui){
+  return `<div class="ppl ${ui}"><small>いらっしゃいませ</small><h2>${IC.people()}ご来店の人数をお選びください</h2>
+    <div class="pplrow"><div class="pplc"><b>${IC.people()}大人</b><div class="qbox"><button data-pp="a:-1">${IC.minus()}</button><b>${S.pa}</b><button data-pp="a:1">${IC.plus()}</button></div><small>名</small></div>
+    <div class="pplc"><b>${IC.kids()}お子さま</b><div class="qbox"><button data-pp="c:-1">${IC.minus()}</button><b>${S.pc}</b><button data-pp="c:1">${IC.plus()}</button></div><small>名</small></div></div>
+    <button class="btn main big" data-pstart>${IC.check()}ご注文をはじめる</button></div>`;
+}
+async function startSession(){
+  if (S.pa + S.pc < 1){ SFX.err(); toast('人数をお選びください'); return; }
+  await dbSetTable(S.store, S.t, {session:uid(8), start:Date.now(), people:{a:S.pa, c:S.pc}, call:null, bill:null, plan:null});
+  SFX.ok(); say('いらっしゃいませ。ご注文をどうぞ');
+}
+/* ---------- 商品の詳細とオプション（セットはステップ式） ---------- */
 function itemDlg(id, ui){
   const it = S.items.find(x => x.id === id); if (!it) return;
   if (it.soldout){ SFX.err(); toast('申し訳ございません。こちらの商品は売り切れです'); return; }
-  const sel = {}; (it.opts || []).forEach(g => { sel[g.id] = g.type === 'one' && g.req && g.ch.length ? [Math.max(0, g.ch.findIndex(c => !c.p))] : []; });
-  let q = 1;
-  const price = () => it.price + (it.opts || []).reduce((s, g) => s + sel[g.id].reduce((a, i) => a + (g.ch[i] ? g.ch[i].p : 0), 0), 0);
+  const groups = it.opts || [], sel = {}; groups.forEach(g => { sel[g.id] = g.type === 'one' && g.req && g.ch.length ? [Math.max(0, g.ch.findIndex(c => !c.p))] : []; });
+  let q = 1, step = 0; const isSet = !!it.set && groups.length > 0;
+  const price = () => basePrice(it) + groups.reduce((s, g) => s + sel[g.id].reduce((a, i) => a + (g.ch[i] ? g.ch[i].p : 0), 0), 0);
+  const chPic = c => { const li = c.it && S.items.find(x => x.id === c.it); return li ? `<span class="ochp">${itemPic(li)}</span>` : ''; };
+  const grpHTML = g => `<div class="ogrp"><div class="oh">${IC.list()}<b>${esc(g.name)}</b><small class="${g.req ? 'req' : ''}">${g.type === 'one' ? (g.req ? '1つお選びください' : '1つまで') : 'いくつでも'}</small></div>
+    <div class="ochs ${g.ch.some(c => c.it) ? 'pics' : ''}">${g.ch.map((c, i) => `<button class="och ${sel[g.id].includes(i) ? 'on' : ''}" data-d="o:${g.id}:${i}">${chPic(c)}<i>${sel[g.id].includes(i) ? IC.check() : ''}</i><span>${esc(c.n)}</span>${c.p ? `<small>${c.p > 0 ? '+' : '-'}${yen(Math.abs(c.p))}</small>` : ''}</button>`).join('')}</div></div>`;
   const draw = () => {
-    const d = dialog(`<div class="idlg ${ui}"><button class="dx" data-d="x">${IC.x()}</button><div class="ipic">${itemPic(it)}</div>
-      <div class="iinfo"><h2>${esc(it.name)}</h2><p>${esc(it.desc || '')}</p>${it.note ? `<p class="inote">${IC.info()}<span>${esc(it.note)}</span></p>` : ''}${(it.allergy || []).length ? `<div class="alg"><b>${IC.info()}アレルギー</b>${it.allergy.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}<b class="iprice">${yen(it.price)}<small>（税込）</small></b></div>
-      ${(it.opts || []).map(g => `<div class="ogrp"><div class="oh">${IC.list()}<b>${esc(g.name)}</b><small class="${g.req ? 'req' : ''}">${g.type === 'one' ? (g.req ? '1つお選びください' : '1つまで') : 'いくつでも'}</small></div>
-        <div class="ochs">${g.ch.map((c, i) => `<button class="och ${sel[g.id].includes(i) ? 'on' : ''}" data-d="o:${g.id}:${i}"><i>${sel[g.id].includes(i) ? IC.check() : ''}</i><span>${esc(c.n)}</span>${c.p ? `<small>${c.p > 0 ? '+' : '-'}${yen(Math.abs(c.p))}</small>` : ''}</button>`).join('')}</div></div>`).join('')}
-      <div class="ifoot"><div class="qbox"><button data-d="q-">${IC.minus()}</button><b>${q}</b><button data-d="q+">${IC.plus()}</button></div>
-      <button class="btn main big" data-d="add">${IC.cart()}<span>${ui === 'tab' ? 'リストに追加' : 'カートに追加'}</span><em>${yen(price() * q)}</em></button></div></div>`, onD, ui === 'mob' ? 'sheet' : '');
+    const last = !isSet || step >= groups.length;
+    const body = isSet ? (step < groups.length ? `<div class="setstep">${groups.map((g, i) => `<span class="${i < step ? 'ok' : i === step ? 'on' : ''}">${i < step ? IC.check() : i + 1}</span>`).join('<i></i>')}<span class="${step >= groups.length ? 'on' : ''}">${IC.cart()}</span></div><p class="setq">ステップ ${step + 1}／${groups.length}　「${esc(groups[step].name)}」をお選びください</p>${grpHTML(groups[step])}`
+      : `<div class="setsum"><h3>${IC.check()}セットの内容</h3>${groups.map(g => `<div><b>${esc(g.name)}</b><span>${sel[g.id].map(i => esc(g.ch[i].n)).join('・') || 'なし'}</span></div>`).join('')}</div>`) : groups.map(grpHTML).join('');
+    dialog(`<div class="idlg ${ui}"><button class="dx" data-d="x">${IC.x()}</button><div class="ipic">${itemPic(it)}${planCovers(it) ? '<span class="planb">放題</span>' : ''}</div>
+      <div class="iinfo"><h2>${esc(it.name)}${isSet ? '<em class="setb">セット</em>' : ''}</h2><p>${esc(it.desc || '')}</p>${it.note ? `<p class="inote">${IC.info()}<span>${esc(it.note)}</span></p>` : ''}${(it.allergy || []).length ? `<div class="alg"><b>${IC.info()}アレルギー</b>${it.allergy.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}<b class="iprice">${yen(basePrice(it))}<small>（税込）</small></b></div>
+      ${body}
+      <div class="ifoot">${last ? `<div class="qbox"><button data-d="q-">${IC.minus()}</button><b>${q}</b><button data-d="q+">${IC.plus()}</button></div>` : ''}${isSet && step > 0 ? `<button class="btn gray" data-d="prev">${IC.back()}もどる</button>` : ''}
+      ${last ? `<button class="btn main big" data-d="add">${IC.cart()}<span>${ui === 'tab' ? 'リストに追加' : 'カートに追加'}</span><em>${yen(price() * q)}</em></button>` : `<button class="btn main big" data-d="next">${IC.next()}<span>つぎへ</span></button>`}</div></div>`, onD, ui === 'mob' ? 'sheet' : '');
   };
   const onD = d => {
     if (d === 'x'){ SFX.tap(); closeDlg(); return; }
     if (d === 'q-'){ q = Math.max(1, q - 1); SFX.tap(); draw(); return; }
     if (d === 'q+'){ q = Math.min(20, q + 1); SFX.tap(); draw(); return; }
+    if (d === 'prev'){ step = Math.max(0, step - 1); SFX.tap(); draw(); return; }
+    if (d === 'next'){ const g = groups[step]; if (g.req && !sel[g.id].length){ SFX.err(); toast(`「${g.name}」をお選びください`); return; } step++; SFX.tap(); draw(); return; }
     if (d.startsWith('o:')){
-      const [, gid, si] = d.split(':'), g = it.opts.find(x => x.id === gid), i = +si, a = sel[gid];
+      const [, gid, si] = d.split(':'), g = groups.find(x => x.id === gid), i = +si, a = sel[gid];
       if (g.type === 'one'){ sel[gid] = a.includes(i) && !g.req ? [] : [i]; } else { sel[gid] = a.includes(i) ? a.filter(x => x !== i) : a.concat(i); }
       SFX.tap(); draw(); return;
     }
     if (d === 'add'){
-      const miss = (it.opts || []).find(g => g.req && !sel[g.id].length);
+      const miss = groups.find(g => g.req && !sel[g.id].length);
       if (miss){ SFX.err(); toast(`「${miss.name}」をお選びください`); return; }
-      const opts = []; (it.opts || []).forEach(g => sel[g.id].forEach(i => { const c = g.ch[i]; if (c) opts.push({g:g.name, n:c.n, p:c.p}); }));
+      const opts = []; groups.forEach(g => sel[g.id].forEach(i => { const c = g.ch[i]; if (c) opts.push({g:g.name, n:c.n, p:c.p}); }));
       cartAdd(it, opts, q); closeDlg(); toast(`${it.name} を${ui === 'tab' ? 'リスト' : 'カート'}に追加しました`); S.draw();
     }
   };
   SFX.tap(); draw();
 }
+/* ---------- ご一緒にいかがですか ---------- */
+function sugItems(){
+  const inCart = new Set(S.cart.map(l => l.id)), cats = catsOf();
+  let l = S.items.filter(it => it.sug && !it.soldout && !inCart.has(it.id));
+  if (!l.length && !S.cart.some(c => { const it = S.items.find(x => x.id === c.id); return it && catKind(cats, it.cat) === 'd'; }))
+    l = S.items.filter(it => catKind(cats, it.cat) === 'd' && !it.soldout && !inCart.has(it.id));
+  return l.slice(0, 4);
+}
+const sugHTML = () => { const l = sugItems(); return l.length ? `<div class="sug"><h3>${IC.sparkle()}ご一緒にいかがですか</h3><div class="sugl">${l.map(it => `<button data-d="sug:${it.id}"><span class="sugp">${itemPic(it)}</span><b>${esc(it.name)}</b><em>${yen(basePrice(it))}</em></button>`).join('')}</div></div>` : ''; };
 /* ---------- 注文送信 ---------- */
+function canOrder(ui){
+  if (billPending()){ SFX.err(); toast('お会計の手続き中です'); return false; }
+  if (loState() === 'closed'){ SFX.err(); toast('ラストオーダーの時間を過ぎたため、ご注文を締め切りました', 3500); return false; }
+  if (!S.tdoc || !S.tdoc.session){ SFX.err(); toast('はじめに、ご来店の人数をお選びください'); return false; }
+  return true;
+}
 async function sendOrder(ui, skip){
   if (!S.cart.length){ SFX.err(); toast(ui === 'tab' ? 'リストに商品がありません' : 'カートに商品がありません'); return; }
-  if (billPending()){ SFX.err(); toast('お会計の手続き中です'); return; }
-  const ok = skip || await new Promise(r => dialog(`<div class="cdlg ${ui}"><h2>${IC.send()}ご注文の確認</h2><div class="clist">${S.cart.map(l => `<div class="cl"><span>${esc(l.name)}${l.opts.length ? `<small>${esc(optLine(l))}</small>` : ''}</span><em>×${l.q}</em><b>${yen(l.unit * l.q)}</b></div>`).join('')}</div>
-    <div class="ctot"><span>合計 ${cartCount()}点</span><b>${yen(cartTotal())}</b></div><p class="cnote">こちらの内容でご注文を送信します。よろしいですか？</p>
-    <div class="btns"><button class="btn gray" data-d="n">${IC.back()}もどる</button><button class="btn main" data-d="y">${IC.send()}注文を送信する</button></div></div>`, d => { closeDlg(); r(d === 'y'); }, ui === 'mob' ? 'sheet' : ''));
+  if (!canOrder(ui)) return;
+  const ok = skip || await new Promise(r => dialog(`<div class="cdlg ${ui}"><h2>${IC.send()}ご注文の確認</h2><div class="clist">${S.cart.map(l => `<div class="cl"><span>${esc(l.name)}${l.opts.length ? `<small>${esc(optLine(l))}</small>` : ''}</span><em>×${l.q}</em><b>${yen(lineUnit(l) * l.q)}</b></div>`).join('')}</div>
+    <div class="ctot"><span>合計 ${cartCount()}点</span><b>${yen(cartTotal())}</b></div>${sugHTML()}<p class="cnote">こちらの内容でご注文を送信します。よろしいですか？</p>
+    <div class="btns"><button class="btn gray" data-d="n">${IC.back()}もどる</button><button class="btn main" data-d="y">${IC.send()}注文を送信する</button></div></div>`, d => { closeDlg(); if (d.startsWith('sug:')){ r(false); itemDlg(d.slice(4), ui); return; } r(d === 'y'); }, ui === 'mob' ? 'sheet' : ''));
   if (!ok) return;
-  let session = S.tdoc && S.tdoc.session;
+  const cats = catsOf();
   try {
-    if (!session){ session = uid(8); await dbSetTable(S.store, S.t, {session, start:Date.now(), call:null, bill:null}); }
-    const items = S.cart.map(l => ({id:l.id, name:l.name, unit:l.unit, q:l.q, opts:l.opts}));
-    await dbAddOrder(S.store, {table:S.t, session, items, total:cartTotal(), count:cartCount(), at:Date.now(), day:dayKey(), status:'new', from:S.from});
+    const items = S.cart.map(l => { const it = S.items.find(x => x.id === l.id); return {id:l.id, name:l.name, unit:lineUnit(l), q:l.q, opts:l.opts, k:it ? catKind(cats, it.cat) : 'f'}; });
+    await dbAddOrder(S.store, {table:S.t, session:S.tdoc.session, items, total:cartTotal(), count:cartCount(), at:Date.now(), day:dayKey(), status:'new', from:S.from});
   } catch(e){ dbErr(e); SFX.err(); toast('注文を送信できませんでした。もう一度お試しください', 3500); return; }
   cartClear(); SFX.send(); say('ご注文ありがとうございます');
   dialog(`<div class="thanks ${ui}">${IC.check('big')}<h2>ご注文を承りました</h2><p>お料理ができあがるまで、少々お待ちください</p><button class="btn main" data-d="x">閉じる</button></div>`, () => closeDlg(), ui === 'mob' ? 'sheet' : '');
   setTimeout(() => { if ($('.thanks')) closeDlg(); }, 4000);
   S.draw();
 }
-/* ---------- 店員呼び出し ---------- */
-async function callStaff(){
-  const ok = await ask('店員をお呼びしますか？', '呼び出す', 'やめる');
-  if (!ok) return;
-  await dbSetTable(S.store, S.t, {call:{at:Date.now(), from:S.from}}); SFX.bell(); say('店員をお呼びしました。少々お待ちください'); toast('店員をお呼びしました。少々お待ちください', 3000);
+/* ---------- 店員呼び出し（理由を選ぶ） ---------- */
+const CALLS = [['water', 'お水'], ['bowl', '取り皿'], ['fork', 'お箸・スプーン'], ['hand', 'おしぼり'], ['chef', 'お料理について'], ['bell', 'その他']];
+function callStaff(ui){
+  dialog(`<div class="calldlg ${ui || ''}"><h2>${IC.bell()}店員の呼び出し</h2><p>ご用件をお選びください</p><div class="callg">${CALLS.map(([ic, n]) => `<button data-d="${esc(n)}">${IC[ic]()}<b>${n}</b></button>`).join('')}</div><div class="btns"><button class="btn gray" data-d="x">やめる</button></div></div>`, async d => {
+    closeDlg(); if (d === 'x') return;
+    await dbSetTable(S.store, S.t, {call:{at:Date.now(), from:S.from, why:d}}); SFX.bell(); say('店員をお呼びしました。少々お待ちください'); toast(`店員をお呼びしました（${d}）。少々お待ちください`, 3000);
+  }, ui === 'mob' ? 'sheet' : '');
+}
+/* ---------- お届けのお知らせ ---------- */
+function deliverNotice(names){
+  let n = $('#notice'); if (!n){ n = document.createElement('div'); n.id = 'notice'; document.body.appendChild(n); n.onclick = () => n.classList.remove('on'); }
+  n.className = 'on ' + (S.from === 'mobile' ? 'mob' : 'tab');
+  n.innerHTML = `<div class="ntc">${IC.tray('big')}<h2>まもなくお届けします</h2><div>${[...new Set(names)].map(x => `<span>${esc(x)}</span>`).join('')}</div><small>画面をタッチすると閉じます</small></div>`;
+  SFX.bell(); say('お料理が、できあがりました。まもなくお届けします'); langApply(n);
+  clearTimeout(deliverNotice.t); deliverNotice.t = setTimeout(() => n.classList.remove('on'), 7000);
 }
 /* ---------- お会計（なかよしレジ） ---------- */
 function billItems(){
   const m = {};
   sessOrders().filter(o => o.status !== 'cancel').forEach(o => o.items.forEach(l => { const nm = l.name + ((l.opts || []).length ? '（' + l.opts.map(x => x.n).join('・') + '）' : ''), k = nm + '|' + l.unit; m[k] = m[k] || {name:nm, price:l.unit, q:0}; m[k].q += l.q; }));
-  return Object.values(m);
+  return Object.values(m).concat(couponLines().map(c => ({name:'クーポン ' + c.name, price:-c.off, q:1, disc:true})));
+}
+const splitN = () => S.split || Math.max(1, people());
+function splitHTML(total){ const n = splitN(); return `<div class="split"><span>${IC.people()}割り勘</span><div class="qbox sm"><button data-split="-1">${IC.minus()}</button><b>${n}</b><button data-split="1">${IC.plus()}</button></div><span>名で</span><b>お一人さま ${yen(Math.ceil(total / n))}</b></div>`; }
+function billDetailHTML(ui){
+  const items = billItems(), total = sessTotal(), p = (S.tdoc && S.tdoc.people) || {}, d = new Date();
+  if (!items.length) return `<div class="rcpt ${ui}"><p class="none">まだご注文はありません</p></div>`;
+  return `<div class="rcpt ${ui}"><div class="rpaper"><h3>${esc((S.info && S.info.name) || DEF_STORE.name)}</h3><p class="rmeta">お会計の明細<br>テーブル ${esc(S.t)}　${p.a || 0 ? `大人 ${p.a}名` : ''}${p.c ? `　お子さま ${p.c}名` : ''}<br>${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${hhmm(d)}</p>
+    <div class="rlines">${items.map(x => x.disc ? `<div class="rdisc"><span>${esc(x.name)}</span><em></em><b>-${yen(-x.price)}</b></div>` : `<div><span>${esc(x.name)}</span><em>${x.q} × ${yen(x.price)}</em><b>${yen(x.price * x.q)}</b></div>`).join('')}</div>
+    <div class="rsum"><div><span>点数</span><b>${items.filter(x => !x.disc).reduce((s, x) => s + x.q, 0)}点</b></div><div class="big"><span>合計（税込）</span><b>${yen(total)}</b></div><div><span>（内消費税 10%）</span><b>${yen(Math.floor(total * 10 / 110))}</b></div></div></div>
+    ${splitHTML(total)}<button class="btn pay big" data-dobill>${IC.yen()}お会計する</button><p class="cnote">お会計は、レジで行います</p></div>`;
 }
 async function startBill(){
   const orders = sessOrders().filter(o => o.status !== 'cancel');
   if (!orders.length){ SFX.err(); toast('まだご注文がありません'); return; }
-  if (S.cart.length && !(await ask('リストに送信していない商品があります。このままお会計に進みますか？', 'お会計に進む', 'もどる'))) return;
-  if (!(await ask(`お会計 ${yen(sessTotal())}`, 'お会計する', 'もどる', 'お会計はレジで行います。この後に表示される「お会計番号」をレジでお伝えください'))) return;
+  if (S.cart.length && !(await ask('送信していない商品があります。このままお会計に進みますか？', 'お会計に進む', 'もどる'))) return;
+  if (!(await ask(`お会計 ${yen(sessTotal())}`, 'お会計する', 'もどる', 'この後に表示される「お会計番号」を、レジでお伝えください'))) return;
   const code = String(Math.floor(100000 + Math.random() * 900000));
   const data = {t:'bill', code, store:S.store, storeName:(S.info && S.info.name) || '', table:S.t, session:S.tdoc.session, items:billItems(), total:sessTotal(), at:Date.now(), paid:false};
   await dbSetTable(S.store, S.t, {bill:{code, total:data.total, at:data.at, paid:false, data}});
@@ -762,57 +921,231 @@ function billWatch(){
 }
 function billPaid(b, m){
   if (!S.tdoc || !S.tdoc.bill || S.tdoc.bill.code !== b.code || S.tdoc.bill.paid) return;
-  dbSetTable(S.store, S.t, {bill:Object.assign({}, b, {paid:true, paidAt:Date.now(), kind:m.kind || ''}), session:'', call:null, lastPaid:Date.now()});
+  dbSetTable(S.store, S.t, {bill:Object.assign({}, b, {paid:true, paidAt:Date.now(), kind:m.kind || ''}), session:'', call:null, plan:null, lastPaid:Date.now(), lastSession:S.tdoc.session});
   SFX.ok(); say('ありがとうございました');
 }
 function billCodeHTML(ui){
   const b = S.tdoc.bill;
   return `<div class="billcode ${ui}"><h2>${IC.receipt()}お会計番号</h2><div class="bcnum">${b.code.split('').map(c => `<b>${c}</b>`).join('')}</div>
-    <div class="bcqr">${qrSVG('NKTOES:' + b.code)}</div><div class="bctot"><span>お会計金額</span><b>${yen(b.total)}</b></div>
+    <div class="bcqr">${qrSVG('NKTOES:' + b.code)}</div><div class="bctot"><span>お会計金額</span><b>${yen(b.total)}</b></div>${splitHTML(b.total)}
     <p>レジで「お会計番号」をお伝えいただくか、このQRコードをかざしてください。<br>お支払いが終わると、自動で画面が切り替わります</p>
     <button class="btn gray" data-bcancel>${IC.back()}お会計を取り消す</button></div>`;
 }
-function thanksHTML(ui){ return `<div class="paid ${ui}">${IC.check('big')}<h2>ありがとうございました</h2><p>お支払いが完了しました。<br>またのご来店を、心よりお待ちしております</p></div>`; }
-const justPaid = () => S.tdoc && S.tdoc.lastPaid && Date.now() - S.tdoc.lastPaid < 15000 && !S.tdoc.session;
-function histHTML(ui){
-  const l = sessOrders().slice().reverse();
-  return `<div class="hist ${ui}"><h2>${IC.clock()}ご注文の履歴</h2>${l.length ? l.map(o => `<div class="ho ${o.status}"><div class="hoh"><span>${hhmm(o.at)}</span><em class="st ${o.status}">${IC[ST_IC[o.status] || 'check']()}${ST_NAME[o.status] || ''}</em><small>${o.from === 'mobile' ? IC.phone() + 'スマートフォン' : IC.tablet() + 'タブレット'}</small></div>
-    ${o.items.map(l => `<div class="hl"><span>${esc(l.name)}${(l.opts || []).length ? `<small>${esc(optLine(l))}</small>` : ''}</span><em>×${l.q}</em><b>${yen(l.unit * l.q)}</b></div>`).join('')}</div>`).join('') : `<p class="none">まだご注文はありません</p>`}
-    <div class="htot"><span>ご注文の合計</span><b>${yen(sessTotal())}</b></div></div>`;
+/* ---------- お支払い後（アンケート） ---------- */
+const SURVEY = [['taste', 'お料理の味はいかがでしたか？'], ['serve', '店員の対応はいかがでしたか？'], ['again', 'また来たいと思いましたか？']];
+const justPaid = () => { const t = S.tdoc; if (!t || !t.lastPaid || t.session) return false; const age = Date.now() - t.lastPaid; return S.svDone === t.lastPaid ? Date.now() - S.svDoneAt < 6000 : age < 120000; };
+function thanksHTML(ui){
+  const t = S.tdoc, done = S.svDone === t.lastPaid;
+  return `<div class="paid ${ui}">${IC.check('big')}<h2>ありがとうございました</h2><p>お支払いが完了しました。<br>またのご来店を、心よりお待ちしております</p>
+    ${done ? '<p class="svthx">アンケートへのご協力、ありがとうございました</p>' : `<div class="survey"><h3>${IC.star()}アンケートにご協力ください</h3>${SURVEY.map(([k, q]) => `<div class="svq"><span>${q}</span><div class="stars">${[1, 2, 3, 4, 5].map(n => `<button class="${(S.sv[k] || 0) >= n ? 'on' : ''}" data-sv="${k}:${n}">${IC.star()}</button>`).join('')}</div></div>`).join('')}
+    <div class="btns"><button class="btn gray" data-svskip>答えない</button><button class="btn main" data-svsend>${IC.send()}送信する</button></div></div>`}</div>`;
 }
-document.addEventListener('click', e => { if (e.target.closest('[data-bcancel]')){ SFX.tap(); cancelBill(); } });
-setInterval(() => { if (S.draw && S.tdoc && S.tdoc.lastPaid && !S.tdoc.session && Date.now() - S.tdoc.lastPaid < 17000) S.draw(); }, 5000);
+async function surveySend(skip){
+  const t = S.tdoc; if (!t) return;
+  if (!skip){
+    if (SURVEY.some(([k]) => !S.sv[k])){ SFX.err(); toast('すべての質問に、星でお答えください'); return; }
+    try { await sref(S.store).collection('surveys').doc(Date.now().toString(36) + uid(3)).set({at:Date.now(), day:dayKey(), table:S.t, from:S.from, ans:Object.assign({}, S.sv)}); } catch(e){ dbErr(e); }
+    SFX.ok(); say('ご協力ありがとうございました');
+  }
+  S.sv = {}; S.svDone = t.lastPaid; S.svDoneAt = Date.now(); S.draw();
+}
+/* ---------- 注文の履歴（1品ずつのできあがり） ---------- */
+function histHTML(ui){
+  const l = sessOrders().filter(o => o.kind !== 'plan').slice().reverse(), plan = sessOrders().find(o => o.kind === 'plan');
+  return `<div class="hist ${ui}"><h2>${IC.clock()}ご注文の履歴</h2>${plan ? `<div class="ho plan"><div class="hoh"><span>${hhmm(plan.at)}</span><em class="st served">${IC.clock()}プラン</em></div>${plan.items.map(x => `<div class="hl"><span>${esc(x.name)}</span><em>×${x.q}</em><b>${yen(x.unit * x.q)}</b></div>`).join('')}</div>` : ''}
+    ${l.length ? l.map(o => `<div class="ho ${o.status}"><div class="hoh"><span>${hhmm(o.at)}</span><em class="st ${o.status}">${IC[ST_IC[o.status] || 'check']()}${ST_NAME[o.status] || ''}</em><small>${o.from === 'mobile' ? IC.phone() + 'スマートフォン' : IC.tablet() + 'タブレット'}</small></div>
+    ${o.items.map(x => `<div class="hl ${x.done ? 'dn' : ''}"><span>${esc(x.name)}${(x.opts || []).length ? `<small>${esc(optLine(x))}</small>` : ''}${x.done && o.status !== 'served' && o.status !== 'cancel' ? `<u class="dnb">${IC.tray()}できあがり</u>` : ''}</span><em>×${x.q}</em><b>${yen(x.unit * x.q)}</b></div>`).join('')}</div>`).join('') : (plan ? '' : `<p class="none">まだご注文はありません</p>`)}
+    ${couponLines().map(c => `<div class="hl cpl"><span>${IC.ticket()}クーポン ${esc(c.name)}</span><em></em><b>-${yen(c.off)}</b></div>`).join('')}<div class="htot"><span>ご注文の合計</span><b>${yen(sessTotal())}</b></div></div>`;
+}
+/* ---------- プランを選ぶ ---------- */
+function planDlg(ui){
+  const plans = (S.info && S.info.plans) || [];
+  if (!canOrder(ui)) return;
+  if (planNow()){ toast('すでにプランをご利用中です'); return; }
+  if (!plans.length){ toast('ご利用いただけるプランはありません'); return; }
+  const p = S.tdoc.people || {a:1, c:0}, cats = catsOf();
+  dialog(`<div class="plandlg ${ui}"><h2>${IC.clock()}食べ放題・飲み放題プラン</h2><p>大人 ${p.a || 0}名・お子さま ${p.c || 0}名でご利用いただけます</p>${plans.map((x, i) => `<button class="planc" data-d="p${i}"><div><b>${esc(x.name)}</b><small>${x.min}分　${(x.cats || []).map(c => esc((cats.find(y => y.id === c) || {}).name || '')).filter(Boolean).join('・')} が対象</small></div><div class="planp"><span>大人 ${yen(x.pa)}</span><span>お子さま ${yen(x.pc)}</span><b>合計 ${yen(x.pa * (p.a || 0) + x.pc * (p.c || 0))}</b></div></button>`).join('')}<div class="btns"><button class="btn gray" data-d="x">やめる</button></div></div>`, async d => {
+    if (d === 'x'){ closeDlg(); return; }
+    const x = plans[+d.slice(1)]; if (!x) return;
+    if (!(await ask(`「${x.name}」をはじめますか？`, 'はじめる', 'もどる', `${x.min}分間、対象の商品が0円になります。料金 ${yen(x.pa * (p.a || 0) + x.pc * (p.c || 0))}`))) return;
+    const items = []; if (p.a) items.push({id:'plan', name:`${x.name}（大人）`, unit:x.pa, q:p.a, opts:[], k:'f'}); if (p.c) items.push({id:'plan', name:`${x.name}（お子さま）`, unit:x.pc, q:p.c, opts:[], k:'f'});
+    await dbAddOrder(S.store, {table:S.t, session:S.tdoc.session, items, total:items.reduce((s, y) => s + y.unit * y.q, 0), count:0, at:Date.now(), day:dayKey(), status:'served', kind:'plan', from:S.from});
+    await dbSetTable(S.store, S.t, {plan:{id:x.id, name:x.name, end:Date.now() + x.min * 60e3, cats:x.cats || []}});
+    SFX.ok(); say(`${x.name}を、はじめました`); toast(`${x.name}をはじめました。対象の商品は0円です`, 3500);
+  }, ui === 'mob' ? 'sheet' : '');
+}
+/* ---------- 共通のクリック ---------- */
+document.addEventListener('click', async e => {
+  if (ROUTE.page !== 't' && ROUTE.page !== 'm') return;
+  const t = e.target;
+  if (t.closest('[data-bcancel]')){ SFX.tap(); cancelBill(); return; }
+  const pp = t.closest('[data-pp]'); if (pp){ const [k, d] = pp.dataset.pp.split(':'); SFX.tap(); if (k === 'a') S.pa = Math.max(0, Math.min(20, S.pa + +d)); else S.pc = Math.max(0, Math.min(20, S.pc + +d)); S.draw(); return; }
+  if (t.closest('[data-pstart]')){ startSession(); return; }
+  const sp = t.closest('[data-split]'); if (sp){ SFX.tap(); S.split = Math.max(1, Math.min(30, splitN() + +sp.dataset.split)); S.draw(); if ($('#ov.on .rcpt')) $('#ov.on .split').outerHTML = splitHTML(sessTotal()); return; }
+  if (t.closest('[data-dobill]')){ closeDlg(); startBill(); return; }
+  const sv = t.closest('[data-sv]'); if (sv){ const [k, n] = sv.dataset.sv.split(':'); S.sv[k] = +n; SFX.tap(); S.draw(); return; }
+  if (t.closest('[data-svsend]')){ surveySend(false); return; }
+  if (t.closest('[data-svskip]')){ surveySend(true); return; }
+});
+setInterval(() => {
+  if (!S.draw || (ROUTE.page !== 't' && ROUTE.page !== 'm')) return;
+  const t = S.tdoc, p = t && t.plan;
+  if (p && t.session && Date.now() >= p.end && S.planEndNote !== p.end){ S.planEndNote = p.end; SFX.bell(); toast(`${p.name}の時間が終了しました`, 4000); say('プランの時間が終了しました'); S.draw(); return; }
+  if ((t && t.lastPaid && !t.session && Date.now() - t.lastPaid < 125000) || planNow() || loState() !== 'open') { if (!$('#ov.on')) S.draw(); }
+}, 15000);
+
+/* ---------- 番号入力（メニュー番号・クーポン番号） ---------- */
+const couponsOn = () => (S.tdoc && S.tdoc.session && S.tdoc.coupons) || [];
+function couponLines(){ let left = sessSub(); return couponsOn().map(c => { const off = Math.min(left, c.type === 'pct' ? Math.floor(sessSub() * c.v / 100) : c.v); left -= off; return {name:c.name, off}; }); }
+function couponOff(sub){ let left = sub, off = 0; couponsOn().forEach(c => { const o = Math.min(left, c.type === 'pct' ? Math.floor(sub * c.v / 100) : c.v); left -= o; off += o; }); return off; }
+async function couponApply(code){
+  const c = ((S.info && S.info.coupons) || []).find(x => String(x.code) === code);
+  if (!c) return 'このクーポン番号は、ご利用いただけません';
+  if (!S.tdoc || !S.tdoc.session) return 'はじめに、ご来店の人数をお選びください';
+  if (couponsOn().some(x => String(x.code) === code)) return 'このクーポンは、すでにご利用中です';
+  if (c.min && sessSub() < c.min) return `このクーポンは、${yen(c.min)}以上のご注文でご利用いただけます（ご注文を送信したあとにお使いください）`;
+  await dbSetTable(S.store, S.t, {coupons:couponsOn().concat({code:String(c.code), name:c.name, type:c.type, v:c.v})});
+  return '';
+}
+function numDlg(ui){
+  let mode = 'menu', v = '', msg = '';
+  const draw = () => dialog(`<div class="numdlg ${ui}"><h2>${IC.hash()}番号入力</h2><div class="numtabs"><button class="${mode === 'menu' ? 'on' : ''}" data-d="m:menu">${IC.fork()}メニュー番号</button><button class="${mode === 'cpn' ? 'on' : ''}" data-d="m:cpn">${IC.ticket()}クーポン番号</button></div>
+    <p>${mode === 'menu' ? 'メニューに書かれている番号を入力してください' : 'クーポンに書かれている番号を入力してください'}</p><div class="numdisp">${v || '<span>番号</span>'}</div>${msg ? `<p class="numerr">${msg}</p>` : ''}
+    <div class="numpad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '←'].map(k => `<button data-d="k${k}">${k === 'C' ? 'クリア' : k}</button>`).join('')}</div>
+    <div class="btns"><button class="btn gray" data-d="x">閉じる</button><button class="btn main" data-d="ok" ${v ? '' : 'disabled'}>${IC.check()}決定</button></div></div>`, async d => {
+      if (d === 'x'){ closeDlg(); return; }
+      if (d.startsWith('m:')){ mode = d.slice(2); v = ''; msg = ''; SFX.tap(); draw(); return; }
+      if (d[0] === 'k'){ const k = d.slice(1); SFX.tap(); msg = ''; if (k === 'C') v = ''; else if (k === '←') v = v.slice(0, -1); else if (v.length < 8) v += k; draw(); return; }
+      if (d === 'ok'){
+        if (mode === 'menu'){ const it = S.items.find(x => String(x.no || '') === v); if (!it){ SFX.err(); msg = `メニュー番号「${v}」は見つかりません`; draw(); return; } if (!canOrder(ui)) return; closeDlg(); itemDlg(it.id, ui); return; }
+        const er = await couponApply(v); if (er){ SFX.err(); msg = er; draw(); return; }
+        closeDlg(); SFX.ok(); say('クーポンを、ご利用いただけます'); toast('クーポンを適用しました。お会計のときに値引きされます', 3500);
+      }
+    }, ui === 'mob' ? 'sheet' : '');
+  draw();
+}
+
+/* ===================== English 表示・ふりがな表示（タブレット・モバイルオーダー） ===================== */
+let LANG = LS.get('toes:lang', 'ja'), FURI = LS.get('toes:furi', false);
+const langOn = () => (ROUTE.page === 't' || ROUTE.page === 'm') && (LANG === 'en' || FURI);
+function setLang(l){ LANG = l; LS.set('toes:lang', l); if (S.draw) S.draw(); }
+function setFuri(f){ FURI = !!f; LS.set('toes:furi', FURI); if (S.draw) S.draw(); }
+const EN = {
+  'テーブル':'Table', 'いらっしゃいませ':'Welcome', '店員呼出':'Call staff', 'スマホで注文':'Order by phone', '番号入力':'Enter number', 'ふりがな':'Furigana', 'English':'English', '日本語':'日本語',
+  'TOP':'TOP', '注文':'Order', 'りれき':'History', 'お会計':'Check', '注文送信':'Send order', 'ご注文リスト':'Order list', 'リスト全取消':'Clear list', 'すべて':'All',
+  '商品を選ぶと、':'Items you choose', 'ここに表示されます':'will appear here', '（税込）':'(tax incl.)', 'おすすめ':'Recommended', 'セット':'Set', '売り切れ':'Sold out', '放題':'All-you-can',
+  'お好きな料理をお選びください。':'Please choose your favorite dishes.', '「注文送信」を押すと、キッチンにご注文が届きます':'Press "Send order" to send it to the kitchen.', '注文をはじめる':'Start ordering',
+  'スマートフォンでも注文できます':'You can also order on your phone', 'カメラで読み取ってください':'Scan with your camera', '本日のおすすめ':"Today's picks", 'ご利用方法':'How to use',
+  '料理を選ぶ':'Choose dishes', '写真をタッチして、数やオプションを選びます':'Tap a photo to choose the number and options', 'リストを確認':'Check the list', '右側のリストで、数を変更できます':'Change numbers in the list on the right',
+  '「注文送信」を押すと、キッチンに届きます':'Press "Send order" to send it to the kitchen', '「お会計」を押して、番号をレジでお伝えください':'Press "Check" and tell the number at the register',
+  'カートで確認して注文':'Check the cart and order', '注文履歴からお会計':'Check out from order history', 'レジで番号をお伝えください':'Tell the number at the register',
+  'ご来店の人数をお選びください':'How many people?', '大人':'Adults', 'お子さま':'Children', '名':'', 'ご注文をはじめる':'Start ordering',
+  'リストに追加':'Add to list', 'カートに追加':'Add to cart', 'つぎへ':'Next', 'もどる':'Back', 'セットの内容':'Set contents', 'なし':'None',
+  '1つお選びください':'Choose one', '1つまで':'Up to one', 'いくつでも':'Any number', 'アレルギー':'Allergens',
+  'ご注文の確認':'Confirm your order', 'こちらの内容でご注文を送信します。よろしいですか？':'Send this order?', '注文を送信する':'Send order', 'ご一緒にいかがですか':'Would you like to add',
+  'ご注文を承りました':'Your order has been received', 'お料理ができあがるまで、少々お待ちください':'Please wait a moment for your food', '閉じる':'Close',
+  '店員の呼び出し':'Call staff', 'ご用件をお選びください':'What do you need?', 'お水':'Water', '取り皿':'Small plates', 'お箸・スプーン':'Chopsticks / spoon', 'おしぼり':'Wet towel', 'お料理について':'About the food', 'その他':'Other', 'やめる':'Cancel',
+  'まもなくお届けします':'Your food is on its way', '画面をタッチすると閉じます':'Tap to close', 'ご注文の履歴':'Order history', 'まだご注文はありません':'No orders yet', 'ご注文の合計':'Order total', 'できあがり':'Ready',
+  '受付済み':'Received', '調理中':'Cooking', 'お届け準備完了':'Ready to serve', 'お届け済み':'Served', '取消':'Canceled', 'スマートフォン':'Phone', 'タブレット':'Tablet', 'プラン':'Plan',
+  'お会計の明細':'Bill details', '点数':'Items', '合計（税込）':'Total (tax incl.)', '（内消費税 10%）':'(incl. 10% tax)', '割り勘':'Split', '名で':'people', 'お会計する':'Check out', 'お会計は、レジで行います':'Please pay at the register', 'お会計の明細を見る':'See bill details',
+  'お会計番号':'Check number', 'お会計金額':'Amount', 'お会計を取り消す':'Cancel check', 'レジで「お会計番号」をお伝えいただくか、このQRコードをかざしてください。':'Tell the check number at the register, or show this QR code.', 'お支払いが終わると、自動で画面が切り替わります':'This screen changes automatically after payment.',
+  'ありがとうございました':'Thank you very much', 'お支払いが完了しました。':'Payment completed.', 'またのご来店を、心よりお待ちしております':'We look forward to seeing you again.',
+  'アンケートにご協力ください':'Please answer our survey', 'お料理の味はいかがでしたか？':'How was the food?', '店員の対応はいかがでしたか？':'How was our service?', 'また来たいと思いましたか？':'Would you come again?',
+  '答えない':'Skip', '送信する':'Send', 'アンケートへのご協力、ありがとうございました':'Thank you for answering the survey',
+  '食べ放題・飲み放題':'All-you-can-eat / drink', '食べ放題・飲み放題プラン':'All-you-can-eat / drink plans', 'はじめる':'Start',
+  'メニュー番号':'Menu number', 'クーポン番号':'Coupon number', 'メニューに書かれている番号を入力してください':'Enter the number written on the menu', 'クーポンに書かれている番号を入力してください':'Enter the coupon number', '番号':'Number', 'クリア':'Clear', '決定':'OK',
+  'メニューを準備中です':'The menu is being prepared', '管理画面（メニュー・設定）からメニューを追加してください':'Please add menu items in the settings', 'このカテゴリーには商品がありません':'No items in this category',
+  'カート':'Cart', 'カートを見る':'View cart', 'カートに':'Your cart', '商品がありません':'is empty', 'カートに商品がありません':'Your cart is empty', '注文を確定する':'Place order', '呼び出し':'Call', '注文履歴':'History',
+  '画面をタッチしてください':'Please touch the screen', '料理の名前・番号で探す':'Search by name or number', '見つかりませんでした':'Nothing found',
+  'ラストオーダーの時間を過ぎました。ご注文は締め切りました':'Last order time has passed. Ordering is closed.', 'スマートフォンで注文':'Order by phone',
+  'はじめに、ご来店の人数をお選びください':'First, please choose the number of people', 'リストに商品がありません':'Your list is empty', 'お会計の手続き中です':'Checkout in progress',
+  'ご注文ありがとうございます':'Thank you for your order', '店員をお呼びしました。少々お待ちください':'Staff has been called. Please wait a moment', 'お料理が、できあがりました。まもなくお届けします':'Your food is ready and on its way',
+  'お会計番号をレジでお伝えください':'Please tell the check number at the register', 'クーポンを適用しました。お会計のときに値引きされます':'Coupon applied. The discount is applied at checkout',
+  'すべての質問に、星でお答えください':'Please answer all questions with stars', 'ご協力ありがとうございました':'Thank you for your cooperation', 'リストの商品をすべて取り消しますか？':'Clear all items in the list?', '取り消す':'Clear',
+  'まだご注文がありません':'No orders yet', 'お会計に進む':'Go to checkout', 'お会計を取り消して、ご注文にもどりますか？':'Cancel the check and go back to ordering?', '申し訳ございません。こちらの商品は売り切れです':'Sorry, this item is sold out',
+  'ごはん':'Rice', 'めん':'Noodles', 'おかず':'Dishes', 'サイド':'Sides', 'デザート':'Desserts', 'ドリンク':'Drinks', '定番':'Classic', '丼もの':'Rice bowls', 'ラーメン':'Ramen', 'うどん':'Udon', 'パスタ':'Pasta', '揚げもの':'Fried', 'アイス':'Ice cream', 'ケーキ':'Cake', 'ジュース':'Juice', 'お茶':'Tea',
+  'カレーライス':'Curry rice', 'オムライス':'Omelet rice', '親子丼':'Chicken and egg bowl', 'チャーハン':'Fried rice', 'おにぎりセット':'Rice ball set', 'しょうゆラーメン':'Soy sauce ramen', 'みそラーメン':'Miso ramen', 'きつねうどん':'Kitsune udon', 'ミートソース':'Spaghetti meat sauce', '焼きそば':'Yakisoba',
+  'ハンバーグ':'Hamburg steak', 'からあげ':'Fried chicken', 'エビフライ':'Fried shrimp', 'ぎょうざ':'Gyoza', 'たまご焼き':'Rolled omelet', 'ポテトフライ':'French fries', 'サラダ':'Salad', 'みそ汁':'Miso soup', 'コーンスープ':'Corn soup', 'お子さまランチ':'Kids lunch', 'キッズカレー':'Kids curry',
+  'ソフトクリーム':'Soft serve', 'プリン':'Pudding', 'いちごパフェ':'Strawberry parfait', 'ショートケーキ':'Shortcake', 'パンケーキ':'Pancakes', 'オレンジジュース':'Orange juice', 'りんごジュース':'Apple juice', 'コーラ':'Cola', 'メロンソーダ':'Melon soda', '牛乳':'Milk',
+  '普通':'Regular', '少なめ':'Less', '大盛り':'Large', 'ごはんの量':'Rice amount', 'めんの量':'Noodle amount', 'トッピング':'Toppings', 'ソース':'Sauce', 'サイズ':'Size', '氷':'Ice', '温度':'Temperature', '辛さ':'Spiciness', 'おもちゃ':'Toy', 'ドレッシング':'Dressing', '種類':'Type',
+  'あまくち':'Mild', 'ちゅうから':'Medium', 'からくち':'Hot', 'つめたい':'Cold', 'あたたかい':'Hot', 'チャーシュー':'Roast pork', '味付けたまご':'Seasoned egg', 'のり':'Seaweed', 'コーン':'Corn', 'デミグラス':'Demi-glace', '和風おろし':'Japanese style', 'チーズ':'Cheese',
+  '単品':'Single', 'ライスセット':'With rice', 'パンセット':'With bread', 'チョコソース':'Chocolate sauce', 'いちご':'Strawberry', 'ホイップ':'Whipped cream', 'くるま':'Car', 'ぬいぐるみ':'Plush toy', 'シール':'Stickers', 'ごま':'Sesame', '和風':'Japanese', 'フレンチ':'French', 'アイスのせ':'Ice cream topping', 'アイスをのせる':'Add ice cream',
+  'えび':'Shrimp', 'かに':'Crab', 'くるみ':'Walnut', '小麦':'Wheat', 'そば':'Buckwheat', '卵':'Egg', '乳':'Milk', '落花生':'Peanut', '大豆':'Soy', '鶏肉':'Chicken', '豚肉':'Pork', '牛肉':'Beef'
+};
+const EN_RX = [
+  [/^(\d+)番$/, 'Table $1'], [/^合計 (\d+)点$/, 'Total $1 items'], [/^残り (\d+)分$/, '$1 min left'], [/^人気(\d)位$/, 'Popular #$1'], [/^お一人さま (¥[\d,]+)$/, 'Per person $1'],
+  [/^お会計 (¥[\d,]+)$/, 'Check $1'], [/^大人 (\d+)名$/, 'Adults $1'], [/^お子さま (\d+)名$/, 'Children $1'], [/^(\d+)点$/, '$1 items'], [/^(\d+)分$/, '$1 min'],
+  [/^ステップ (\d+)／(\d+)　「(.+)」をお選びください$/, (m, a, b, c) => `Step ${a}/${b}: choose "${tr(c) || c}"`], [/^「(.+)」をお選びください$/, (m, a) => `Please choose "${tr(a) || a}"`],
+  [/^(.+) を(リスト|カート)に追加しました$/, (m, a, b) => `Added ${tr(a) || a} to the ${b === 'リスト' ? 'list' : 'cart'}`], [/^店員をお呼びしました（(.+)）。少々お待ちください$/, (m, a) => `Staff called (${tr(a) || a}). Please wait a moment`],
+  [/^まもなくラストオーダーです（(.+)）$/, 'Last order soon ($1)'], [/^「(.+)」の検索結果$/, 'Results for "$1"'], [/^クーポン (.+)$/, (m, a) => `Coupon ${a}`], [/^テーブル (\S+)$/, 'Table $1'],
+  [/^メニュー番号「(.+)」は見つかりません$/, 'Menu number "$1" not found'], [/^(¥[\d,]+)以上$/, '$1 or more']
+];
+function tr(t){
+  if (EN[t] != null) return EN[t];
+  const it = S.items.find(x => x.name === t && x.en); if (it) return it.en;
+  const c = catsOf().find(x => x.name === t && x.en); if (c) return c.en;
+  for (const [rx, rep] of EN_RX) if (rx.test(t)) return t.replace(rx, rep);
+  return null;
+}
+/* ふりがな（よく使う言葉の読み） */
+const FURI_D = {'食べ放題':'たべほうだい', '食堂':'しょくどう', '子':'こ', '受付':'うけつけ', '人気':'にんき', '飲み放題':'のみほうだい', '消費税':'しょうひぜい', '調理中':'ちょうりちゅう', '受付済み':'うけつけずみ', '全取消':'ぜんとりけし', '準備中':'じゅんびちゅう', '承りました':'うけたまわりました', '切り替わります':'きりかわります', '読み取って':'よみとって', '売り切れ':'うりきれ', '取り消す':'とりけす', '取り皿':'とりざら', '呼び出し':'よびだし', '割り勘':'わりかん', '締め切り':'しめきり', '味付け':'あじつけ', '申し訳':'もうしわけ', '焼き':'やき', '大盛り':'おおもり', '少なめ':'すくなめ',
+  '注文':'ちゅうもん', '送信':'そうしん', '会計':'かいけい', '店員':'てんいん', '呼出':'よびだし', '番号':'ばんごう', '入力':'にゅうりょく', '合計':'ごうけい', '税込':'ぜいこみ', '履歴':'りれき', '確認':'かくにん', '料理':'りょうり', '商品':'しょうひん', '取消':'とりけし', '追加':'ついか', '選択':'せんたく', '人数':'にんずう', '大人':'おとな', '来店':'らいてん', '本日':'ほんじつ', '利用':'りよう', '方法':'ほうほう', '画面':'がめん', '表示':'ひょうじ', '準備':'じゅんび', '完了':'かんりょう', '明細':'めいさい', '点数':'てんすう', '金額':'きんがく', '支払':'しはら', '自動':'じどう', '質問':'しつもん', '対応':'たいおう', '協力':'きょうりょく', '時間':'じかん', '終了':'しゅうりょう', '対象':'たいしょう', '放題':'ほうだい', '用件':'ようけん', '一緒':'いっしょ', '少々':'しょうしょう', '閉':'と', '決定':'けってい', '検索':'けんさく', '結果':'けっか', '名前':'なまえ', '管理':'かんり', '設定':'せってい', '人気':'にんき', '一人':'ひとり', '内容':'ないよう', '最初':'さいしょ', '写真':'しゃしん', '右側':'みぎがわ', '変更':'へんこう', '今日':'きょう', '定番':'ていばん', '丼':'どん', '普通':'ふつう', '種類':'しゅるい', '温度':'おんど', '辛':'から', '和風':'わふう', '単品':'たんぴん', '果汁':'かじゅう', '親子':'おやこ', '牛乳':'ぎゅうにゅう', '緑茶':'りょくちゃ', '麦茶':'むぎちゃ', '汁':'しる', '茶':'ちゃ', '小麦':'こむぎ', '卵':'たまご', '乳':'にゅう', '落花生':'らっかせい', '大豆':'だいず', '鶏肉':'とりにく', '豚肉':'ぶたにく', '牛肉':'ぎゅうにく', '氷':'こおり', '水':'みず', '箸':'はし', '味':'あじ', '星':'ほし', '残':'のこ', '量':'りょう', '番':'ばん', '円':'えん', '名':'めい', '分':'ふん', '点':'てん', '位':'い', '様':'さま', '大':'だい', '中':'ちゅう', '小':'しょう', '済':'ず', '待':'ま', '届':'とど', '選':'えら', '押':'お', '書':'か', '見':'み', '来':'き', '過':'す', '行':'おこな', '伝':'つた', '終':'お', '心':'こころ', '使':'つか', '始':'はじ', '探':'さが', '切':'き', '開':'ひら', '数':'かず', '内':'うち', '実':'じつ', '後':'あと', '前':'まえ', '上':'うえ', '下':'した', '何':'なに', '方':'かた', '人':'にん', '品':'ひん', '席':'せき', '店':'みせ', '申':'もう', '協':'きょう', '力':'りょく', '受':'う', '付':'つ', '取':'と', '読':'よ', '消':'け', '入':'い', '出':'だ', '持':'も', '増':'ふ', '減':'へ', '自':'じ', '動':'どう'};
+const FURI_RX = new RegExp(Object.keys(FURI_D).sort((a, b) => b.length - a.length).join('|'), 'g');
+const SKIP = new Set(['SCRIPT', 'STYLE', 'RUBY', 'RT', 'INPUT', 'TEXTAREA', 'svg', 'SVG', 'TITLE']);
+function langApply(root){
+  if (!root || !langOn()) return;
+  const nodes = []; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode:n => { for (let p = n.parentNode; p && p !== root.parentNode; p = p.parentNode){ if (SKIP.has(p.nodeName) || (p.classList && p.classList.contains('nofuri'))) return NodeFilter.FILTER_REJECT; } return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }});
+  while (w.nextNode()) nodes.push(w.currentNode);
+  if (root.nodeType === 3 && root.nodeValue.trim()) nodes.push(root);
+  nodes.forEach(n => {
+    const raw = n.nodeValue, t = raw.trim();
+    if (LANG === 'en'){ const e = tr(t); if (e != null && e !== t) n.nodeValue = raw.replace(t, e); return; }
+    if (!FURI || !/[\u4e00-\u9fff]/.test(t)) return;
+    const it = S.items.find(x => x.name === t && x.kana);
+    FURI_RX.lastIndex = 0; if (!it && !FURI_RX.test(raw)) return; FURI_RX.lastIndex = 0;
+    const frag = document.createDocumentFragment();
+    if (it){ const r = document.createElement('ruby'); r.textContent = raw; const rt = document.createElement('rt'); rt.textContent = it.kana; r.appendChild(rt); frag.appendChild(r); }
+    else { let last = 0; raw.replace(FURI_RX, (m, i) => { if (i > last) frag.appendChild(document.createTextNode(raw.slice(last, i))); const r = document.createElement('ruby'); r.textContent = m; const rt = document.createElement('rt'); rt.textContent = FURI_D[m]; r.appendChild(rt); frag.appendChild(r); last = i + m.length; return m; }); if (last < raw.length) frag.appendChild(document.createTextNode(raw.slice(last))); }
+    const wrap = document.createElement('span'); wrap.className = 'fr'; wrap.appendChild(frag);
+    if (n.parentNode) n.parentNode.replaceChild(wrap, n);
+  });
+  if (LANG === 'en') $$('input[placeholder]', root.nodeType === 1 ? root : document).forEach(i => { const e = tr(i.placeholder); if (e) i.placeholder = e; });
+}
+new MutationObserver(ms => { if (!langOn()) return; ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 || n.nodeType === 3) langApply(n.nodeType === 3 ? n : n); })); }).observe(document.body, {childList:true, subtree:true});
 
 /* ===================== 店舗タブレット ===================== */
-const TV = {view:'top', cat:'rec', sub:'', list:true, taps:0};
+const TV = {view:'top', cat:'rec', sub:'', list:true, taps:0, idle:Date.now(), saver:false, si:0};
 function startTablet(store, table){
-  TV.view = 'top'; TV.cat = 'rec'; TV.sub = '';
+  Object.assign(TV, {view:'top', cat:'rec', sub:'', idle:Date.now(), saver:false});
   startOrder(store, table, 'tablet', tabDraw);
 }
 function tabDraw(){
   if (ROUTE.page !== 't') return;
   applyTheme('t', S.info && S.info.tcolor);
   const app = $('#app'), sc = $('#tgrid') ? $('#tgrid').scrollTop : 0, name = (S.info && S.info.name) || DEF_STORE.name;
-  const pending = billPending(), paidNow = justPaid();
-  let view = pending ? 'billing' : paidNow ? 'paid' : TV.view;
+  const pending = billPending(), paidNow = justPaid(), noSes = !(S.tdoc && S.tdoc.session);
+  let view = pending ? 'billing' : paidNow ? 'paid' : noSes ? 'people' : TV.view;
   const cats = catsOf(), cat = cats.find(c => c.id === TV.cat) || cats[0];
   let main;
-  if (view === 'billing') main = billCodeHTML('tab');
-  else if (view === 'paid') main = thanksHTML('tab');
+  if (view === 'billing') main = `<div class="tscroll">${billCodeHTML('tab')}</div>`;
+  else if (view === 'paid') main = `<div class="tscroll">${thanksHTML('tab')}</div>`;
+  else if (view === 'people') main = `<div class="tscroll">${peopleHTML('tab')}</div>`;
   else if (view === 'top') main = tabTop(name);
   else if (view === 'hist') main = `<div class="tscroll">${histHTML('tab')}</div>`;
-  else if (view === 'bill') main = `<div class="tscroll"><div class="tbill"><h2>${IC.receipt()}お会計</h2>${histHTML('tab').replace(/<h2>.*?<\/h2>/, '')}<button class="btn pay big" data-tdo="startbill">${IC.yen()}お会計する</button><p class="cnote">お会計は、なかよしレジで行います</p></div></div>`;
+  else if (view === 'bill') main = `<div class="tscroll"><div class="tbill"><h2>${IC.receipt()}お会計の明細</h2>${billDetailHTML('tab')}</div></div>`;
   else {
     const list = itemsOf(cat.id, TV.sub);
     main = !S.items.length ? noMenu() : `<div class="tgrid" id="tgrid">${list.length ? list.map(it => tabCard(it)).join('') : '<p class="none">このカテゴリーには商品がありません</p>'}</div>`;
   }
-  const lines = S.cart.map((l, i) => `<div class="tl"><div class="tln"><b>${esc(l.name)}</b>${l.opts.length ? `<small>${esc(optLine(l))}</small>` : ''}<em>${yen(l.unit * l.q)}</em></div><div class="tlq"><button data-tq="${i}:-1">${IC.minus()}</button><b>${l.q}</b><button data-tq="${i}:1">${IC.plus()}</button></div></div>`).join('');
+  const lines = S.cart.map((l, i) => `<div class="tl"><div class="tln"><b>${esc(l.name)}</b>${l.opts.length ? `<small>${esc(optLine(l))}</small>` : ''}<em>${yen(lineUnit(l) * l.q)}</em></div><div class="tlq"><button data-tq="${i}:-1">${IC.minus()}</button><b>${l.q}</b><button data-tq="${i}:1">${IC.plus()}</button></div></div>`).join('');
+  const lo = loState(), sendOK = S.cart.length && !pending && !noSes && lo !== 'closed';
   app.innerHTML = `<div class="tabl ${TV.list ? '' : 'nolist'}">
-    <header class="ttop"><span class="tsig">${IC.wifi()}${IC.battery()}</span><button class="tno" data-tno><small>テーブル</small><b>${esc(S.t)}</b></button>
-      <div class="marq"><span>${esc((S.info && S.info.msg) || DEF_STORE.msg)}</span></div>
+    <header class="ttop"><button class="tno" data-tno><small>テーブル</small><b>${esc(S.t)}</b></button>
+      ${planNow() ? planChip() : `<div class="marq"><span>${esc((S.info && S.info.msg) || DEF_STORE.msg)}</span></div>`}
+      <button class="tbtn sq" data-tdo="num">${IC.hash()}<span>番号入力</span></button><button class="tbtn sq" data-tdo="lang">${IC.globe()}<span>${LANG === 'en' ? '日本語' : 'English'}</span></button><button class="tbtn sq ${FURI ? 'on' : ''}" data-tdo="furi">${IC.furi()}<span>ふりがな</span></button>
       <button class="tbtn" data-tdo="call">${IC.bell()}<span>店員呼出</span></button><button class="tbtn" data-tdo="qr">${IC.qr()}<span>スマホで注文</span></button></header>
     <nav class="tcats">${cats.map(c => `<button class="${view === 'menu' && TV.cat === c.id ? 'on' : ''}" data-tcat="${c.id}">${IC[c.icon || 'fork']()}<span>${esc(c.name)}</span></button>`).join('')}</nav>
-    <nav class="tsubs">${view === 'menu' ? (cat.subs || []).length ? ['', ...cat.subs].map(s => `<button class="${TV.sub === s ? 'on' : ''}" data-tsub="${esc(s)}">${s ? esc(s) : 'すべて'}</button>`).join('') : `<span class="tsubt">${IC[cat.icon || 'fork']()}${esc(cat.name)}</span>` : `<span class="tsubt">${IC.store()}${esc(name)}</span>`}</nav>
+    <nav class="tsubs">${loBanner() || (view === 'menu' ? (cat.subs || []).length ? ['', ...cat.subs].map(s => `<button class="${TV.sub === s ? 'on' : ''}" data-tsub="${esc(s)}">${s ? esc(s) : 'すべて'}</button>`).join('') : `<span class="tsubt">${IC[cat.icon || 'fork']()}${esc(cat.name)}</span>` : `<span class="tsubt">${IC.store()}${esc(name)}</span>`)}${(S.info && (S.info.plans || []).length) && !noSes && !planNow() && !pending ? `<button class="planbtn" data-tdo="plan">${IC.clock()}食べ放題・飲み放題</button>` : ''}</nav>
     <main class="tmain">${main}</main>
     <aside class="tlist"><button class="tlh" data-tlist>${IC.list()}<span>ご注文リスト</span><em>${cartCount()}</em>${IC[TV.list ? 'next' : 'back']()}</button>
       <div class="tlb">${lines || `<p class="tlnone">${IC.cart()}<span>商品を選ぶと、<br>ここに表示されます</span></p>`}</div>
@@ -820,14 +1153,16 @@ function tabDraw(){
     <footer class="tbar">
       <button class="${view === 'top' ? 'on' : ''}" data-tview="top">${IC.home()}<span>TOP</span></button>
       <button class="${view === 'menu' ? 'on' : ''}" data-tview="menu">${IC.pen()}<span>注文</span></button>
-      <button class="${view === 'hist' ? 'on' : ''}" data-tview="hist">${IC.clock()}<span>りれき</span>${sessOrders().length ? `<i>${sessOrders().length}</i>` : ''}</button>
+      <button class="${view === 'hist' ? 'on' : ''}" data-tview="hist">${IC.clock()}<span>りれき</span>${sessOrders().filter(o => o.kind !== 'plan').length ? `<i>${sessOrders().filter(o => o.kind !== 'plan').length}</i>` : ''}</button>
       <button class="${view === 'bill' || view === 'billing' ? 'on' : ''}" data-tview="bill">${IC.yen()}<span>お会計</span></button>
-      <button class="tsend" data-tdo="send" ${S.cart.length && !pending ? '' : 'disabled'}>${IC.send()}<span>注文送信</span>${cartCount() ? `<i>${cartCount()}</i>` : ''}</button></footer></div>`;
+      <button class="tsend" data-tdo="send" ${sendOK ? '' : 'disabled'}>${IC.send()}<span>注文送信</span>${cartCount() ? `<i>${cartCount()}</i>` : ''}</button></footer></div>`;
   const g = $('#tgrid'); if (g) g.scrollTop = sc;
+  langApply(app);
 }
 function tabCard(it){
-  return `<button class="tcard ${it.soldout ? 'sold' : ''}" data-titem="${it.id}">${it.rank ? `<span class="crown r${it.rank}">${IC.crown()}<b>${it.rank}</b></span>` : ''}${it.rec && !it.rank ? `<span class="recb">${IC.star()}おすすめ</span>` : ''}
-    <div class="tpic">${itemPic(it)}${it.soldout ? '<span class="soldb">売り切れ</span>' : ''}</div><div class="tci"><b>${esc(it.name)}</b><span><em>${yen(it.price)}</em><small>（税込）</small></span></div>${(it.opts || []).length ? `<i class="optb">${IC.list()}</i>` : ''}</button>`;
+  const free = planCovers(it);
+  return `<button class="tcard ${it.soldout ? 'sold' : ''}" data-titem="${it.id}">${it.rank ? `<span class="crown r${it.rank}">${IC.crown()}<b>${it.rank}</b></span>` : ''}${it.rec && !it.rank ? `<span class="recb">${IC.star()}おすすめ</span>` : ''}${it.set ? '<span class="setb2">セット</span>' : ''}
+    <div class="tpic">${itemPic(it)}${it.soldout ? '<span class="soldb">売り切れ</span>' : ''}${free ? '<span class="planb">放題</span>' : ''}${it.no ? `<span class="nob">No.${esc(it.no)}</span>` : ''}</div><div class="tci"><b>${esc(it.name)}</b><span><em>${yen(basePrice(it))}</em><small>（税込）</small></span></div>${(it.opts || []).length ? `<i class="optb">${IC.list()}</i>` : ''}</button>`;
 }
 function tabTop(name){
   const rec = S.items.filter(it => it.rec).slice(0, 6);
@@ -837,6 +1172,18 @@ function tabTop(name){
     ${rec.length ? `<h3 class="sect">${IC.star()}本日のおすすめ</h3><div class="trec">${rec.map(it => tabCard(it)).join('')}</div>` : ''}
     <h3 class="sect">${IC.info()}ご利用方法</h3><div class="howto">${[['fork', '料理を選ぶ', '写真をタッチして、数やオプションを選びます'], ['list', 'リストを確認', '右側のリストで、数を変更できます'], ['send', '注文送信', '「注文送信」を押すと、キッチンに届きます'], ['yen', 'お会計', '「お会計」を押して、番号をレジでお伝えください']].map(([ic, t, d], i) => `<div><em>${i + 1}</em>${IC[ic]()}<b>${t}</b><small>${d}</small></div>`).join('')}</div></div></div>`;
 }
+/* ---------- 待ち受け画面（しばらく触らないと、おすすめのスライド） ---------- */
+function saverOn(){
+  const l = (S.items.filter(it => it.rec && !it.soldout).length ? S.items.filter(it => it.rec && !it.soldout) : S.items.filter(it => !it.soldout));
+  if (!l.length || TV.saver) return;
+  TV.saver = true; let s = $('#saver'); if (!s){ s = document.createElement('div'); s.id = 'saver'; document.body.appendChild(s); }
+  const show = () => { const it = l[TV.si++ % l.length]; s.innerHTML = `<div class="svs"><div class="svp">${itemPic(it)}</div><div class="svt"><small>${IC.star()}本日のおすすめ</small><h1>${esc(it.name)}</h1><p>${esc(it.desc || '')}</p><b>${yen(basePrice(it))}<small>（税込）</small></b></div></div><div class="svh">${IC.hand()}<span>画面をタッチしてください</span></div><div class="svname">${esc((S.info && S.info.name) || '')}　テーブル ${esc(S.t)}</div>`; langApply(s); };
+  show(); s.classList.add('on'); clearInterval(TV.st); TV.st = setInterval(show, 6000);
+}
+function saverOff(){ TV.idle = Date.now(); if (!TV.saver) return; TV.saver = false; clearInterval(TV.st); const s = $('#saver'); if (s) s.classList.remove('on'); }
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, e => { if (TV.saver){ e.preventDefault(); e.stopPropagation(); saverOff(); return; } TV.idle = Date.now(); }, true));
+setInterval(() => { if (ROUTE.page === 't' && !TV.saver && Date.now() - TV.idle > 90e3 && !$('#ov.on') && !billPending() && !S.cart.length) saverOn(); if (ROUTE.page !== 't' && TV.saver) saverOff(); }, 5000);
+/* ---------- 設定 ---------- */
 function tabSettings(){
   dialog(`<h2>${IC.gear()}タブレットの設定</h2><div class="form"><label>テーブル番号<input id="stno" inputmode="numeric" maxlength="2" value="${esc(S.t)}"></label>
     <label class="row">音<button class="tog ${SET.sound ? 'on' : ''}" data-d="snd">${SET.sound ? 'オン' : 'オフ'}</button></label><label class="row">声<button class="tog ${SET.voice ? 'on' : ''}" data-d="vc">${SET.voice ? 'オン' : 'オフ'}</button></label>
@@ -854,7 +1201,7 @@ document.addEventListener('click', e => {
   const t = e.target;
   const c = t.closest('[data-tcat]'); if (c){ SFX.tap(); TV.cat = c.dataset.tcat; TV.sub = ''; TV.view = 'menu'; tabDraw(); const g = $('#tgrid'); if (g) g.scrollTop = 0; return; }
   const sb = t.closest('[data-tsub]'); if (sb){ SFX.tap(); TV.sub = sb.dataset.tsub; tabDraw(); return; }
-  const it = t.closest('[data-titem]'); if (it){ itemDlg(it.dataset.titem, 'tab'); return; }
+  const it = t.closest('[data-titem]'); if (it){ if (!(S.tdoc && S.tdoc.session)){ SFX.err(); toast('はじめに、ご来店の人数をお選びください'); return; } itemDlg(it.dataset.titem, 'tab'); return; }
   const q = t.closest('[data-tq]'); if (q){ const [i, d] = q.dataset.tq.split(':').map(Number); cartQty(i, d); tabDraw(); return; }
   const v = t.closest('[data-tview]'); if (v){ SFX.tap(); TV.view = v.dataset.tview; tabDraw(); return; }
   if (t.closest('[data-tlist]')){ SFX.tap(); TV.list = !TV.list; tabDraw(); return; }
@@ -862,47 +1209,55 @@ document.addEventListener('click', e => {
   const d = t.closest('[data-tdo]'); if (!d) return;
   const a = d.dataset.tdo;
   if (a === 'send') sendOrder('tab');
-  else if (a === 'call') callStaff();
+  else if (a === 'call') callStaff('tab');
+  else if (a === 'plan') planDlg('tab');
+  else if (a === 'num') numDlg('tab');
+  else if (a === 'lang'){ SFX.tap(); setLang(LANG === 'en' ? 'ja' : 'en'); }
+  else if (a === 'furi'){ SFX.tap(); setFuri(!FURI); }
   else if (a === 'clr'){ if (!S.cart.length) return; ask('リストの商品をすべて取り消しますか？', '取り消す', 'もどる').then(y => { if (y){ cartClear(); SFX.del(); tabDraw(); } }); }
   else if (a === 'qr'){ SFX.tap(); dialog(`<div class="qrdlg"><h2>${IC.phone()}スマートフォンで注文</h2><div class="qr">${qrSVG(mobileURL(S.store, S.t))}</div><p>スマートフォンのカメラで読み取ると、テーブル ${esc(S.t)} のご注文ができます</p><button class="btn main" data-d="x">閉じる</button></div>`, () => closeDlg()); }
-  else if (a === 'startbill') startBill();
 });
 
 /* ===================== モバイルオーダー（お客さまのスマートフォン） ===================== */
 const MV = {search:false, q:'', act:'', sheet:''};
 function startMobile(store, table){ MV.search = false; MV.q = ''; MV.sheet = ''; startOrder(store, table, 'mobile', mobDraw); }
 function mobRow(it){
-  return `<button class="mrow ${it.soldout ? 'sold' : ''}" data-mitem="${it.id}"><div class="mpic">${itemPic(it)}${it.soldout ? '<span class="soldb">売り切れ</span>' : ''}</div>
-    <div class="mri"><b>${esc(it.name)}</b>${it.desc ? `<small>${esc(it.desc)}</small>` : ''}<span><em>${yen(it.price)}</em><i>（税込）</i>${it.rank ? `<u class="mrank">${IC.crown()}人気${it.rank}位</u>` : ''}</span></div>${it.soldout ? '' : `<i class="madd">${IC.plus()}</i>`}</button>`;
+  return `<button class="mrow ${it.soldout ? 'sold' : ''}" data-mitem="${it.id}"><div class="mpic">${itemPic(it)}${it.soldout ? '<span class="soldb">売り切れ</span>' : ''}${planCovers(it) ? '<span class="planb">放題</span>' : ''}</div>
+    <div class="mri"><b>${it.no ? `<u class="mno">No.${esc(it.no)}</u>` : ''}${esc(it.name)}${it.set ? '<u class="msetb">セット</u>' : ''}</b>${it.desc ? `<small>${esc(it.desc)}</small>` : ''}<span><em>${yen(basePrice(it))}</em><i>（税込）</i>${it.rank ? `<u class="mrank">${IC.crown()}人気${it.rank}位</u>` : ''}</span></div>${it.soldout ? '' : `<i class="madd">${IC.plus()}</i>`}</button>`;
 }
 function mobDraw(){
   if (ROUTE.page !== 'm') return;
   applyTheme('m', S.info && S.info.mcolor);
   const app = $('#app'), ml = $('#mlist'), sc = ml ? ml.scrollTop : 0, name = (S.info && S.info.name) || DEF_STORE.name;
-  const cats = catsOf().filter(c => c.id !== 'rec'), rec = S.items.filter(it => it.rec), n = cartCount();
+  const cats = catsOf().filter(c => c.id !== 'rec'), rec = S.items.filter(it => it.rec), n = cartCount(), noSes = !(S.tdoc && S.tdoc.session);
   let body;
   if (billPending()) body = `<div class="mfull">${billCodeHTML('mob')}</div>`;
   else if (justPaid()) body = `<div class="mfull">${thanksHTML('mob')}</div>`;
+  else if (noSes) body = `<div class="mfull">${peopleHTML('mob')}</div>`;
   else if (!S.items.length) body = `<div class="mfull">${noMenu()}</div>`;
   else if (MV.q){
-    const l = S.items.filter(it => (it.name + (it.desc || '')).includes(MV.q));
+    const l = S.items.filter(it => (it.name + (it.desc || '') + (it.en || '') + (it.no || '')).toLowerCase().includes(MV.q.toLowerCase()));
     body = `<main class="mlist wide" id="mlist"><h3 class="msec">${IC.search()}「${esc(MV.q)}」の検索結果</h3>${l.length ? l.map(mobRow).join('') : '<p class="none">見つかりませんでした</p>'}</main>`;
   } else {
     const secs = cats.map(c => ({c, l:S.items.filter(it => it.cat === c.id)})).filter(x => x.l.length);
     if (!MV.act) MV.act = rec.length ? 'rec' : secs.length ? secs[0].c.id : '';
     body = `<div class="mbody"><nav class="mside" id="mside">${rec.length ? `<button class="${MV.act === 'rec' ? 'on' : ''}" data-mcat="rec">${IC.star()}<span>おすすめ</span></button>` : ''}${secs.map(x => `<button class="${MV.act === x.c.id ? 'on' : ''}" data-mcat="${x.c.id}">${IC[x.c.icon || 'fork']()}<span>${esc(x.c.name)}</span></button>`).join('')}</nav>
-      <main class="mlist" id="mlist">${rec.length ? `<section id="ms-rec"><h3 class="msec">本日のおすすめ</h3><div class="mrec">${rec.map(it => `<button class="mrc ${it.soldout ? 'sold' : ''}" data-mitem="${it.id}"><div class="mpic">${itemPic(it)}</div><b>${esc(it.name)}</b><span>${yen(it.price)}<small>（税込）</small></span></button>`).join('')}</div></section>` : ''}
+      <main class="mlist" id="mlist">${(S.info && (S.info.plans || []).length) && !planNow() ? `<button class="mplan" data-mdo="plan">${IC.clock()}<span>食べ放題・飲み放題プラン</span>${IC.next()}</button>` : ''}
+      ${rec.length ? `<section id="ms-rec"><h3 class="msec">本日のおすすめ</h3><div class="mrec">${rec.map(it => `<button class="mrc ${it.soldout ? 'sold' : ''}" data-mitem="${it.id}"><div class="mpic">${itemPic(it)}${planCovers(it) ? '<span class="planb">放題</span>' : ''}</div><b>${esc(it.name)}</b><span>${yen(basePrice(it))}<small>（税込）</small></span></button>`).join('')}</div></section>` : ''}
       ${secs.map(x => `<section id="ms-${x.c.id}"><h3 class="msec">${esc(x.c.name)}</h3>${x.l.map(mobRow).join('')}</section>`).join('')}<div class="mpadb"></div></main></div>`;
   }
+  const active = !billPending() && !justPaid() && !noSes && S.items.length;
   app.innerHTML = `<div class="mob">
-    <header class="mtop"><button class="mic" data-msearch>${IC.search()}</button><div class="mtt"><b>${esc(S.t)}番</b><small>${esc(name)}</small></div><button class="mic" data-mhelp>${IC.info()}</button></header>
-    ${MV.search ? `<div class="msearch">${IC.search()}<input id="mq" placeholder="料理の名前で探す" value="${esc(MV.q)}"><button data-mqx>${IC.x()}</button></div>` : ''}
+    <header class="mtop"><button class="mic" data-msearch>${IC.search()}</button><button class="mic" data-mdo="num">${IC.hash()}</button><div class="mtt"><b>${esc(S.t)}番</b><small>${esc(name)}</small></div><button class="mic ${LANG === 'en' ? 'on' : ''}" data-mdo="lang">${IC.globe()}</button><button class="mic" data-mhelp>${IC.info()}</button></header>
+    ${planNow() ? `<div class="mplanbar">${planChip()}</div>` : ''}${loBanner()}
+    ${MV.search ? `<div class="msearch">${IC.search()}<input id="mq" placeholder="料理の名前・番号で探す" value="${esc(MV.q)}"><button data-mqx>${IC.x()}</button></div>` : ''}
     ${body}
-    ${!billPending() && S.items.length ? `<button class="mfab ${n ? 'has' : ''}" data-mcart>${IC.cart()}${n ? `<i>${n}</i>` : ''}</button>` : ''}
-    <footer class="mbar"><button data-mcall>${IC.bell()}<span>呼び出し</span></button><button data-mhist>${IC.receipt()}<span>注文履歴</span><b>${sessOrders().length}</b></button>
+    ${active ? `<button class="mfab ${n ? 'has' : ''}" data-mcart>${IC.cart()}${n ? `<i>${n}</i>` : ''}</button>` : ''}
+    <footer class="mbar"><button data-mcall>${IC.bell()}<span>呼び出し</span></button><button data-mhist>${IC.receipt()}<span>注文履歴</span><b>${sessOrders().filter(o => o.kind !== 'plan').length}</b></button>
       <button class="mcartb ${n ? 'has' : ''}" data-mcart>${n ? `${IC.cart()}<span>カートを見る<small>${n}点　${yen(cartTotal())}</small></span>` : '<span>カートに<br>商品がありません</span>'}</button></footer></div>`;
   const m2 = $('#mlist'); if (m2){ m2.scrollTop = sc; m2.onscroll = mobSpy; }
   if (MV.search){ const q = $('#mq'); q.oninput = () => { MV.q = q.value.trim(); mobDraw(); const q2 = $('#mq'); if (q2){ q2.focus(); q2.setSelectionRange(q2.value.length, q2.value.length); } }; }
+  langApply(app);
 }
 function mobSpy(){
   const ml = $('#mlist'); if (!ml) return; let act = '';
@@ -911,60 +1266,95 @@ function mobSpy(){
 }
 function mobCart(){
   MV.sheet = 'cart';
-  dialog(`<div class="msheet"><div class="mgrab"></div><h2>${IC.cart()}カート</h2>${S.cart.length ? `<div class="mcl">${S.cart.map((l, i) => `<div class="mcli"><div><b>${esc(l.name)}</b>${l.opts.length ? `<small>${esc(optLine(l))}</small>` : ''}<em>${yen(l.unit * l.q)}</em></div><div class="qbox sm"><button data-d="q${i}:-1">${IC.minus()}</button><b>${l.q}</b><button data-d="q${i}:1">${IC.plus()}</button></div></div>`).join('')}</div>
-    <div class="ctot"><span>合計 ${cartCount()}点</span><b>${yen(cartTotal())}</b></div><button class="btn main big" data-d="send">${IC.send()}注文を確定する</button>` : `<p class="none">${IC.cart()}カートに商品がありません</p>`}<button class="btn gray" data-d="x">閉じる</button></div>`, d => {
+  dialog(`<div class="msheet"><div class="mgrab"></div><h2>${IC.cart()}カート</h2>${S.cart.length ? `<div class="mcl">${S.cart.map((l, i) => `<div class="mcli"><div><b>${esc(l.name)}</b>${l.opts.length ? `<small>${esc(optLine(l))}</small>` : ''}<em>${yen(lineUnit(l) * l.q)}</em></div><div class="qbox sm"><button data-d="q${i}:-1">${IC.minus()}</button><b>${l.q}</b><button data-d="q${i}:1">${IC.plus()}</button></div></div>`).join('')}</div>
+    <div class="ctot"><span>合計 ${cartCount()}点</span><b>${yen(cartTotal())}</b></div>${sugHTML()}<button class="btn main big" data-d="send">${IC.send()}注文を確定する</button>` : `<p class="none">${IC.cart()}カートに商品がありません</p>`}<button class="btn gray" data-d="x">閉じる</button></div>`, d => {
       if (d === 'x'){ MV.sheet = ''; closeDlg(); return; }
+      if (d.startsWith('sug:')){ MV.sheet = ''; closeDlg(); itemDlg(d.slice(4), 'mob'); return; }
       if (d[0] === 'q'){ const [i, v] = d.slice(1).split(':').map(Number); cartQty(i, v); mobDraw(); mobCart(); return; }
       if (d === 'send'){ MV.sheet = ''; closeDlg(); sendOrder('mob', true); }
     }, 'sheet');
+  langApply($('#ov'));
 }
 function mobHist(){
   MV.sheet = 'hist';
-  dialog(`<div class="msheet"><div class="mgrab"></div>${histHTML('mob')}${sessOrders().length ? `<button class="btn pay big" data-d="bill">${IC.yen()}お会計する</button><p class="cnote">お会計は、レジで行います</p>` : ''}<button class="btn gray" data-d="x">閉じる</button></div>`, d => {
-    MV.sheet = ''; closeDlg(); if (d === 'bill') startBill();
+  dialog(`<div class="msheet"><div class="mgrab"></div>${histHTML('mob')}${sessOrders().length ? `<button class="btn pay big" data-d="bill">${IC.receipt()}お会計の明細を見る</button>` : ''}<button class="btn gray" data-d="x">閉じる</button></div>`, d => {
+    MV.sheet = ''; closeDlg(); if (d === 'bill') dialog(`<div class="msheet"><div class="mgrab"></div><h2>${IC.receipt()}お会計の明細</h2>${billDetailHTML('mob')}<button class="btn gray" data-d="x">もどる</button></div>`, () => closeDlg(), 'sheet');
+    langApply($('#ov'));
   }, 'sheet');
+  langApply($('#ov'));
+}
+function mobHelp(){
+  dialog(`<div class="msheet"><div class="mgrab"></div><h2>${IC.info()}ご利用方法</h2><div class="howto mob">${[['fork', '料理を選ぶ'], ['cart', 'カートで確認して注文'], ['receipt', '注文履歴からお会計'], ['yen', 'レジで番号をお伝えください']].map(([ic, tx], i) => `<div><em>${i + 1}</em>${IC[ic]()}<b>${tx}</b></div>`).join('')}</div>
+    <div class="mset"><button class="tog ${LANG === 'en' ? 'on' : ''}" data-d="lang">${IC.globe()}English</button><button class="tog ${FURI ? 'on' : ''}" data-d="furi">${IC.furi()}ふりがな</button></div><button class="btn gray" data-d="x">閉じる</button></div>`, d => {
+      if (d === 'lang'){ setLang(LANG === 'en' ? 'ja' : 'en'); mobHelp(); return; }
+      if (d === 'furi'){ setFuri(!FURI); mobHelp(); return; }
+      closeDlg();
+    }, 'sheet');
+  langApply($('#ov'));
 }
 document.addEventListener('click', e => {
   if (ROUTE.page !== 'm') return;
   const t = e.target;
-  const it = t.closest('[data-mitem]'); if (it){ itemDlg(it.dataset.mitem, 'mob'); return; }
+  const it = t.closest('[data-mitem]'); if (it){ itemDlg(it.dataset.mitem, 'mob'); langApply($('#ov')); return; }
   const c = t.closest('[data-mcat]'); if (c){ SFX.tap(); const s = $('#ms-' + c.dataset.mcat), ml = $('#mlist'); if (s && ml) ml.scrollTo({top:s.offsetTop - ml.offsetTop, behavior:'smooth'}); MV.act = c.dataset.mcat; $$('#mside button').forEach(b => b.classList.toggle('on', b === c)); return; }
   if (t.closest('[data-mcart]')){ SFX.tap(); mobCart(); return; }
   if (t.closest('[data-mhist]')){ SFX.tap(); mobHist(); return; }
-  if (t.closest('[data-mcall]')){ callStaff(); return; }
+  if (t.closest('[data-mcall]')){ if (!(S.tdoc && S.tdoc.session)){ SFX.err(); toast('はじめに、ご来店の人数をお選びください'); return; } callStaff('mob'); langApply($('#ov')); return; }
   if (t.closest('[data-msearch]')){ SFX.tap(); MV.search = !MV.search; if (!MV.search) MV.q = ''; mobDraw(); const q = $('#mq'); if (q) q.focus(); return; }
   if (t.closest('[data-mqx]')){ MV.search = false; MV.q = ''; mobDraw(); return; }
-  if (t.closest('[data-mhelp]')){ SFX.tap(); dialog(`<div class="msheet"><div class="mgrab"></div><h2>${IC.info()}ご利用方法</h2><div class="howto mob">${[['fork', '料理を選ぶ'], ['cart', 'カートで確認して注文'], ['receipt', '注文履歴からお会計'], ['yen', 'レジで番号をお伝えください']].map(([ic, tx], i) => `<div><em>${i + 1}</em>${IC[ic]()}<b>${tx}</b></div>`).join('')}</div><button class="btn gray" data-d="x">閉じる</button></div>`, () => closeDlg(), 'sheet'); }
+  if (t.closest('[data-mhelp]')){ SFX.tap(); mobHelp(); return; }
+  const d = t.closest('[data-mdo]'); if (!d) return;
+  if (d.dataset.mdo === 'plan') planDlg('mob');
+  else if (d.dataset.mdo === 'num') numDlg('mob');
+  else if (d.dataset.mdo === 'lang'){ SFX.tap(); setLang(LANG === 'en' ? 'ja' : 'en'); }
+  langApply($('#ov'));
 });
 
 /* ===================== オーダー受付（厨房） ===================== */
-const KV = {tab:'new', orders:[], tables:[], seen:null, info:null, done:{}};
+const KV = {tab:'new', orders:[], tables:[], seen:null, info:null, st:LS.get('toes:station', 'all')};
+const STATIONS = [['all', 'すべて', 'list'], ['f', '料理', 'chef'], ['d', 'ドリンク', 'cup']];
 function startKitchen(store){
   Object.assign(KV, {orders:[], tables:[], seen:null});
   if (!dbInit()){ kitDraw(); return; }
   dbWatchStore(store, d => { KV.info = d; kitDraw(); });
   dbWatchOrdersDay(store, l => {
-    const fresh = KV.seen ? l.filter(o => !KV.seen.has(o.id) && o.status === 'new') : [];
+    l = l.filter(o => o.kind !== 'plan');
+    const fresh = KV.seen ? l.filter(o => !KV.seen.has(o.id) && o.status === 'new' && kLines(o).length) : [];
     KV.seen = new Set(l.map(o => o.id)); KV.orders = l; kitDraw();
-    if (fresh.length){ SFX.order(); say(fresh.map(o => `テーブル${+o.table}番、ご注文です`).join('。')); }
+    if (fresh.length){ SFX.order(); say(fresh.map(o => `テーブル${+o.table}番、${KV.st === 'd' ? 'ドリンクの' : ''}ご注文です`).join('。')); }
   });
-  dbWatchTables(store, l => { const before = KV.tables; KV.tables = l; l.forEach(t => { const b = before.find(x => x.id === t.id); if (t.call && (!b || !b.call || b.call.at !== t.call.at) && before.length){ SFX.bell(); say(`テーブル${+t.id}番で、お呼びです`); } }); kitDraw(); });
+  dbWatchTables(store, l => { const before = KV.tables; KV.tables = l; l.forEach(t => { const b = before.find(x => x.id === t.id); if (t.call && (!b || !b.call || b.call.at !== t.call.at) && before.length){ SFX.bell(); say(`テーブル${+t.id}番で、お呼びです。${t.call.why || ''}`); } }); kitDraw(); });
   kitDraw();
+}
+/* この端末で受け持つ品目（料理・ドリンク） */
+const kLines = o => o.items.map((l, i) => Object.assign({i}, l)).filter(l => KV.st === 'all' || (l.k || 'f') === KV.st);
+function kStatus(o){
+  if (o.status === 'cancel' || o.status === 'served') return o.status;
+  const ls = kLines(o); if (!ls.length) return o.status;
+  if (ls.every(l => l.sv)) return 'served';
+  if (ls.every(l => l.done)) return 'done';
+  return o.status === 'new' && !ls.some(l => l.done) ? 'new' : 'cooking';
 }
 const KTABS = [['new', '新しい注文', 'bell'], ['cooking', '調理中', 'flame'], ['done', 'できあがり', 'tray'], ['all', 'すべて', 'list']];
 const elapsed = t => { const m = Math.floor((Date.now() - t) / 60000); return m < 1 ? 'たった今' : m + '分前'; };
 function kitDraw(){
   if (ROUTE.page !== 'k') return;
-  const cnt = k => KV.orders.filter(o => o.status === k).length;
-  const list = KV.orders.filter(o => KV.tab === 'all' ? true : o.status === KV.tab).slice().sort((a, b) => KV.tab === 'all' ? b.at - a.at : a.at - b.at);
+  const mine = KV.orders.filter(o => kLines(o).length);
+  const cnt = k => mine.filter(o => kStatus(o) === k).length;
+  const list = mine.filter(o => KV.tab === 'all' ? true : kStatus(o) === KV.tab).slice().sort((a, b) => KV.tab === 'all' ? b.at - a.at : a.at - b.at);
   const calls = KV.tables.filter(t => t.call), bills = KV.tables.filter(t => t.bill && !t.bill.paid);
-  const next = {new:['cooking', '調理を開始', 'flame'], cooking:['done', 'できあがり', 'tray'], done:['served', 'お届けしました', 'check']};
-  $('#app').innerHTML = `<div class="kit"><header class="khead">${IC.chef()}<b>オーダー受付</b><small>${esc((KV.info && KV.info.name) || '')}</small><span class="kclock" id="kclock">${hhmm(Date.now())}</span><span class="netinfo">${netDot()}</span><a class="hbtn" href="#/l/${encodeURIComponent(ROUTE.store)}">${IC.table()}注文一覧</a><a class="hbtn" href="#/">${IC.home()}</a></header>
-    ${calls.length || bills.length ? `<div class="kalert">${calls.map(t => `<div class="kcall">${IC.bell()}<b>テーブル ${esc(t.id)}</b><span>お呼びです（${elapsed(t.call.at)}）</span><button data-kcallok="${t.id}">${IC.check()}対応しました</button></div>`).join('')}${bills.map(t => `<div class="kbill">${IC.yen()}<b>テーブル ${esc(t.id)}</b><span>お会計待ち ${yen(t.bill.total)}（番号 ${esc(t.bill.code)}）</span></div>`).join('')}</div>` : ''}
+  const ppl = id => { const t = KV.tables.find(x => x.id === id); return t && t.people ? `大人${t.people.a || 0}・子${t.people.c || 0}` : ''; };
+  $('#app').innerHTML = `<div class="kit"><header class="khead">${IC.chef()}<b>オーダー受付</b><small>${esc((KV.info && KV.info.name) || '')}</small><div class="kst">${STATIONS.map(([k, n, ic]) => `<button class="${KV.st === k ? 'on' : ''}" data-kst="${k}">${IC[ic]()}${n}</button>`).join('')}</div><span class="kclock" id="kclock">${hhmm(Date.now())}</span><span class="netinfo">${netDot()}</span><a class="hbtn" href="#/l/${encodeURIComponent(ROUTE.store)}">${IC.table()}注文一覧</a><a class="hbtn" href="#/">${IC.home()}</a></header>
+    ${calls.length || bills.length ? `<div class="kalert">${calls.map(t => `<div class="kcall">${IC.bell()}<b>テーブル ${esc(t.id)}</b><span>${esc(t.call.why || 'お呼びです')}（${elapsed(t.call.at)}）</span><button data-kcallok="${t.id}">${IC.check()}対応しました</button></div>`).join('')}${bills.map(t => `<div class="kbill">${IC.yen()}<b>テーブル ${esc(t.id)}</b><span>お会計待ち ${yen(t.bill.total)}（番号 ${esc(t.bill.code)}）</span></div>`).join('')}</div>` : ''}
     <nav class="ktabs">${KTABS.map(([k, n, ic]) => `<button class="${KV.tab === k ? 'on' : ''}" data-ktab="${k}">${IC[ic]()}<span>${n}</span>${k !== 'all' && cnt(k) ? `<i>${cnt(k)}</i>` : ''}</button>`).join('')}</nav>
-    <main class="kgrid">${list.length ? list.map(o => `<div class="kt ${o.status}"><div class="kth"><b>${esc(o.table)}</b><div><small>テーブル</small><span>${hhmm(o.at)}　${elapsed(o.at)}</span></div><em class="st ${o.status}">${IC[ST_IC[o.status]]()}${ST_NAME[o.status]}</em></div>
-      <div class="ktb">${o.items.map((l, i) => { const k = o.id + i; return `<button class="kl ${KV.done[k] ? 'ck' : ''}" data-kck="${k}"><em>${l.q}</em><span>${esc(l.name)}${(l.opts || []).length ? `<small>${esc(l.opts.map(x => x.n).join('・'))}</small>` : ''}</span></button>`; }).join('')}</div>
-      <div class="ktf"><small>${o.from === 'mobile' ? IC.phone() + 'スマートフォン' : IC.tablet() + 'タブレット'}</small>${next[o.status] ? `<button class="btn ${o.status}" data-kgo="${o.id}:${next[o.status][0]}">${IC[next[o.status][2]]()}${next[o.status][1]}</button>` : ''}${o.status !== 'cancel' && o.status !== 'served' ? `<button class="kcan" data-kcan="${o.id}">${IC.ban()}</button>` : ''}</div></div>`).join('') : `<p class="none big">${IC.chef('big')}<span>${KV.tab === 'new' ? '新しい注文はありません' : '注文はありません'}</span></p>`}</main></div>`;
+    <main class="kgrid">${list.length ? list.map(o => { const st = kStatus(o), ls = kLines(o), late = st !== 'done' && st !== 'served' && st !== 'cancel' && Date.now() - o.at > 15 * 60e3; return `<div class="kt ${st} ${late ? 'late' : ''}"><div class="kth"><b>${esc(o.table)}</b><div><small>テーブル　${ppl(o.table)}</small><span>${hhmm(o.at)}　${elapsed(o.at)}</span></div><em class="st ${st}">${IC[ST_IC[st]]()}${ST_NAME[st]}</em></div>
+      <div class="ktb">${ls.map(l => `<button class="kl ${l.done ? 'ck' : ''}" data-kln="${o.id}:${l.i}" ${st === 'cancel' || st === 'served' ? 'disabled' : ''}><em>${l.q}</em><span>${esc(l.name)}${(l.opts || []).length ? `<small>${esc(l.opts.map(x => x.n).join('・'))}</small>` : ''}</span><i class="klk">${l.k === 'd' ? IC.cup() : IC.chef()}</i><u>${l.done ? IC.check() + 'できあがり' : 'タッチで完成'}</u></button>`).join('')}</div>
+      <div class="ktf"><small>${o.from === 'mobile' ? IC.phone() + 'スマートフォン' : IC.tablet() + 'タブレット'}</small>${st === 'new' ? `<button class="btn new" data-kgo="${o.id}:cook">${IC.flame()}調理を開始</button>` : st === 'cooking' ? `<button class="btn cooking" data-kgo="${o.id}:done">${IC.tray()}すべてできあがり</button>` : st === 'done' ? `<button class="btn done" data-kgo="${o.id}:serve">${IC.check()}お届けしました</button>` : ''}${st !== 'cancel' && st !== 'served' ? `<button class="kcan" data-kcan="${o.id}">${IC.ban()}</button>` : ''}</div></div>`; }).join('') : `<p class="none big">${IC.chef('big')}<span>${KV.tab === 'new' ? '新しい注文はありません' : '注文はありません'}</span></p>`}</main></div>`;
+}
+function kSave(o, items){
+  const all = items.every(l => l.done), any = items.some(l => l.done);
+  const status = o.status === 'served' || o.status === 'cancel' ? o.status : all ? 'done' : any || o.status === 'cooking' ? 'cooking' : 'new';
+  dbSetOrder(ROUTE.store, o.id, Object.assign({items, status}, status === 'done' && o.status !== 'done' ? {doneAt:Date.now()} : {}));
 }
 setInterval(() => { if (ROUTE.page === 'k'){ const c = $('#kclock'); if (c) c.textContent = hhmm(Date.now()); } }, 20000);
 setInterval(() => { if (ROUTE.page === 'k' && !$('#ov').classList.contains('on')) kitDraw(); }, 60000);
@@ -972,20 +1362,29 @@ document.addEventListener('click', async e => {
   if (ROUTE.page !== 'k') return;
   const t = e.target;
   const tb = t.closest('[data-ktab]'); if (tb){ SFX.tap(); KV.tab = tb.dataset.ktab; kitDraw(); return; }
-  const g = t.closest('[data-kgo]'); if (g){ const [id, st] = g.dataset.kgo.split(':'); SFX.ok(); dbSetOrder(ROUTE.store, id, {status:st, [st + 'At']:Date.now()}); return; }
-  const ck = t.closest('[data-kck]'); if (ck){ SFX.tap(); KV.done[ck.dataset.kck] = !KV.done[ck.dataset.kck]; ck.classList.toggle('ck'); return; }
+  const ks = t.closest('[data-kst]'); if (ks){ SFX.tap(); KV.st = ks.dataset.kst; LS.set('toes:station', KV.st); kitDraw(); return; }
+  const ln = t.closest('[data-kln]'); if (ln){ const [id, i] = ln.dataset.kln.split(':'), o = KV.orders.find(x => x.id === id); if (!o) return; const items = o.items.map(x => Object.assign({}, x)); items[+i].done = items[+i].done ? 0 : Date.now(); SFX.tap(); kSave(o, items); return; }
+  const g = t.closest('[data-kgo]'); if (g){
+    const [id, a] = g.dataset.kgo.split(':'), o = KV.orders.find(x => x.id === id); if (!o) return; SFX.ok();
+    if (a === 'cook') dbSetOrder(ROUTE.store, id, {status:'cooking', cookAt:Date.now()});
+    else if (a === 'done'){ const mine = new Set(kLines(o).map(l => l.i)), items = o.items.map((x, i) => Object.assign({}, x, mine.has(i) && !x.done ? {done:Date.now()} : {})); kSave(o, items); }
+    else if (a === 'serve'){ const mine = new Set(kLines(o).map(l => l.i)), items = o.items.map((x, i) => mine.has(i) ? Object.assign({}, x, {sv:Date.now(), done:x.done || Date.now()}) : x), all = items.every(x => x.sv); dbSetOrder(ROUTE.store, id, Object.assign({items, status:all ? 'served' : items.every(x => x.done) ? 'done' : 'cooking'}, all ? {servedAt:Date.now()} : {})); }
+    return;
+  }
   const cn = t.closest('[data-kcan]'); if (cn){ if (await ask('この注文を取り消しますか？', '取り消す', 'もどる')) dbSetOrder(ROUTE.store, cn.dataset.kcan, {status:'cancel'}); return; }
   const co = t.closest('[data-kcallok]'); if (co){ SFX.ok(); dbSetTable(ROUTE.store, co.dataset.kcallok, {call:null}); }
 });
 
-/* ===================== 注文一覧（テーブルの状況・本日の注文） ===================== */
-const LV = {tab:'tables', sel:'', orders:[], tables:[], info:null};
+/* ===================== 注文一覧（テーブルの状況・順番待ち・本日の注文・アンケート） ===================== */
+const LV = {tab:'tables', sel:'', orders:[], tables:[], waits:[], surveys:[], info:null};
 function startList(store){
-  Object.assign(LV, {orders:[], tables:[]});
+  Object.assign(LV, {orders:[], tables:[], waits:[], surveys:[]});
   if (!dbInit()){ listDraw(); return; }
   dbWatchStore(store, d => { LV.info = d; listDraw(); });
   dbWatchOrdersDay(store, l => { LV.orders = l; listDraw(); });
   dbWatchTables(store, l => { LV.tables = l; listDraw(); });
+  dbWatch(sref(store).collection('waits').where('day', '==', dayKey()), l => { LV.waits = l.sort((a, b) => a.no - b.no); listDraw(); }, true);
+  dbWatch(sref(store).collection('surveys'), l => { LV.surveys = l.sort((a, b) => b.at - a.at); listDraw(); }, true);
   listDraw();
 }
 function tState(t){
@@ -995,45 +1394,130 @@ function tState(t){
   if (t.session) return ['use', 'ご利用中'];
   return ['free', '空席'];
 }
+const lIds = () => { const n = Math.max(1, Math.min(99, (LV.info && LV.info.tables) || DEF_STORE.tables)), ids = Array.from({length:n}, (_, i) => tno(i + 1)); LV.tables.forEach(t => { if (!ids.includes(t.id)) ids.push(t.id); }); return ids; };
+const lTdoc = id => LV.tables.find(t => t.id === id);
+const lOrders = id => { const t = lTdoc(id); return t && t.session ? LV.orders.filter(o => o.table === id && o.session === t.session) : []; };
+const lSum = l => l.filter(o => o.status !== 'cancel').reduce((s, o) => s + o.total, 0);
+const pplText = t => t && t.people ? `大人${t.people.a || 0}名${t.people.c ? `・子${t.people.c}名` : ''}` : '';
 function listDraw(){
   if (ROUTE.page !== 'l') return;
-  const n = Math.max(1, Math.min(99, (LV.info && LV.info.tables) || DEF_STORE.tables)), ids = Array.from({length:n}, (_, i) => tno(i + 1));
-  LV.tables.forEach(t => { if (!ids.includes(t.id)) ids.push(t.id); });
-  const tdoc = id => LV.tables.find(t => t.id === id), tOrders = id => { const t = tdoc(id); return t && t.session ? LV.orders.filter(o => o.table === id && o.session === t.session) : []; };
-  const sum = l => l.filter(o => o.status !== 'cancel').reduce((s, o) => s + o.total, 0);
-  const day = LV.orders.filter(o => o.status !== 'cancel');
+  const ids = lIds(), day = LV.orders.filter(o => o.status !== 'cancel');
+  const waitN = LV.waits.filter(w => w.st === 'wait' || w.st === 'call').length;
   let body;
   if (LV.tab === 'tables'){
-    const sel = LV.sel && tdoc(LV.sel) !== undefined || LV.sel ? LV.sel : '';
-    const st = sel ? tState(tdoc(sel)) : null, so = sel ? tOrders(sel) : [];
-    body = `<div class="lwrap"><div class="ltables">${ids.map(id => { const [k, nm] = tState(tdoc(id)), l = tOrders(id); return `<button class="ltile ${k} ${LV.sel === id ? 'sel' : ''}" data-lsel="${id}"><b>${esc(id)}</b><em>${IC[{free:'table', use:'fork', call:'bell', bill:'yen'}[k]]()}${nm}</em>${l.length ? `<span>${l.length}件　${yen(sum(l))}</span>` : '<span>　</span>'}</button>`; }).join('')}</div>
-      <div class="ldet">${sel ? `<div class="ldh"><b>テーブル ${esc(sel)}</b><em class="ls ${st[0]}">${st[1]}</em></div>
-        ${(() => { const t = tdoc(sel) || {}; return `${t.call ? `<div class="kcall">${IC.bell()}<span>お呼びです（${elapsed(t.call.at)}）</span><button data-lcall>${IC.check()}対応しました</button></div>` : ''}${t.bill && !t.bill.paid ? `<div class="kbill">${IC.yen()}<span>お会計待ち　番号 <b>${esc(t.bill.code)}</b>　${yen(t.bill.total)}</span></div>` : ''}`; })()}
-        ${so.length ? so.slice().reverse().map(o => `<div class="lo ${o.status}"><div class="loh"><span>${hhmm(o.at)}</span><em class="st ${o.status}">${IC[ST_IC[o.status]]()}${ST_NAME[o.status]}</em><b>${yen(o.total)}</b>${o.status !== 'cancel' ? `<button class="kcan" data-lcan="${o.id}">${IC.ban()}取消</button>` : ''}</div>${o.items.map(l => `<div class="hl"><span>${esc(l.name)}${(l.opts || []).length ? `<small>${esc(optLine(l))}</small>` : ''}</span><em>×${l.q}</em><b>${yen(l.unit * l.q)}</b></div>`).join('')}</div>`).join('') : '<p class="none">ご注文はありません</p>'}
-        <div class="htot"><span>合計</span><b>${yen(sum(so))}</b></div>
-        <div class="lbtns">${(tdoc(sel) || {}).bill && !(tdoc(sel) || {}).bill.paid ? `<button class="btn pay" data-lpaid>${IC.check()}お会計済みにする</button>` : ''}<button class="btn gray" data-lreset>${IC.refresh()}テーブルを片付ける</button></div>` : `<p class="none big">${IC.table('big')}<span>テーブルを選択してください</span></p>`}</div></div>`;
+    const sel = LV.sel, td = sel ? lTdoc(sel) || {} : null, st = sel ? tState(lTdoc(sel)) : null, so = sel ? lOrders(sel) : [];
+    body = `<div class="lwrap"><div class="ltables">${ids.map(id => { const t = lTdoc(id), [k, nm] = tState(t), l = lOrders(id); return `<button class="ltile ${k} ${LV.sel === id ? 'sel' : ''}" data-lsel="${id}"><b>${esc(id)}</b><em>${IC[{free:'table', use:'fork', call:'bell', bill:'yen'}[k]]()}${nm}</em>${t && t.session ? `<small>${pplText(t)}　${t.start ? elapsed(t.start).replace('前', '') : ''}</small>` : ''}${l.length ? `<span>${l.filter(o => o.kind !== 'plan').length}件　${yen(lSum(l))}</span>` : '<span>　</span>'}${t && t.plan && t.plan.end > Date.now() ? `<i class="lplan">${IC.clock()}残り${Math.ceil((t.plan.end - Date.now()) / 60000)}分</i>` : ''}</button>`; }).join('')}</div>
+      <div class="ldet">${sel ? `<div class="ldh"><b>テーブル ${esc(sel)}</b><em class="ls ${st[0]}">${st[1]}</em><small>${pplText(td)}</small></div>
+        ${td.call ? `<div class="kcall">${IC.bell()}<span>${esc(td.call.why || 'お呼びです')}（${elapsed(td.call.at)}）</span><button data-lcall>${IC.check()}対応しました</button></div>` : ''}${td.bill && !td.bill.paid ? `<div class="kbill">${IC.yen()}<span>お会計待ち　番号 <b>${esc(td.bill.code)}</b>　${yen(td.bill.total)}</span></div>` : ''}
+        ${(td.coupons || []).length && td.session ? `<div class="lcpn">${IC.ticket()}クーポン：${td.coupons.map(c => esc(c.name)).join('、')}</div>` : ''}
+        ${so.length ? so.slice().reverse().map(o => `<div class="lo ${o.status}"><div class="loh"><span>${hhmm(o.at)}</span><em class="st ${o.status}">${o.kind === 'plan' ? IC.clock() + 'プラン' : IC[ST_IC[o.status]]() + ST_NAME[o.status]}</em><b>${yen(o.total)}</b>${o.status !== 'cancel' ? `<button class="kcan" data-lcan="${o.id}">${IC.ban()}取消</button>` : ''}</div>${o.items.map(l => `<div class="hl"><span>${esc(l.name)}${(l.opts || []).length ? `<small>${esc(optLine(l))}</small>` : ''}</span><em>×${l.q}</em><b>${yen(l.unit * l.q)}</b></div>`).join('')}</div>`).join('') : '<p class="none">ご注文はありません</p>'}
+        <div class="htot"><span>合計</span><b>${yen(lSum(so))}</b></div>
+        <div class="lbtns">${td.session && !(td.bill && !td.bill.paid) ? `<button class="btn gray" data-lmove>${IC.next()}テーブル移動</button><button class="btn gray" data-lmerge>${IC.plus()}合算</button>` : ''}${td.bill && !td.bill.paid ? `<button class="btn pay" data-lpaid>${IC.check()}お会計済みにする</button>` : ''}<button class="btn gray" data-lreset>${IC.refresh()}テーブルを片付ける</button></div>` : `<p class="none big">${IC.table('big')}<span>テーブルを選択してください</span></p>`}</div></div>`;
+  } else if (LV.tab === 'wait'){
+    const act = LV.waits.filter(w => w.st === 'wait' || w.st === 'call'), done = LV.waits.filter(w => w.st === 'seat' || w.st === 'cancel').slice(-10).reverse();
+    body = `<div class="lday"><div class="lsum"><div><small>お待ちの組数</small><b>${act.length}組</b></div><div><small>お待ちの人数</small><b>${act.reduce((s, w) => s + w.a + w.c, 0)}名</b></div><div><small>空席</small><b>${ids.filter(id => tState(lTdoc(id))[0] === 'free').length}卓</b></div></div>
+      <div class="lcard"><h3>${IC.people()}順番待ち</h3>${act.length ? act.map(w => `<div class="wrow ${w.st}"><b>${w.no}</b><span>大人${w.a}名${w.c ? `・子${w.c}名` : ''}</span><small>${hhmm(w.at)}受付　${elapsed(w.at)}</small>${w.st === 'call' ? `<em class="st done">${IC.bell()}呼び出し中</em>` : ''}<button class="btn gray sm" data-wcall="${w.id}">${IC.bell()}呼び出す</button><button class="btn main sm" data-wseat="${w.id}">${IC.table()}席へ案内</button><button class="kcan" data-wcan="${w.id}">${IC.ban()}</button></div>`).join('') : '<p class="none">お待ちのお客さまはいません</p>'}
+      ${done.length ? `<h3>${IC.clock()}ご案内済み</h3>${done.map(w => `<div class="wrow done"><b>${w.no}</b><span>大人${w.a}名${w.c ? `・子${w.c}名` : ''}</span><small>${w.st === 'seat' ? `テーブル ${esc(w.table)} にご案内` : '取消'}</small></div>`).join('')}` : ''}</div>
+      <p class="ahelp">入口の受付機：<a href="#/w/${esc(ROUTE.store)}">受付機の画面を開く</a></p></div>`;
+  } else if (LV.tab === 'survey'){
+    const n = LV.surveys.length, avg = k => n ? (LV.surveys.reduce((s, x) => s + ((x.ans || {})[k] || 0), 0) / n).toFixed(1) : '-';
+    body = `<div class="lday"><div class="lsum">${SURVEY.map(([k, q]) => `<div><small>${q.replace('？', '')}</small><b>${IC.star()}${avg(k)}</b></div>`).join('')}</div>
+      <div class="lcard"><h3>${IC.list()}アンケートの回答（${n}件）</h3>${LV.surveys.slice(0, 50).map(x => `<div class="lrow"><span>${hhmm(x.at)}</span><b>テーブル ${esc(x.table)}</b><small>${SURVEY.map(([k]) => '★'.repeat((x.ans || {})[k] || 0)).join('　')}</small><em></em><b></b></div>`).join('') || '<p class="none">まだありません</p>'}</div></div>`;
   } else {
-    const items = {}; day.forEach(o => o.items.forEach(l => { items[l.name] = (items[l.name] || 0) + l.q; }));
-    body = `<div class="lday"><div class="lsum"><div><small>本日の注文</small><b>${day.length}件</b></div><div><small>売上（注文の合計）</small><b>${yen(sum(day))}</b></div><div><small>お会計済み</small><b>${LV.tables.filter(t => t.bill && t.bill.paid && dayKey(t.bill.paidAt) === dayKey()).length}組</b></div></div>
-      <div class="lgrid"><div class="lcard"><h3>${IC.list()}本日の注文</h3>${LV.orders.slice().reverse().map(o => `<div class="lrow ${o.status}"><span>${hhmm(o.at)}</span><b>テーブル ${esc(o.table)}</b><small>${esc(o.items.map(l => l.name + '×' + l.q).join('、'))}</small><em class="st ${o.status}">${ST_NAME[o.status]}</em><b>${yen(o.total)}</b></div>`).join('') || '<p class="none">まだありません</p>'}</div>
+    const items = {}; day.filter(o => o.kind !== 'plan').forEach(o => o.items.forEach(l => { items[l.name] = (items[l.name] || 0) + l.q; }));
+    body = `<div class="lday"><div class="lsum"><div><small>本日の注文</small><b>${day.filter(o => o.kind !== 'plan').length}件</b></div><div><small>売上（注文の合計）</small><b>${yen(lSum(day))}</b></div><div><small>お会計済み</small><b>${LV.tables.filter(t => t.bill && t.bill.paid && dayKey(t.bill.paidAt) === dayKey()).length}組</b></div></div>
+      <div class="lgrid"><div class="lcard"><h3>${IC.list()}本日の注文</h3>${LV.orders.slice().reverse().map(o => `<div class="lrow ${o.status}"><span>${hhmm(o.at)}</span><b>テーブル ${esc(o.table)}</b><small>${esc(o.items.map(l => l.name + '×' + l.q).join('、'))}</small><em class="st ${o.status}">${o.kind === 'plan' ? 'プラン' : ST_NAME[o.status]}</em><b>${yen(o.total)}</b></div>`).join('') || '<p class="none">まだありません</p>'}</div>
       <div class="lcard"><h3>${IC.crown()}よく出ている料理</h3>${Object.entries(items).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([nm, q], i) => `<div class="lrank"><em>${i + 1}</em><span>${esc(nm)}</span><b>${q}</b></div>`).join('') || '<p class="none">まだありません</p>'}</div></div></div>`;
   }
-  $('#app').innerHTML = `<div class="lst"><header class="khead">${IC.table()}<b>注文一覧</b><small>${esc((LV.info && LV.info.name) || '')}</small><span class="netinfo">${netDot()}</span><a class="hbtn" href="#/k/${encodeURIComponent(ROUTE.store)}">${IC.chef()}オーダー受付</a><a class="hbtn" href="#/">${IC.home()}</a></header>
-    <nav class="ktabs"><button class="${LV.tab === 'tables' ? 'on' : ''}" data-ltab="tables">${IC.table()}<span>テーブル</span></button><button class="${LV.tab === 'day' ? 'on' : ''}" data-ltab="day">${IC.chart()}<span>本日の注文</span></button></nav>${body}</div>`;
+  const lo = LV.info && LV.info.loNow;
+  $('#app').innerHTML = `<div class="lst"><header class="khead">${IC.table()}<b>注文一覧</b><small>${esc((LV.info && LV.info.name) || '')}</small><span class="netinfo">${netDot()}</span><button class="hbtn ${lo ? 'red' : ''}" data-llo>${IC.clock()}${lo ? 'ラストオーダー中（解除）' : 'ラストオーダーにする'}</button><a class="hbtn" href="#/k/${encodeURIComponent(ROUTE.store)}">${IC.chef()}オーダー受付</a><a class="hbtn" href="#/">${IC.home()}</a></header>
+    <nav class="ktabs"><button class="${LV.tab === 'tables' ? 'on' : ''}" data-ltab="tables">${IC.table()}<span>テーブル</span></button><button class="${LV.tab === 'wait' ? 'on' : ''}" data-ltab="wait">${IC.people()}<span>順番待ち</span>${waitN ? `<i>${waitN}</i>` : ''}</button><button class="${LV.tab === 'day' ? 'on' : ''}" data-ltab="day">${IC.chart()}<span>本日の注文</span></button><button class="${LV.tab === 'survey' ? 'on' : ''}" data-ltab="survey">${IC.star()}<span>アンケート</span></button></nav>${body}</div>`;
+}
+function pickTable(title, filter){
+  return new Promise(r => { const ids = lIds().filter(filter); dialog(`<h2>${IC.table()}${title}</h2>${ids.length ? `<div class="tpick">${ids.map(id => `<button data-d="${id}">${esc(id)}<small>${tState(lTdoc(id))[1]}</small></button>`).join('')}</div>` : '<p class="none">選べるテーブルがありません</p>'}<div class="btns"><button class="btn gray" data-d="x">やめる</button></div>`, d => { closeDlg(); r(d === 'x' ? '' : d); }); });
+}
+async function tableMove(from){
+  const to = await pickTable(`テーブル ${from} の移動先`, id => id !== from && tState(lTdoc(id))[0] === 'free'); if (!to) return;
+  const s = ROUTE.store, td = lTdoc(from); if (!td || !td.session) return;
+  await dbSetTable(s, to, {session:td.session, start:td.start || Date.now(), people:td.people || null, plan:td.plan || null, coupons:td.coupons || [], call:null, bill:null});
+  await Promise.all(LV.orders.filter(o => o.session === td.session).map(o => dbSetOrder(s, o.id, {table:to})));
+  await dbSetTable(s, from, {session:'', call:null, bill:null, plan:null, coupons:[]});
+  LV.sel = to; SFX.ok(); toast(`テーブル ${from} から ${to} へ移動しました`);
+}
+async function tableMerge(into){
+  const fromId = await pickTable(`テーブル ${into} に合算するテーブル`, id => id !== into && lTdoc(id) && lTdoc(id).session && !(lTdoc(id).bill && !lTdoc(id).bill.paid)); if (!fromId) return;
+  if (!(await ask(`テーブル ${fromId} のご注文を、テーブル ${into} にまとめますか？`, 'まとめる', 'もどる', 'お会計は、まとめた先のテーブルで行います'))) return;
+  const s = ROUTE.store, a = lTdoc(into), b = lTdoc(fromId);
+  await Promise.all(LV.orders.filter(o => o.session === b.session).map(o => dbSetOrder(s, o.id, {table:into, session:a.session})));
+  const pa = a.people || {a:0, c:0}, pb = b.people || {a:0, c:0};
+  await dbSetTable(s, into, {people:{a:(pa.a || 0) + (pb.a || 0), c:(pa.c || 0) + (pb.c || 0)}});
+  await dbSetTable(s, fromId, {session:'', call:null, bill:null, plan:null, coupons:[]});
+  SFX.ok(); toast(`テーブル ${fromId} をテーブル ${into} に合算しました`);
 }
 document.addEventListener('click', async e => {
   if (ROUTE.page !== 'l') return;
   const t = e.target, st = ROUTE.store;
   const tb = t.closest('[data-ltab]'); if (tb){ SFX.tap(); LV.tab = tb.dataset.ltab; listDraw(); return; }
   const s = t.closest('[data-lsel]'); if (s){ SFX.tap(); LV.sel = s.dataset.lsel; listDraw(); return; }
+  if (t.closest('[data-llo]')){ const on = !(LV.info && LV.info.loNow); if (await ask(on ? 'ラストオーダーにして、ご注文を締め切りますか？' : 'ラストオーダーを解除しますか？', on ? '締め切る' : '解除する', 'もどる')){ dbSaveStore(st, {loNow:on}); SFX.ok(); } return; }
   if (t.closest('[data-lcall]')){ SFX.ok(); dbSetTable(st, LV.sel, {call:null}); return; }
+  if (t.closest('[data-lmove]')){ tableMove(LV.sel); return; }
+  if (t.closest('[data-lmerge]')){ tableMerge(LV.sel); return; }
   const c = t.closest('[data-lcan]'); if (c){ if (await ask('この注文を取り消しますか？', '取り消す', 'もどる')) dbSetOrder(st, c.dataset.lcan, {status:'cancel'}); return; }
-  if (t.closest('[data-lpaid]')){ const td = LV.tables.find(x => x.id === LV.sel); if (!td || !td.bill) return; if (await ask('お会計済みにしますか？', 'お会計済みにする', 'もどる', 'レジでお支払いが終わっている場合に使います')){ busPub('st/bill-' + td.bill.code, Object.assign({}, td.bill.data, {paid:true, kind:'手動'}), true); dbSetTable(st, LV.sel, {bill:Object.assign({}, td.bill, {paid:true, paidAt:Date.now()}), session:'', call:null, lastPaid:Date.now()}); } return; }
-  if (t.closest('[data-lreset]')){ if (await ask(`テーブル ${LV.sel} を片付けて、空席にしますか？`, '空席にする', 'もどる', 'ご注文の履歴は「本日の注文」に残ります')){ const td = LV.tables.find(x => x.id === LV.sel); if (td && td.bill && !td.bill.paid) busPub('st/bill-' + td.bill.code, Object.assign({}, td.bill.data, {canceled:true}), true); dbSetTable(st, LV.sel, {session:'', call:null, bill:null}); } }
+  if (t.closest('[data-lpaid]')){ const td = lTdoc(LV.sel); if (!td || !td.bill) return; if (await ask('お会計済みにしますか？', 'お会計済みにする', 'もどる', 'レジでお支払いが終わっている場合に使います')){ busPub('st/bill-' + td.bill.code, Object.assign({}, td.bill.data, {paid:true, kind:'手動'}), true); dbSetTable(st, LV.sel, {bill:Object.assign({}, td.bill, {paid:true, paidAt:Date.now()}), session:'', call:null, plan:null, coupons:[], lastPaid:Date.now()}); } return; }
+  if (t.closest('[data-lreset]')){ if (await ask(`テーブル ${LV.sel} を片付けて、空席にしますか？`, '空席にする', 'もどる', 'ご注文の履歴は「本日の注文」に残ります')){ const td = lTdoc(LV.sel); if (td && td.bill && !td.bill.paid) busPub('st/bill-' + td.bill.code, Object.assign({}, td.bill.data, {canceled:true}), true); dbSetTable(st, LV.sel, {session:'', call:null, bill:null, plan:null, coupons:[]}); } return; }
+  /* 順番待ち */
+  const wc = t.closest('[data-wcall]'); if (wc){ const w = LV.waits.find(x => x.id === wc.dataset.wcall); if (!w) return; SFX.bell(); sref(st).collection('waits').doc(w.id).set({st:'call', callAt:Date.now()}, {merge:true}).catch(dbErr); return; }
+  const ws = t.closest('[data-wseat]'); if (ws){ const w = LV.waits.find(x => x.id === ws.dataset.wseat); if (!w) return; const to = await pickTable(`${w.no}番のお客さまのテーブル`, id => tState(lTdoc(id))[0] === 'free'); if (!to) return;
+    await dbSetTable(st, to, {session:uid(8), start:Date.now(), people:{a:w.a, c:w.c}, call:null, bill:null, plan:null, coupons:[]}); await sref(st).collection('waits').doc(w.id).set({st:'seat', table:to, seatAt:Date.now()}, {merge:true}).catch(dbErr); SFX.ok(); toast(`${w.no}番のお客さまを、テーブル ${to} にご案内しました`); return; }
+  const wx = t.closest('[data-wcan]'); if (wx){ if (await ask('この受付を取り消しますか？', '取り消す', 'もどる')) sref(st).collection('waits').doc(wx.dataset.wcan).set({st:'cancel'}, {merge:true}).catch(dbErr); }
 });
+
+/* ===================== 受付機（順番待ち） ===================== */
+const WV = {info:null, waits:[], a:2, c:0, step:'top', issued:null, called:new Set(), first:true};
+function startWait(store){
+  Object.assign(WV, {info:null, waits:[], step:'top', issued:null, called:new Set(), first:true});
+  if (!dbInit()){ waitDraw(); return; }
+  dbWatchStore(store, d => { WV.info = d; waitDraw(); });
+  dbWatch(sref(store).collection('waits').where('day', '==', dayKey()), l => {
+    WV.waits = l.sort((a, b) => a.no - b.no);
+    l.filter(w => w.st === 'call').forEach(w => { if (!WV.called.has(w.id)){ WV.called.add(w.id); if (!WV.first){ SFX.bell(); say(`受付番号、${w.no}番のお客さま。お席へご案内いたします`); } } });
+    WV.first = false; waitDraw();
+  }, true);
+  waitDraw();
+}
+function waitDraw(){
+  if (ROUTE.page !== 'w') return;
+  applyTheme('t', WV.info && WV.info.tcolor);
+  const act = WV.waits.filter(w => w.st === 'wait'), calls = WV.waits.filter(w => w.st === 'call'), name = (WV.info && WV.info.name) || DEF_STORE.name;
+  let left;
+  if (WV.step === 'issued' && WV.issued) left = `<div class="wiss">${IC.ticket('big')}<small>受付番号</small><b>${WV.issued.no}</b><p>番号が呼ばれるまで、お待ちください<br>（大人 ${WV.issued.a}名${WV.issued.c ? `・お子さま ${WV.issued.c}名` : ''}）</p><span>あなたの前に ${Math.max(0, act.filter(w => w.no < WV.issued.no).length)}組 お待ちです</span></div>`;
+  else if (WV.step === 'ppl') left = `<div class="ppl tab"><h2>${IC.people()}人数をお選びください</h2><div class="pplrow"><div class="pplc"><b>${IC.people()}大人</b><div class="qbox"><button data-wp="a:-1">${IC.minus()}</button><b>${WV.a}</b><button data-wp="a:1">${IC.plus()}</button></div><small>名</small></div><div class="pplc"><b>${IC.kids()}お子さま</b><div class="qbox"><button data-wp="c:-1">${IC.minus()}</button><b>${WV.c}</b><button data-wp="c:1">${IC.plus()}</button></div><small>名</small></div></div>
+    <div class="btns"><button class="btn gray big" data-wgo="top">${IC.back()}もどる</button><button class="btn main big" data-wgo="issue">${IC.ticket()}受付する</button></div></div>`;
+  else left = `<div class="wtop">${LOGO}<small>いらっしゃいませ</small><h1>${esc(name)}</h1><p>ご来店ありがとうございます。<br>受付をして、番号が呼ばれるまでお待ちください</p><button class="btn main wbig" data-wgo="ppl">${IC.ticket()}受付する</button><span>ただいま ${act.length}組 お待ちです</span></div>`;
+  $('#app').innerHTML = `<div class="wait"><header class="ttop"><b class="wtt">${IC.ticket()}受付</b><div class="marq"><span>${esc((WV.info && WV.info.msg) || DEF_STORE.msg)}</span></div><span class="wclock">${hhmm(Date.now())}</span></header>
+    <main class="wmain"><div class="wleft">${left}</div><aside class="wright"><h3>${IC.bell()}お呼び出し中の番号</h3><div class="wcalls">${calls.length ? calls.map(w => `<b>${w.no}</b>`).join('') : '<p class="none">ありません</p>'}</div>
+      <h3>${IC.people()}お待ちの番号</h3><div class="wlist">${act.length ? act.map(w => `<span>${w.no}</span>`).join('') : '<p class="none">ありません</p>'}</div></aside></main></div>`;
+}
+document.addEventListener('click', async e => {
+  if (ROUTE.page !== 'w') return;
+  const t = e.target;
+  const p = t.closest('[data-wp]'); if (p){ const [k, d] = p.dataset.wp.split(':'); SFX.tap(); WV[k] = Math.max(k === 'a' ? 1 : 0, Math.min(20, WV[k] + +d)); waitDraw(); return; }
+  const g = t.closest('[data-wgo]'); if (!g) return;
+  const a = g.dataset.wgo;
+  if (a === 'ppl' || a === 'top'){ SFX.tap(); WV.step = a; waitDraw(); return; }
+  if (a === 'issue'){
+    const no = WV.waits.reduce((m, w) => Math.max(m, w.no || 0), 0) + 1, w = {no, a:WV.a, c:WV.c, at:Date.now(), day:dayKey(), st:'wait'};
+    try { await sref(ROUTE.store).collection('waits').doc(Date.now().toString(36) + uid(3)).set(w); } catch(er){ dbErr(er); SFX.err(); return; }
+    WV.issued = w; WV.step = 'issued'; SFX.ok(); say(`受付番号、${no}番です。番号が呼ばれるまで、お待ちください`); waitDraw();
+    clearTimeout(WV.t); WV.t = setTimeout(() => { WV.step = 'top'; WV.a = 2; WV.c = 0; waitDraw(); }, 12000);
+  }
+});
+setInterval(() => { if (ROUTE.page === 'w'){ const c = $('.wclock'); if (c) c.textContent = hhmm(Date.now()); } }, 20000);
 
 /* ===================== メニュー・設定（管理） ===================== */
 const AV = {tab:'menu', items:[], info:null, np:0};
+const SAMPLE_IDS = new Set(DEF_ITEMS.map(it => it.id));
 const CAT_ICONS = ['star', 'rice', 'noodle', 'bowl', 'drumstick', 'salad', 'kids', 'ice', 'cup', 'fork', 'water', 'sparkle'];
 function startAdmin(store){
   Object.assign(AV, {items:[], info:null});
@@ -1052,27 +1536,36 @@ function admDraw(){
     const cats = aCats().filter(c => c.id !== 'rec');
     const other = AV.items.filter(it => !cats.some(c => c.id === it.cat));
     const sec = (name, l) => `<h3 class="asec">${esc(name)}<small>${l.length}品</small></h3>${l.map(it => `<div class="arow ${it.soldout ? 'sold' : ''}"><div class="apic">${itemPic(it)}</div><div class="ainf"><b>${esc(it.name)}</b><small>${it.sub ? esc(it.sub) + '　' : ''}${(it.opts || []).length ? `オプション ${it.opts.length}　` : ''}${(it.allergy || []).length ? 'アレルギー：' + esc(it.allergy.join('・')) : ''}</small></div><em>${yen(it.price)}</em>${it.rec ? `<i class="atag">${IC.star()}</i>` : ''}<button class="tog ${it.soldout ? 'on red' : ''}" data-asold="${it.id}">${it.soldout ? '売り切れ' : '販売中'}</button><button class="btn gray sm" data-aedit="${it.id}">${IC.edit()}編集</button></div>`).join('') || '<p class="none">まだありません</p>'}`;
-    body = `<div class="abar"><button class="btn main" data-aedit="">${IC.plus()}メニューを追加</button><span>${AV.items.length}品</span>${AV.items.length ? '' : `<button class="btn gray sm" data-asample>${IC.sparkle()}見本のメニューを読み込む</button>`}</div>
+    body = `<div class="abar"><button class="btn main" data-aedit="">${IC.plus()}メニューを追加</button><span>${AV.items.length}品</span>${AV.items.length ? '' : `<button class="btn gray sm" data-asample>${IC.sparkle()}見本のメニューを読み込む</button>`}${AV.items.some(it => SAMPLE_IDS.has(it.id)) ? `<button class="btn red sm" data-asdel>${IC.trash()}見本のメニューを消す</button>` : ''}</div>
       ${AV.items.length ? cats.map(c => sec(c.name, AV.items.filter(it => it.cat === c.id))).join('') + (other.length ? sec('カテゴリーなし', other) : '') : `<div class="nomenu">${IC.fork('big')}<h2>メニューはまだありません</h2><p>「メニューを追加」から、写真・メニュー名・値段・アレルギーなどを登録してください</p></div>`}`;
   } else if (AV.tab === 'cats'){
-    body = `<div class="acats">${aCats().map((c, i) => `<div class="acat"><select data-cic="${i}">${CAT_ICONS.map(k => `<option value="${k}" ${c.icon === k ? 'selected' : ''}>${k}</option>`).join('')}</select><span class="acic">${IC[c.icon || 'fork']()}</span><input data-cnm="${i}" value="${esc(c.name)}" maxlength="10" ${c.id === 'rec' ? 'disabled' : ''}><input data-csub="${i}" value="${esc((c.subs || []).join('、'))}" placeholder="小分類（「、」で区切る）" ${c.id === 'rec' ? 'disabled' : ''}>
+    body = `<div class="acats">${aCats().map((c, i) => `<div class="acat"><select data-cic="${i}">${CAT_ICONS.map(k => `<option value="${k}" ${c.icon === k ? 'selected' : ''}>${k}</option>`).join('')}</select><span class="acic">${IC[c.icon || 'fork']()}</span><input data-cnm="${i}" value="${esc(c.name)}" maxlength="10" ${c.id === 'rec' ? 'disabled' : ''}><input data-csub="${i}" value="${esc((c.subs || []).join('、'))}" placeholder="小分類（「、」で区切る）" ${c.id === 'rec' ? 'disabled' : ''}><input data-cen="${i}" class="cen" value="${esc(c.en || '')}" placeholder="英語の名前">${c.id === 'rec' ? '' : `<button class="tog ${catKind(aCats(), c.id) === 'd' ? 'on' : ''}" data-cdr="${i}">${IC.cup()}ドリンク</button>`}
       <button class="mini" data-cup="${i}">${IC.up()}</button><button class="mini" data-cdn="${i}">${IC.down()}</button>${c.id === 'rec' ? '<small>おすすめに設定した商品が並びます</small>' : `<button class="mini red" data-cdel="${i}">${IC.trash()}</button>`}</div>`).join('')}
       <div class="abar"><button class="btn gray" data-cadd>${IC.plus()}カテゴリーを追加</button><button class="btn main" data-csave>${IC.check()}保存</button></div></div>`;
   } else if (AV.tab === 'store'){
     body = `<div class="form aform"><label>お店の名前<input id="s_name" maxlength="20" value="${esc(info.name)}"></label><label>テーブルの数<input id="s_tables" type="number" min="1" max="99" value="${info.tables || 8}"></label>
-      <label>タブレットに流れるお知らせ<textarea id="s_msg" maxlength="120">${esc(info.msg || '')}</textarea></label><button class="btn main" data-ssave>${IC.check()}保存</button>
+      <label>タブレットに流れるお知らせ<textarea id="s_msg" maxlength="120">${esc(info.msg || '')}</textarea></label><label>ラストオーダーの時刻（なくてもよい）<input id="s_lo" type="time" value="${esc(info.loTime || '')}"></label><button class="btn main" data-ssave>${IC.check()}保存</button>
       ${[['t', 'tcolor', IC.tablet() + '店舗タブレットの色'], ['m', 'mcolor', IC.phone() + 'モバイルオーダーの色']].map(([k, f, lab]) => `<div class="flab">${lab}</div><div class="colrow">${Object.entries(THEMES[k]).map(([key, [nm, cs]]) => { const c = cs.split(' '); return `<button class="colsw ${(info[f] || THEME_DEF[k]) === key ? 'on' : ''}" data-scol="${f}:${key}"><i><b style="background:${c[0]}"></b><b style="background:${k === 't' ? c[2] : c[5]}"></b><b style="background:${k === 't' ? c[7] : c[2]}"></b></i><span>${nm}</span>${(info[f] || THEME_DEF[k]) === key ? IC.check() : ''}</button>`; }).join('')}</div>`).join('')}
       <small class="ahelp">色は、この店舗IDのすべてのタブレット・スマートフォンに反映されます</small></div>`;
+  } else if (AV.tab === 'plan'){
+    const plans = info.plans || [], cats = aCats().filter(c => c.id !== 'rec');
+    body = `<div class="aform wide"><p class="ahelp">食べ放題・飲み放題のプランです。お客さまがタブレットで選ぶと、時間内は対象カテゴリーの商品が0円になります</p>${plans.map((x, i) => `<div class="pled"><div class="ogh"><input data-pln="${i}" value="${esc(x.name)}" placeholder="例：ドリンク飲み放題"><label>大人<input type="number" data-plpa="${i}" value="${x.pa}">円</label><label>お子さま<input type="number" data-plpc="${i}" value="${x.pc}">円</label><label>時間<input type="number" data-plmin="${i}" value="${x.min}">分</label><button class="mini red" data-pldel="${i}">${IC.trash()}</button></div>
+      <div class="plcats">${cats.map(c => `<button class="tog ${(x.cats || []).includes(c.id) ? 'on' : ''}" data-plcat="${i}:${c.id}">${esc(c.name)}</button>`).join('')}</div></div>`).join('') || '<p class="none">プランはまだありません</p>'}
+      <div class="abar"><button class="btn gray" data-pladd>${IC.plus()}プランを追加</button><button class="btn main" data-plsave>${IC.check()}保存</button></div></div>`;
+  } else if (AV.tab === 'cpn'){
+    const cps = info.coupons || [];
+    body = `<div class="aform wide"><p class="ahelp">お客さまがタブレット・スマートフォンの「番号入力」→「クーポン番号」で入力すると、お会計から値引きされます</p>${cps.map((x, i) => `<div class="pled"><div class="ogh"><label>番号<input data-cpc="${i}" inputmode="numeric" maxlength="8" value="${esc(x.code)}"></label><input data-cpn="${i}" value="${esc(x.name)}" placeholder="例：100円引き"><button class="tog ${x.type === 'pct' ? '' : 'on'}" data-cpt="${i}:yen">円引き</button><button class="tog ${x.type === 'pct' ? 'on' : ''}" data-cpt="${i}:pct">％引き</button><label><input type="number" data-cpv="${i}" value="${x.v}">${x.type === 'pct' ? '％' : '円'}</label><label>条件<input type="number" data-cpm="${i}" value="${x.min || 0}">円以上</label><button class="mini red" data-cpdel="${i}">${IC.trash()}</button></div></div>`).join('') || '<p class="none">クーポンはまだありません</p>'}
+      <div class="abar"><button class="btn gray" data-cpadd>${IC.plus()}クーポンを追加</button><button class="btn main" data-cpsave>${IC.check()}保存</button></div></div>`;
   } else if (AV.tab === 'dev'){
     const n = (info.tables || 8);
     body = `<div class="adev"><p class="ahelp">それぞれの端末で、下のQRコードを読み取るかURLを開いてください。店舗ID：<b>${esc(st)}</b></p>
-      <div class="adevs"><div class="adv"><b>${IC.chef()}オーダー受付（厨房）</b><div class="qr">${qrSVG(`${BASE}#/k/${st}`)}</div><a href="#/k/${esc(st)}">開く</a></div><div class="adv"><b>${IC.table()}注文一覧</b><div class="qr">${qrSVG(`${BASE}#/l/${st}`)}</div><a href="#/l/${esc(st)}">開く</a></div></div>
+      <div class="adevs"><div class="adv"><b>${IC.chef()}オーダー受付（厨房）</b><div class="qr">${qrSVG(`${BASE}#/k/${st}`)}</div><a href="#/k/${esc(st)}">開く</a></div><div class="adv"><b>${IC.table()}注文一覧</b><div class="qr">${qrSVG(`${BASE}#/l/${st}`)}</div><a href="#/l/${esc(st)}">開く</a></div><div class="adv"><b>${IC.ticket()}受付機（順番待ち）</b><div class="qr">${qrSVG(`${BASE}#/w/${st}`)}</div><a href="#/w/${esc(st)}">開く</a></div></div>
       <h3 class="asec">${IC.tablet()}店舗タブレット（テーブルごと）</h3><div class="adevs">${Array.from({length:n}, (_, i) => tno(i + 1)).map(t => `<div class="adv"><b>テーブル ${t}</b><div class="qr">${qrSVG(`${BASE}#/t/${st}/${t}`)}</div><a href="#/t/${esc(st)}/${t}">開く</a><small>モバイルオーダーのQRコードは、タブレットに表示されます</small></div>`).join('')}</div></div>`;
   } else {
     body = `<div class="aupd"><div class="abar"><span>現在のバージョン <b>v${VERSION}</b></span><button class="btn main" data-aupd>${IC.upd()}アップデートを確認</button></div><h3 class="asec">アップデートの記録</h3><div id="anotes">${notesHTML(AV.np)}</div></div>`;
   }
   $('#app').innerHTML = `<div class="adm"><header class="khead">${IC.gear()}<b>メニュー・設定</b><small>${esc(info.name)}（店舗ID：${esc(st)}）</small><span class="netinfo">${netDot()}</span><a class="hbtn" href="#/">${IC.home()}</a></header>
-    <nav class="ktabs">${[['menu', 'メニュー', 'fork'], ['cats', 'カテゴリー', 'list'], ['store', 'お店の設定', 'store'], ['dev', '端末をつなぐ', 'link'], ['upd', 'アップデート', 'upd']].map(([k, nm, ic]) => `<button class="${AV.tab === k ? 'on' : ''}" data-atab="${k}">${IC[ic]()}<span>${nm}</span></button>`).join('')}</nav><main class="abody">${body}</main></div>`;
+    <nav class="ktabs">${[['menu', 'メニュー', 'fork'], ['cats', 'カテゴリー', 'list'], ['store', 'お店の設定', 'store'], ['plan', 'プラン', 'clock'], ['cpn', 'クーポン', 'ticket'], ['dev', '端末をつなぐ', 'link'], ['upd', 'アップデート', 'upd']].map(([k, nm, ic]) => `<button class="${AV.tab === k ? 'on' : ''}" data-atab="${k}">${IC[ic]()}<span>${nm}</span></button>`).join('')}</nav><main class="abody">${body}</main></div>`;
 }
 /* ---------- メニューの編集 ---------- */
 function photoResize(file){
@@ -1085,14 +1578,14 @@ function itemEdit(id){
   let showArt = false;
   const collect = () => {
     const v = s => { const x = $(s); return x ? x.value : ''; };
-    e.name = v('#e_name').trim(); e.price = Math.max(0, Math.round(+v('#e_price') || 0)); e.cat = v('#e_cat'); e.sub = v('#e_sub'); e.desc = v('#e_desc').trim(); e.note = v('#e_note').trim();
-    e.opts.forEach((g, gi) => { g.name = v(`[data-ogn="${gi}"]`).trim(); g.ch.forEach((c, ci) => { c.n = v(`[data-ocn="${gi}:${ci}"]`).trim(); c.p = Math.round(+v(`[data-ocp="${gi}:${ci}"]`) || 0); }); });
+    e.name = v('#e_name').trim(); e.no = v('#e_no').replace(/\D/g, ''); e.kana = v('#e_kana').trim(); e.en = v('#e_en').trim(); e.price = Math.max(0, Math.round(+v('#e_price') || 0)); e.cat = v('#e_cat'); e.sub = v('#e_sub'); e.desc = v('#e_desc').trim(); e.note = v('#e_note').trim();
+    e.opts.forEach((g, gi) => { g.name = v(`[data-ogn="${gi}"]`).trim(); g.ch.forEach((c, ci) => { c.n = v(`[data-ocn="${gi}:${ci}"]`).trim(); c.p = Math.round(+v(`[data-ocp="${gi}:${ci}"]`) || 0); c.it = v(`[data-oci="${gi}:${ci}"]`) || ''; }); });
   };
   const draw = () => {
     const cat = cats.find(c => c.id === e.cat), subs = cat ? cat.subs || [] : [];
     dialog(`<div class="iedit"><h2>${IC.edit()}${src ? 'メニューを編集' : 'メニューを追加'}</h2>
       <div class="ie2"><div class="iephoto"><div class="ipic">${itemPic(e)}</div><label class="btn gray sm">${IC.photo()}写真を選ぶ<input type="file" accept="image/*" id="e_file" hidden></label>${e.img ? `<button class="btn gray sm" data-d="noimg">${IC.trash()}写真を消す</button>` : ''}<button class="btn gray sm" data-d="art">${IC.sparkle()}${e.img ? '絵にする' : '絵を選ぶ'}</button></div>
-      <div class="form"><label>メニュー名<input id="e_name" maxlength="24" value="${esc(e.name)}" placeholder="例：カレーライス"></label><label>値段（税込）<input id="e_price" type="number" min="0" max="99999" value="${e.price}"></label>
+      <div class="form"><label>メニュー名<input id="e_name" maxlength="24" value="${esc(e.name)}" placeholder="例：カレーライス"></label><div class="frow"><label>メニュー番号<input id="e_no" inputmode="numeric" maxlength="6" value="${esc(e.no || '')}" placeholder="例：12"></label><label>ふりがな（読み）<input id="e_kana" maxlength="40" value="${esc(e.kana || '')}" placeholder="例：かれーらいす"></label></div><label>英語の名前（なくてもよい）<input id="e_en" maxlength="40" value="${esc(e.en || '')}" placeholder="例：Curry rice"></label><label>値段（税込）<input id="e_price" type="number" min="0" max="99999" value="${e.price}"></label>
         <label>カテゴリー<select id="e_cat">${cats.map(c => `<option value="${c.id}" ${c.id === e.cat ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
         ${subs.length ? `<label>小分類<select id="e_sub"><option value="">なし</option>${subs.map(s => `<option ${s === e.sub ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>` : ''}</div></div>
       ${showArt ? `<div class="artpick">${FOOD_KEYS.map(k => `<button class="${!e.img && e.art === k ? 'on' : ''}" data-d="a:${k}">${foodSVG(k)}<small>${FOOD_NAMES[k] || ''}</small></button>`).join('')}</div>` : ''}
@@ -1101,9 +1594,9 @@ function itemEdit(id){
         <label>その他のお知らせ<input id="e_note" maxlength="60" value="${esc(e.note)}" placeholder="例：辛いです／お時間がかかります"></label>
         <div class="flab">${IC.list()}オプション（サイズ・トッピングなど）</div>
         ${e.opts.map((g, gi) => `<div class="oged"><div class="ogh"><input data-ogn="${gi}" value="${esc(g.name)}" placeholder="例：サイズ"><button class="tog ${g.type === 'one' ? 'on' : ''}" data-d="ot:${gi}">${g.type === 'one' ? '1つ選ぶ' : 'いくつでも'}</button><button class="tog ${g.req ? 'on' : ''}" data-d="or:${gi}">${g.req ? '必ず選ぶ' : '選ばなくてもよい'}</button><button class="mini red" data-d="od:${gi}">${IC.trash()}</button></div>
-          ${g.ch.map((c, ci) => `<div class="ocr"><input data-ocn="${gi}:${ci}" value="${esc(c.n)}" placeholder="例：大盛り"><span>＋</span><input data-ocp="${gi}:${ci}" type="number" value="${c.p}"><span>円</span><button class="mini" data-d="ocd:${gi}:${ci}">${IC.x()}</button></div>`).join('')}<button class="btn gray sm" data-d="oca:${gi}">${IC.plus()}選択肢を追加</button></div>`).join('')}
+          ${g.ch.map((c, ci) => `<div class="ocr"><input data-ocn="${gi}:${ci}" value="${esc(c.n)}" placeholder="例：大盛り"><span>＋</span><input data-ocp="${gi}:${ci}" type="number" value="${c.p}"><span>円</span><select data-oci="${gi}:${ci}" title="写真"><option value="">写真なし</option>${AV.items.filter(x => x.id !== e.id).map(x => `<option value="${x.id}" ${c.it === x.id ? 'selected' : ''}>${esc(x.name)}の写真</option>`).join('')}</select><button class="mini" data-d="ocd:${gi}:${ci}">${IC.x()}</button></div>`).join('')}<button class="btn gray sm" data-d="oca:${gi}">${IC.plus()}選択肢を追加</button></div>`).join('')}
         <button class="btn gray sm" data-d="oga">${IC.plus()}オプションを追加</button>
-        <div class="flab">${IC.star()}表示</div><div class="ierow"><button class="tog ${e.rec ? 'on' : ''}" data-d="rec">${IC.star()}おすすめ</button>${[0, 1, 2, 3].map(r => `<button class="tog ${(e.rank || 0) === r ? 'on' : ''}" data-d="rk:${r}">${r ? IC.crown() + '人気' + r + '位' : '順位なし'}</button>`).join('')}<button class="tog ${e.soldout ? 'on red' : ''}" data-d="so">${e.soldout ? '売り切れ' : '販売中'}</button></div></div>
+        <div class="flab">${IC.star()}表示</div><div class="ierow"><button class="tog ${e.rec ? 'on' : ''}" data-d="rec">${IC.star()}おすすめ</button><button class="tog ${e.sug ? 'on' : ''}" data-d="sug">${IC.sparkle()}ご一緒にいかが</button><button class="tog ${e.set ? 'on' : ''}" data-d="set">${IC.list()}セット（順番に選ぶ）</button>${[0, 1, 2, 3].map(r => `<button class="tog ${(e.rank || 0) === r ? 'on' : ''}" data-d="rk:${r}">${r ? IC.crown() + '人気' + r + '位' : '順位なし'}</button>`).join('')}<button class="tog ${e.soldout ? 'on red' : ''}" data-d="so">${e.soldout ? '売り切れ' : '販売中'}</button></div></div>
       <div class="btns">${src ? `<button class="btn red" data-d="del">${IC.trash()}削除</button>` : ''}<button class="btn gray" data-d="x">やめる</button><button class="btn main" data-d="save">${IC.check()}保存</button></div></div>`, onD);
     const f = $('#e_file'); if (f) f.onchange = async () => { if (!f.files[0]) return; collect(); try { e.img = await photoResize(f.files[0]); } catch(er){ toast('写真を読み込めませんでした'); } draw(); };
     const c = $('#e_cat'); if (c) c.onchange = () => { collect(); e.sub = ''; draw(); };
@@ -1122,11 +1615,14 @@ function itemEdit(id){
     else if (d.startsWith('oca:')) e.opts[+d.slice(4)].ch.push({n:'', p:0});
     else if (d.startsWith('ocd:')){ const [gi, ci] = d.slice(4).split(':').map(Number); e.opts[gi].ch.splice(ci, 1); }
     else if (d === 'rec') e.rec = !e.rec;
+    else if (d === 'sug') e.sug = !e.sug;
+    else if (d === 'set') e.set = !e.set;
     else if (d.startsWith('rk:')) e.rank = +d.slice(3);
     else if (d === 'so') e.soldout = !e.soldout;
     else if (d === 'del'){ if (await ask(`「${e.name || 'このメニュー'}」を削除しますか？`, '削除する', 'もどる')){ await dbDelItem(ROUTE.store, e.id); toast('削除しました'); admDraw(); } else draw(); return; }
     else if (d === 'save'){
       if (!e.name){ SFX.err(); toast('メニュー名を入力してください'); return; }
+      if (e.no && AV.items.some(x => x.id !== e.id && String(x.no || '') === e.no)){ SFX.err(); toast(`メニュー番号 ${e.no} は、ほかのメニューで使われています`); return; }
       e.opts = e.opts.filter(g => g.name && g.ch.some(c => c.n)).map(g => Object.assign(g, {ch:g.ch.filter(c => c.n)}));
       await dbSaveItem(ROUTE.store, e); SFX.ok(); closeDlg(); toast('保存しました'); admDraw(); return;
     }
@@ -1142,15 +1638,29 @@ document.addEventListener('click', async e => {
   const so = t.closest('[data-asold]'); if (so){ const it = AV.items.find(x => x.id === so.dataset.asold); if (it){ SFX.tap(); dbSaveItem(st, Object.assign({}, it, {soldout:!it.soldout})); } return; }
   if (t.closest('[data-asample]')){ if (await ask('見本のメニュー（32品）を読み込みますか？', '読み込む', 'やめる', 'あとから編集・削除できます')){ try { await dbSample(st); toast('見本のメニューを読み込みました'); } catch(er){ dbErr(er); } } return; }
   if (t.closest('[data-aupd]')){ checkUpdate(true); return; }
+  if (t.closest('[data-asdel]')){ const l = AV.items.filter(it => SAMPLE_IDS.has(it.id)); if (await ask(`見本のメニュー（${l.length}品）を消しますか？`, '消す', 'やめる', 'ご自分で追加したメニューは残ります')){ const b = DB.fs.batch(); l.forEach(it => b.delete(sref(st).collection('items').doc(it.id))); try { await b.commit(); SFX.ok(); toast('見本のメニューを消しました'); } catch(er){ dbErr(er); } } return; }
+  /* プラン */
+  const plRead = () => { const l = JSON.parse(JSON.stringify((AV.info && AV.info.plans) || [])); l.forEach((x, i) => { const g = k => $(`[data-${k}="${i}"]`); if (g('pln')) x.name = g('pln').value.trim() || 'プラン'; if (g('plpa')) x.pa = Math.max(0, +g('plpa').value || 0); if (g('plpc')) x.pc = Math.max(0, +g('plpc').value || 0); if (g('plmin')) x.min = Math.max(1, Math.min(600, +g('plmin').value || 60)); }); return l; };
+  if (t.closest('[data-pladd]')){ const l = plRead(); l.push({id:'p' + uid(5), name:'ドリンク飲み放題', pa:500, pc:300, min:60, cats:aCats().filter(c => catKind(aCats(), c.id) === 'd').map(c => c.id)}); await dbSaveStore(st, {plans:l}); return; }
+  const pld = t.closest('[data-pldel]'); if (pld){ const l = plRead(); l.splice(+pld.dataset.pldel, 1); await dbSaveStore(st, {plans:l}); return; }
+  const plc = t.closest('[data-plcat]'); if (plc){ const [i, c] = plc.dataset.plcat.split(':'), l = plRead(), x = l[+i]; x.cats = (x.cats || []).includes(c) ? x.cats.filter(y => y !== c) : (x.cats || []).concat(c); await dbSaveStore(st, {plans:l}); return; }
+  if (t.closest('[data-plsave]')){ await dbSaveStore(st, {plans:plRead()}); SFX.ok(); toast('保存しました'); return; }
+  /* クーポン */
+  const cpRead = () => { const l = JSON.parse(JSON.stringify((AV.info && AV.info.coupons) || [])); l.forEach((x, i) => { const g = k => $(`[data-${k}="${i}"]`); if (g('cpc')) x.code = g('cpc').value.replace(/\D/g, '') || x.code; if (g('cpn')) x.name = g('cpn').value.trim() || 'クーポン'; if (g('cpv')) x.v = Math.max(0, +g('cpv').value || 0); if (g('cpm')) x.min = Math.max(0, +g('cpm').value || 0); }); return l; };
+  if (t.closest('[data-cpadd]')){ const l = cpRead(); let code; do { code = String(Math.floor(1000 + Math.random() * 9000)); } while (l.some(x => x.code === code)); l.push({code, name:'100円引き', type:'yen', v:100, min:0}); await dbSaveStore(st, {coupons:l}); return; }
+  const cpd = t.closest('[data-cpdel]'); if (cpd){ const l = cpRead(); l.splice(+cpd.dataset.cpdel, 1); await dbSaveStore(st, {coupons:l}); return; }
+  const cpt = t.closest('[data-cpt]'); if (cpt){ const [i, ty] = cpt.dataset.cpt.split(':'), l = cpRead(); l[+i].type = ty; await dbSaveStore(st, {coupons:l}); return; }
+  if (t.closest('[data-cpsave]')){ const l = cpRead(), codes = l.map(x => x.code); if (new Set(codes).size !== codes.length){ SFX.err(); toast('同じクーポン番号が2つあります'); return; } await dbSaveStore(st, {coupons:l}); SFX.ok(); toast('保存しました'); return; }
   const np = t.closest('[data-d^="np"]'); if (np && $('#anotes')){ AV.np = +np.dataset.d.slice(2); $('#anotes').innerHTML = notesHTML(AV.np); return; }
   const sc = t.closest('[data-scol]'); if (sc){ const [f, key] = sc.dataset.scol.split(':'); SFX.tap(); await dbSaveStore(st, {[f]:key}); toast('色を変更しました'); return; }
-  if (t.closest('[data-ssave]')){ const name = $('#s_name').value.trim() || DEF_STORE.name, tables = Math.max(1, Math.min(99, +$('#s_tables').value || 8)); await dbSaveStore(st, {name, tables, msg:$('#s_msg').value.trim()}); SFX.ok(); toast('保存しました'); return; }
+  if (t.closest('[data-ssave]')){ const name = $('#s_name').value.trim() || DEF_STORE.name, tables = Math.max(1, Math.min(99, +$('#s_tables').value || 8)); await dbSaveStore(st, {name, tables, msg:$('#s_msg').value.trim(), loTime:$('#s_lo').value || ''}); SFX.ok(); toast('保存しました'); return; }
   /* カテゴリー */
-  const cats = () => { const l = JSON.parse(JSON.stringify(aCats())); $$('[data-cnm]').forEach(x => { const i = +x.dataset.cnm; if (l[i] && l[i].id !== 'rec') l[i].name = x.value.trim() || l[i].name; }); $$('[data-csub]').forEach(x => { const i = +x.dataset.csub; if (l[i] && l[i].id !== 'rec') l[i].subs = x.value.split(/[、,，]/).map(s => s.trim()).filter(Boolean).slice(0, 8); }); $$('[data-cic]').forEach(x => { const i = +x.dataset.cic; if (l[i]) l[i].icon = x.value; }); return l; };
+  const cats = () => { const l = JSON.parse(JSON.stringify(aCats())); $$('[data-cnm]').forEach(x => { const i = +x.dataset.cnm; if (l[i] && l[i].id !== 'rec') l[i].name = x.value.trim() || l[i].name; }); $$('[data-csub]').forEach(x => { const i = +x.dataset.csub; if (l[i] && l[i].id !== 'rec') l[i].subs = x.value.split(/[、,，]/).map(s => s.trim()).filter(Boolean).slice(0, 8); }); $$('[data-cic]').forEach(x => { const i = +x.dataset.cic; if (l[i]) l[i].icon = x.value; }); $$('[data-cen]').forEach(x => { const i = +x.dataset.cen; if (l[i]) l[i].en = x.value.trim(); }); return l; };
   const saveCats = async l => { await dbSaveStore(st, {cats:l}); };
   const up = t.closest('[data-cup]'), dn = t.closest('[data-cdn]'), dl = t.closest('[data-cdel]');
   if (up || dn){ const l = cats(), i = +(up ? up.dataset.cup : dn.dataset.cdn), j = up ? i - 1 : i + 1; if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; await saveCats(l); return; }
   if (dl){ const l = cats(), i = +dl.dataset.cdel; if (!(await ask(`カテゴリー「${l[i].name}」を削除しますか？`, '削除する', 'もどる', 'このカテゴリーのメニューは「カテゴリーなし」になります'))) return; l.splice(i, 1); await saveCats(l); return; }
+  const cdr = t.closest('[data-cdr]'); if (cdr){ const l = cats(), i = +cdr.dataset.cdr; l[i].drink = catKind(l, l[i].id) !== 'd'; await saveCats(l); return; }
   if (t.closest('[data-cadd]')){ const l = cats(); l.push({id:'c' + uid(5), name:'新しいカテゴリー', icon:'fork', subs:[]}); await saveCats(l); return; }
   if (t.closest('[data-csave]')){ await saveCats(cats()); SFX.ok(); toast('保存しました'); }
 });
@@ -1171,6 +1681,7 @@ function route(){
   else if (ROUTE.page === 'k' && ROUTE.store) startKitchen(ROUTE.store);
   else if (ROUTE.page === 'l' && ROUTE.store) startList(ROUTE.store);
   else if (ROUTE.page === 'a' && ROUTE.store) startAdmin(ROUTE.store);
+  else if (ROUTE.page === 'w' && ROUTE.store) startWait(ROUTE.store);
   else { ROUTE.page = ''; homeDraw(); }
 }
 function homeDraw(){
@@ -1183,6 +1694,7 @@ function homeDraw(){
       <div class="hcard m"><div class="hci">${IC.phone()}</div><b>モバイルオーダー</b><small>お客さまのスマートフォン（タブレットのQRコードからも開けます）</small><div class="hsel"><span>テーブル</span><input id="h_t2" inputmode="numeric" maxlength="2" value="${esc(tb)}"><button class="btn main" data-h="m">${IC.next()}開く</button></div></div>
       <button class="hcard k" data-h="k"><div class="hci">${IC.chef()}</div><b>オーダー受付（厨房）</b><small>届いた注文を確認して、調理・お届け</small></button>
       <button class="hcard l" data-h="l"><div class="hci">${IC.table()}</div><b>注文一覧</b><small>テーブルの状況と、本日の注文</small></button>
+      <button class="hcard w" data-h="w"><div class="hci">${IC.ticket()}</div><b>受付機（順番待ち）</b><small>入口に置いて、番号札を発行</small></button>
       <button class="hcard a" data-h="a"><div class="hci">${IC.gear()}</div><b>メニュー・設定</b><small>メニューの登録、お店の設定、端末をつなぐ</small></button>
     </div><p class="hnote">${IC.yen()}お会計は「なかよしレジ」で行います。タブレットまたはスマートフォンで「お会計」を押し、表示されたお会計番号をレジに入力してください</p></div>`;
 }
