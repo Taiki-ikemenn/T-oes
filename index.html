@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ff8a1f">
+<meta name="apple-mobile-web-app-title" content="T-oes">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>T-oes なかよし食堂 オーダーシステム</title>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.18.0/dist/mqtt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP",system-ui,sans-serif;color:#2b2b33;background:#fff8ef;overscroll-behavior:none}
+button{font-family:inherit;cursor:pointer;color:inherit}input,select,textarea{font-family:inherit}
+#app{height:100%}
+.ic{width:22px;height:22px;flex:none;vertical-align:middle}.ic.big{width:64px;height:64px}
+.food{width:100%;height:100%;display:block;object-fit:cover}
+.none{color:#8a8f99;font-weight:700;text-align:center;padding:24px}.none.big{display:flex;flex-direction:column;align-items:center;gap:10px;padding:60px 20px;font-size:20px}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-size:17px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.btn:active{transform:translateY(2px);box-shadow:none}.btn:disabled{opacity:.45}
+.btn.main{background:#ff8a1f;color:#fff}.btn.gray{background:#fff;border:2px solid #e2e4ea;color:#3a3f4a}.btn.pay{background:#16a35a;color:#fff}.btn.red{background:#e8402a;color:#fff}.btn.big{padding:16px 22px;font-size:20px}.btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
+.tog{border:2px solid #dfe3ea;background:#fff;border-radius:22px;padding:7px 14px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:4px}.tog.on{background:#ff8a1f;border-color:#ff8a1f;color:#fff}.tog.on.red{background:#e8402a;border-color:#e8402a}.tog .ic{width:16px;height:16px}
+.mini{border:2px solid #dfe3ea;background:#fff;border-radius:10px;width:38px;height:38px;display:inline-grid;place-items:center}.mini.red{color:#e8402a}.mini .ic{width:18px;height:18px}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:rgba(30,32,40,.92);color:#fff;padding:14px 22px;border-radius:30px;font-weight:800;font-size:17px;z-index:300;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translateX(-50%)}
+#upd{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:250;background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.2);padding:10px 12px 10px 16px;display:none;align-items:center;gap:10px;font-weight:800}#upd.on{display:flex}#upd .btn{padding:8px 14px;font-size:15px}.updx{border:0;background:none}
+#fberr{position:fixed;bottom:0;left:0;right:0;z-index:240;background:#e8402a;color:#fff;font-weight:800;padding:8px 14px;display:none;align-items:center;gap:8px;justify-content:center;font-size:14px}#fberr.on{display:flex}
+#ov{position:fixed;inset:0;z-index:200;background:rgba(20,22,30,.5);display:none;align-items:center;justify-content:center;padding:16px}#ov.on{display:flex}
+.dlg{background:#fff;border-radius:24px;padding:22px;max-width:720px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative}#ov.fresh .dlg{animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.dlg h2{margin:0 0 12px;display:flex;align-items:center;gap:8px;font-size:22px}.dlg p{color:#5d6370;font-weight:600;line-height:1.6}
+.btns{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}.btns .btn{min-width:120px}
+#ov.sheet{align-items:flex-end;padding:0}#ov.sheet .dlg{border-radius:24px 24px 0 0;max-width:640px;max-height:90vh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+@keyframes up{from{transform:translateY(40%)}}#ov.sheet.fresh .dlg{animation:up .22s ease-out}
+.dx{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.15);display:grid;place-items:center;z-index:2}
+.qr svg{width:100%;height:auto;display:block}.qr{background:#fff;border-radius:12px;padding:6px}
+.form{display:flex;flex-direction:column;gap:12px}.form label{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:15px}.form label.row{flex-direction:row;align-items:center;justify-content:space-between}
+.form input,.form select,.form textarea{font-size:18px;padding:11px 12px;border:2px solid #e2e4ea;border-radius:12px;background:#fff;font-weight:600}.form textarea{min-height:70px;resize:vertical}
+.flab{font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px;margin-top:4px}
+.netdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c4c8d0}.netdot.on{background:#2ecc71;box-shadow:0 0 6px #2ecc71}
+.st{font-style:normal;font-weight:800;font-size:13px;border-radius:20px;padding:3px 10px;display:inline-flex;align-items:center;gap:4px;background:#eef1f5;color:#4a5160}.st .ic{width:14px;height:14px}
+.st.new{background:#fff1d6;color:#c46a00}.st.cooking{background:#ffe1dc;color:#d0361f}.st.done{background:#dff6e8;color:#11884a}.st.served{background:#e6eefc;color:#2a5bd0}.st.cancel{background:#eee;color:#888;text-decoration:line-through}
+.notes .note{border-bottom:1px solid #eee;padding:10px 0}.notes b{margin-right:8px}.notes small{color:#888}.notes p{margin:4px 0 0}
+.pager{display:flex;gap:6px;justify-content:center;margin-top:10px}.pager button{width:36px;height:36px;border-radius:50%;border:2px solid #e2e4ea;background:#fff;font-weight:800}.pager .on{background:#ff8a1f;color:#fff;border-color:#ff8a1f}
+.nomenu{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;color:#7a7f8a;height:100%}.nomenu h2{margin:10px 0 4px;color:#3a3f4a}.nomenu .ic.big{color:#ffb066}
+.soldb{position:absolute;inset:0;display:grid;place-items:center;background:rgba(40,40,48,.55);color:#fff;font-weight:900;font-size:22px;letter-spacing:.2em}
+/* ---------- 商品の詳細（共通） ---------- */
+.idlg .ipic{height:230px;margin:-22px -22px 14px;border-radius:24px 24px 0 0;overflow:hidden;background:linear-gradient(160deg,#fff4e2,#ffe1bd)}
+.idlg.mob .ipic{background:linear-gradient(160deg,#eef8ff,#d6efff)}
+.idlg .ipic .food{object-fit:contain;padding:10px}.idlg .ipic img.food{object-fit:cover;padding:0}
+.iinfo h2{font-size:26px;margin:0 0 4px}.iinfo p{margin:4px 0}.iprice{font-size:26px;color:#e8402a}.iprice small{font-size:14px;color:#8a8f99}
+.idlg.mob .iprice{color:#1b8fd6}
+.inote{display:flex;gap:6px;align-items:center;background:#fff7e0;border-radius:10px;padding:8px 10px;color:#8a5a00!important}
+.alg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.alg b{display:flex;align-items:center;gap:4px;font-size:14px;color:#c0392b}.alg span{background:#fdecea;color:#c0392b;border-radius:14px;padding:3px 10px;font-weight:800;font-size:13px}
+.ogrp{margin-top:14px}.oh{display:flex;align-items:center;gap:6px;font-size:17px}.oh small{margin-left:auto;font-weight:800;font-size:12px;background:#eef1f5;border-radius:12px;padding:3px 8px;color:#666}.oh small.req{background:#ffe6d6;color:#d0561f}
+.ochs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.och{display:flex;align-items:center;gap:8px;border:2px solid #e2e4ea;background:#fff;border-radius:14px;padding:12px;font-size:16px;font-weight:800;text-align:left}
+.och i{width:24px;height:24px;border-radius:50%;border:2px solid #cfd3db;display:grid;place-items:center;flex:none}.och i .ic{width:16px;height:16px}.och small{margin-left:auto;color:#e8402a;font-weight:800}
+.och.on{border-color:#ff8a1f;background:#fff4e8}.och.on i{background:#ff8a1f;border-color:#ff8a1f;color:#fff}
+.idlg.mob .och.on{border-color:#2aa7e8;background:#eaf6ff}.idlg.mob .och.on i{background:#2aa7e8;border-color:#2aa7e8}
+.ifoot{display:flex;gap:12px;align-items:center;margin-top:18px;position:sticky;bottom:-22px;background:#fff;padding:12px 0 4px}
+.qbox{display:flex;align-items:center;border:2px solid #e2e4ea;border-radius:30px;overflow:hidden;flex:none}.qbox button{width:52px;height:52px;border:0;background:#fff;display:grid;place-items:center}.qbox b{min-width:40px;text-align:center;font-size:22px}
+.qbox.sm button{width:40px;height:40px}.qbox.sm b{min-width:30px;font-size:18px}
+.ifoot .btn{flex:1}.ifoot .btn em{font-style:normal;margin-left:auto;background:rgba(255,255,255,.25);border-radius:10px;padding:2px 10px}
+.idlg.mob .btn.main,.mob .btn.main,.cdlg.mob .btn.main,.thanks.mob .btn.main,.msheet .btn.main{background:#2aa7e8}
+.cdlg .clist,.hist{display:flex;flex-direction:column}
+.cl,.hl{display:grid;grid-template-columns:1fr auto 90px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed #e4e6ea;font-weight:700}.cl small,.hl small{display:block;color:#8a8f99;font-size:12px}.cl em,.hl em{font-style:normal;color:#666}.cl b,.hl b{text-align:right}
+.ctot,.htot{display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-weight:800}.ctot b,.htot b{font-size:26px;color:#e8402a}
+.cnote{text-align:center;font-size:14px}
+.thanks,.qrdlg{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}.thanks .ic.big{color:#16a35a;background:#e2f7ea;border-radius:50%;padding:10px;width:90px;height:90px}
+.qrdlg .qr{width:260px}
+.ho{border:2px solid #eef0f4;border-radius:16px;padding:10px 14px;margin-bottom:10px;background:#fff}.ho.cancel{opacity:.55}.hoh{display:flex;align-items:center;gap:10px;font-weight:800}.hoh small{margin-left:auto;color:#8a8f99;display:flex;align-items:center;gap:4px;font-size:12px}.hoh small .ic{width:16px;height:16px}
+.billcode{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:20px}.billcode h2{display:flex;gap:8px;align-items:center;margin:0;font-size:26px}
+.bcnum{display:flex;gap:8px}.bcnum b{width:62px;height:82px;border-radius:14px;background:#fff;border:3px solid #ff8a1f;display:grid;place-items:center;font-size:48px;font-weight:900;color:#e8402a;box-shadow:0 4px 0 #ffc48a}
+.billcode.mob .bcnum b{width:46px;height:62px;font-size:36px;border-color:#2aa7e8;box-shadow:0 4px 0 #a8dcf8;color:#1b6fb0}
+.bcqr{width:170px}.bctot{display:flex;gap:14px;align-items:baseline;font-weight:800}.bctot b{font-size:30px;color:#e8402a}.billcode p{color:#5d6370;font-weight:700;line-height:1.6;margin:0}
+.paid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;padding:30px}.paid .ic.big{color:#16a35a;background:#e2f7ea;border-radius:50%;padding:14px;width:110px;height:110px}.paid h2{font-size:32px;margin:12px 0 4px}.paid p{font-weight:700;color:#5d6370;line-height:1.7}
+.howto{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.howto>div{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative;box-shadow:0 4px 14px rgba(255,138,31,.12)}
+.howto em{position:absolute;left:10px;top:8px;font-style:normal;font-weight:900;color:#fff;background:#ff8a1f;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}.howto .ic{width:40px;height:40px;color:#ff8a1f}.howto small{color:#777;font-weight:700}
+.howto.mob{grid-template-columns:1fr 1fr}.howto.mob .ic{color:#2aa7e8}.howto.mob em{background:#2aa7e8}
+/* ===================== 店舗タブレット（明るい雰囲気） ===================== */
+.tabl{height:100%;display:grid;grid-template-columns:1fr 300px;grid-template-rows:58px 62px 46px 1fr 84px;grid-template-areas:"top top" "cats cats" "subs list" "main list" "bar bar";background:#fff8ef;transition:grid-template-columns .2s}
+.tabl.nolist{grid-template-columns:1fr 56px}
+.ttop{grid-area:top;display:flex;align-items:center;gap:10px;padding:0 12px;background:linear-gradient(90deg,#ff8a1f,#ffb12e);color:#fff}
+.tsig{display:flex;gap:4px;opacity:.9}.tsig .ic{width:18px;height:18px}
+.tno{border:0;background:#fff;color:#ff7a00;border-radius:12px;padding:4px 12px;display:flex;align-items:baseline;gap:6px;font-weight:900}.tno small{font-size:12px}.tno b{font-size:24px}
+.marq{flex:1;overflow:hidden;white-space:nowrap;background:rgba(255,255,255,.22);border-radius:20px;padding:6px 0;font-weight:800}.marq span{display:inline-block;padding-left:100%;animation:marq 22s linear infinite}
+@keyframes marq{to{transform:translateX(-100%)}}
+.tbtn{border:2px solid rgba(255,255,255,.8);background:rgba(255,255,255,.15);color:#fff;border-radius:12px;padding:6px 12px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px}
+.tcats{grid-area:cats;display:flex;gap:6px;padding:8px 10px 0;background:#fff;border-bottom:3px solid #ff8a1f;overflow-x:auto}
+.tcats button{flex:1;min-width:96px;border:0;border-radius:14px 14px 0 0;background:#fff1de;color:#a35a00;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;gap:6px}.tcats button.on{background:#ff8a1f;color:#fff}
+.tsubs{grid-area:subs;display:flex;gap:6px;align-items:center;padding:6px 10px;overflow-x:auto}
+.tsubs button{border:2px solid #ffd3a6;background:#fff;color:#a35a00;border-radius:20px;padding:6px 18px;font-weight:800;font-size:15px;white-space:nowrap}.tsubs button.on{background:#ffd23f;border-color:#ffd23f;color:#5a3a00}
+.tsubt{display:flex;align-items:center;gap:6px;font-weight:900;color:#a35a00;font-size:17px}
+.tmain{grid-area:main;overflow:hidden;position:relative}
+.tgrid,.tscroll{height:100%;overflow:auto;padding:8px 12px 20px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;align-content:start}
+.tcard{position:relative;border:0;background:#fff;border-radius:18px;padding:0;overflow:hidden;box-shadow:0 4px 14px rgba(170,100,20,.12);text-align:left;display:flex;flex-direction:column}
+.tcard:active{transform:scale(.98)}
+.tpic{height:150px;background:linear-gradient(160deg,#fff4e2,#ffe7c8);position:relative}.tpic svg.food{padding:6px}
+.tci{padding:10px 12px 12px}.tci b{display:block;font-size:18px}.tci span{display:flex;align-items:baseline;gap:2px;margin-top:4px}.tci em{font-style:normal;font-weight:900;color:#e8402a;font-size:20px}.tci small{color:#999;font-size:12px}
+.crown{position:absolute;left:8px;top:6px;z-index:2;color:#ffc400;display:flex;align-items:center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}.crown .ic{width:34px;height:34px;fill:#ffd23f;stroke:#e0a000}.crown b{position:absolute;left:0;right:0;top:46px;text-align:center;font-size:44px;color:#e8302a;-webkit-text-stroke:2px #fff;font-weight:900}
+.crown.r2 .ic{fill:#e3e7ee;stroke:#9aa3b0}.crown.r3 .ic{fill:#f1c28f;stroke:#b5753a}
+.recb{position:absolute;right:8px;top:8px;z-index:2;background:#e8402a;color:#fff;font-weight:900;font-size:12px;border-radius:12px;padding:3px 8px;display:flex;align-items:center;gap:3px}.recb .ic{width:14px;height:14px}
+.optb{position:absolute;right:10px;bottom:12px;color:#ffb066}
+.tcard.sold{opacity:.7}
+.tlist{grid-area:list;background:#fff;border-left:2px solid #ffe2c2;display:flex;flex-direction:column;min-height:0}
+.tlh{border:0;background:#ffefdc;color:#a35a00;font-weight:900;font-size:16px;display:flex;align-items:center;gap:6px;padding:12px 12px}.tlh em{font-style:normal;background:#e8402a;color:#fff;border-radius:12px;padding:1px 9px;font-size:14px}.tlh .ic:last-child{margin-left:auto}
+.tabl.nolist .tlh{flex-direction:column;padding:12px 4px}.tabl.nolist .tlh span{writing-mode:vertical-rl}.tabl.nolist .tlh .ic:last-child{margin:0}.tabl.nolist .tlb,.tabl.nolist .tlt,.tabl.nolist .tlclr{display:none}
+.tlb{flex:1;overflow:auto;padding:6px 10px}
+.tl{border-bottom:1px dashed #f0dcc4;padding:8px 0;display:flex;flex-direction:column;gap:6px}.tln b{font-size:15px}.tln small{display:block;color:#999;font-size:12px}.tln em{font-style:normal;font-weight:900;color:#e8402a;float:right}
+.tlq{display:flex;align-items:center;justify-content:flex-end;gap:4px}.tlq button{width:38px;height:34px;border-radius:10px;border:2px solid #ffd3a6;background:#fff;display:grid;place-items:center;color:#ff7a00}.tlq b{min-width:30px;text-align:center;font-size:18px}
+.tlnone{display:flex;flex-direction:column;align-items:center;gap:8px;color:#c6a27a;font-weight:800;text-align:center;padding:40px 10px}.tlnone .ic{width:44px;height:44px}
+.tlt{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;border-top:2px solid #ffe2c2;font-weight:800}.tlt b{font-size:24px;color:#e8402a}
+.tlclr{margin:0 12px 10px;border:0;background:#e8402a;color:#fff;border-radius:12px;padding:10px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
+.tbar{grid-area:bar;display:flex;gap:8px;padding:8px 10px;background:#fff;border-top:3px solid #ffe2c2}
+.tbar button{flex:1;border:2px solid #ffd3a6;background:#fffaf3;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:900;color:#a35a00;font-size:15px;position:relative}.tbar button .ic{width:28px;height:28px}
+.tbar button.on{background:#ffd23f;border-color:#ffc400;color:#5a3a00}
+.tbar i{position:absolute;right:8px;top:6px;background:#e8402a;color:#fff;font-style:normal;border-radius:12px;padding:0 8px;font-size:13px}
+.tbar .tsend{flex:2.2;background:linear-gradient(#2ed47a,#16a35a);border:0;color:#fff;flex-direction:row;font-size:24px;gap:10px;box-shadow:0 4px 0 #0d7a40}.tbar .tsend .ic{width:34px;height:34px}.tbar .tsend:disabled{background:#cfd6d2;box-shadow:none}.tbar .tsend i{background:#fff;color:#16a35a}
+.ttopv{display:flex;flex-direction:column;gap:12px}
+.welcome{display:grid;grid-template-columns:1fr 240px;gap:16px;background:linear-gradient(135deg,#fff,#fff3e0);border-radius:24px;padding:22px;box-shadow:0 6px 20px rgba(255,138,31,.15)}
+.welcome small{font-weight:800;color:#ff8a1f}.welcome h1{margin:2px 0 6px;font-size:34px}.welcome p{font-weight:700;color:#6a6f7a;line-height:1.7}
+.tqr{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.tqr .qr{width:170px;border:3px solid #ffe2c2}.tqr b{display:flex;gap:4px;align-items:center;font-size:14px}.tqr small{color:#888;font-weight:700}
+.sect{display:flex;align-items:center;gap:6px;margin:8px 2px 0;color:#a35a00;font-size:20px}
+.trec{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tbill{max-width:760px;margin:0 auto;display:flex;flex-direction:column}.tbill h2{display:flex;gap:8px;align-items:center}
+.tabl .billcode,.tabl .paid{height:100%;justify-content:center}
+.tabl .hist h2{display:flex;gap:8px;align-items:center}.tabl .hist{max-width:800px;margin:0 auto}
+/* ===================== モバイルオーダー（ライトブルー） ===================== */
+.pg-m body,body.pg-m{background:#f2f9ff}
+.mob{height:100%;display:flex;flex-direction:column;background:#f2f9ff;color:#24323f}
+.mtop{display:flex;align-items:center;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:#fff;border-bottom:1px solid #d9ecfa}
+.mtt{flex:1;text-align:center;display:flex;flex-direction:column}.mtt b{color:#2aa7e8;font-size:20px}.mtt small{color:#7b8b99;font-weight:700;font-size:12px}
+.mic{width:42px;height:42px;border:0;background:none;color:#4a5a68;display:grid;place-items:center}
+.msearch{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fff;border-bottom:1px solid #d9ecfa;color:#2aa7e8}.msearch input{flex:1;font-size:16px;padding:9px 12px;border:2px solid #cfe8fa;border-radius:20px;background:#f2f9ff}.msearch button{border:0;background:none}
+.mbody{flex:1;display:flex;min-height:0}
+.mside{width:96px;flex:none;background:#e3f3ff;overflow:auto;padding-bottom:90px}
+.mside button{width:100%;border:0;background:none;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:13px;color:#4f6b80;border-left:4px solid transparent}.mside button .ic{width:24px;height:24px}
+.mside button.on{background:#fff;color:#1b8fd6;border-left-color:#2aa7e8}
+.mlist{flex:1;overflow:auto;padding:4px 12px 0;background:#fff;scroll-behavior:auto}.mlist.wide{flex:1}
+.msec{margin:14px 0 8px;font-size:17px;color:#24323f;display:flex;align-items:center;gap:6px}
+.mrec{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mrc{border:0;background:none;padding:0;text-align:left}.mrc .mpic{height:110px;border-radius:14px}.mrc b{display:block;margin-top:6px;font-size:14px}.mrc span{color:#1b8fd6;font-weight:900}.mrc small{color:#999;font-size:11px;font-weight:600}
+.mpic{position:relative;overflow:hidden;background:linear-gradient(160deg,#f0f9ff,#d9f0ff);border-radius:12px}.mpic svg.food{padding:4px}
+.mrow{width:100%;border:0;background:none;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #edf4fa;text-align:left;align-items:center;position:relative}
+.mrow .mpic{width:96px;height:76px;flex:none}
+.mri{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.mri b{font-size:16px}.mri small{color:#8796a3;font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mri span{display:flex;align-items:baseline;gap:2px;flex-wrap:wrap}.mri em{font-style:normal;font-weight:900;color:#24323f;font-size:16px}.mri i{font-style:normal;color:#9aa;font-size:11px}
+.mrank{text-decoration:none;margin-left:6px;background:#fff6d6;color:#b07a00;border-radius:10px;padding:1px 6px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:2px}.mrank .ic{width:12px;height:12px}
+.madd{width:32px;height:32px;border-radius:50%;background:#2aa7e8;color:#fff;display:grid;place-items:center;flex:none}.madd .ic{width:18px;height:18px}
+.mrow.sold,.mrc.sold{opacity:.6}
+.mpadb{height:110px}
+.mfab{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;border:0;background:#8fd0f5;color:#fff;box-shadow:0 6px 16px rgba(42,167,232,.4);display:grid;place-items:center;z-index:20}.mfab.has{background:#2aa7e8}.mfab .ic{width:30px;height:30px}
+.mfab i{position:absolute;right:-2px;top:-2px;background:#ff5a5a;color:#fff;font-style:normal;font-weight:900;border-radius:12px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;border:2px solid #fff}
+.mbar{display:flex;gap:6px;padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d9ecfa}
+.mbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:#4f6b80;width:72px;position:relative}.mbar button b{position:absolute;right:8px;top:-2px;background:#2aa7e8;color:#fff;border-radius:10px;padding:0 6px;font-size:11px}
+.mbar .mcartb{flex:1;width:auto;flex-direction:row;justify-content:center;gap:8px;background:#b9c4cc;color:#fff;border-radius:14px;font-size:14px;line-height:1.3}.mbar .mcartb.has{background:#2aa7e8}.mbar .mcartb small{display:block;font-size:12px;opacity:.9}
+.mfull{flex:1;overflow:auto;background:#f2f9ff}
+.msheet{display:flex;flex-direction:column;gap:8px}.mgrab{width:50px;height:5px;border-radius:3px;background:#d6dee6;margin:-8px auto 6px}
+.msheet h2{color:#24323f}.msheet .btn.pay{background:#16a35a}
+.mcli{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #e0e8ef}.mcli b{display:block}.mcli small{display:block;color:#8a8f99;font-size:12px}.mcli em{font-style:normal;font-weight:900;color:#1b8fd6}
+.mob .ctot b,.msheet .ctot b,.msheet .htot b,.cdlg.mob .ctot b{color:#1b8fd6}
+.mob .bctot b{color:#1b6fb0}
+/* ===================== 厨房・注文一覧・管理 ===================== */
+.kit,.lst,.adm{height:100%;display:flex;flex-direction:column;background:#f1f3f7}
+.khead{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#24324a;color:#fff}.khead b{font-size:20px}.khead small{opacity:.8;font-weight:700}
+.kclock{margin-left:auto;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}.khead .netinfo{display:flex;align-items:center}
+.hbtn{color:#fff;text-decoration:none;border:2px solid rgba(255,255,255,.5);border-radius:10px;padding:6px 12px;font-weight:800;display:flex;align-items:center;gap:6px;font-size:14px}
+.lst .khead .netinfo,.adm .khead .netinfo{margin-left:auto}
+.kalert{display:flex;flex-wrap:wrap;gap:8px;padding:8px 14px 0}
+.kcall,.kbill{display:flex;align-items:center;gap:8px;border-radius:14px;padding:10px 12px;font-weight:800}.kcall{background:#ffe1dc;color:#b02a16;animation:blink 1s steps(2) infinite}.kbill{background:#dff6e8;color:#11884a}
+.kcall button{margin-left:6px;border:0;background:#e8402a;color:#fff;border-radius:10px;padding:6px 10px;font-weight:800;display:flex;align-items:center;gap:4px}
+@keyframes blink{50%{background:#fff3f0}}
+.ktabs{display:flex;gap:8px;padding:10px 14px}
+.ktabs button{border:2px solid #dfe3ea;background:#fff;border-radius:14px;padding:10px 16px;font-weight:900;font-size:16px;display:flex;align-items:center;gap:6px;position:relative}.ktabs button.on{background:#24324a;border-color:#24324a;color:#fff}
+.ktabs i{background:#e8402a;color:#fff;font-style:normal;border-radius:12px;padding:0 8px;font-size:13px}
+.kgrid{flex:1;overflow:auto;padding:0 14px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;align-content:start}
+.kt{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.08);display:flex;flex-direction:column;border-top:8px solid #ffb12e}
+.kt.cooking{border-top-color:#e8402a}.kt.done{border-top-color:#16a35a}.kt.served{border-top-color:#5b8def;opacity:.75}.kt.cancel{border-top-color:#aaa;opacity:.5}
+.kth{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #eef0f4}.kth>b{font-size:34px;font-weight:900;color:#24324a;min-width:52px;text-align:center;background:#f1f3f7;border-radius:12px}.kth small{display:block;font-weight:800;color:#888;font-size:12px}.kth span{font-weight:700;font-size:13px;color:#555}.kth .st{margin-left:auto}
+.ktb{padding:6px 10px;flex:1}
+.kl{width:100%;border:0;background:none;display:flex;gap:10px;align-items:flex-start;text-align:left;padding:8px 4px;border-bottom:1px dashed #eceef2;font-size:17px;font-weight:800}.kl em{font-style:normal;background:#24324a;color:#fff;border-radius:8px;min-width:30px;text-align:center;padding:1px 6px}.kl small{display:block;color:#d0561f;font-size:13px}
+.kl.ck{opacity:.4;text-decoration:line-through}
+.ktf{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fafbfc}.ktf small{color:#888;font-weight:700;display:flex;align-items:center;gap:3px;font-size:12px}.ktf small .ic{width:15px;height:15px}.ktf .btn{margin-left:auto;padding:10px 14px;font-size:16px;color:#fff}
+.ktf .btn.new{background:#e8402a}.ktf .btn.cooking{background:#16a35a}.ktf .btn.done{background:#5b8def}
+.kcan{border:2px solid #e2e4ea;background:#fff;border-radius:10px;padding:6px 8px;color:#999;display:flex;align-items:center;gap:4px;font-weight:800;font-size:13px}
+.lwrap{flex:1;display:grid;grid-template-columns:1fr 420px;gap:12px;padding:0 14px 14px;min-height:0}
+.ltables{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start}
+.ltile{border:3px solid transparent;background:#fff;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;box-shadow:0 3px 10px rgba(0,0,0,.06)}.ltile b{font-size:30px;font-weight:900}.ltile em{font-style:normal;font-weight:800;display:flex;align-items:center;gap:4px;font-size:14px}.ltile span{font-weight:700;color:#666;font-size:13px}
+.ltile.use{background:#fff6e8}.ltile.use em{color:#d0761f}.ltile.call{background:#ffe1dc;animation:blink 1s steps(2) infinite}.ltile.call em{color:#b02a16}.ltile.bill{background:#dff6e8}.ltile.bill em{color:#11884a}.ltile.free em{color:#999}
+.ltile.sel{border-color:#24324a}
+.ldet{background:#fff;border-radius:16px;padding:14px;overflow:auto;display:flex;flex-direction:column;gap:8px}.ldh{display:flex;align-items:center;gap:10px}.ldh b{font-size:24px}
+.ls{font-style:normal;font-weight:800;border-radius:12px;padding:3px 10px;background:#eee}.ls.use{background:#fff1d6;color:#c46a00}.ls.call{background:#ffe1dc;color:#b02a16}.ls.bill{background:#dff6e8;color:#11884a}
+.lo{border:2px solid #eef0f4;border-radius:14px;padding:8px 12px}.lo.cancel{opacity:.5}.loh{display:flex;align-items:center;gap:8px;font-weight:800}.loh b{margin-left:auto}
+.lbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.lday{flex:1;overflow:auto;padding:0 14px 14px;display:flex;flex-direction:column;gap:12px}
+.lsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.lsum div{background:#fff;border-radius:14px;padding:12px 16px}.lsum small{font-weight:800;color:#888}.lsum b{display:block;font-size:28px}
+.lgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}.lcard{background:#fff;border-radius:16px;padding:14px}.lcard h3{margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.lrow{display:grid;grid-template-columns:50px 90px 1fr auto 70px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f0f1f4;font-size:14px}.lrow small{color:#777;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lrow>b:last-child{text-align:right}.lrow.cancel{opacity:.5}
+.lrank{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f0f1f4;font-weight:800}.lrank em{font-style:normal;background:#ffd23f;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}.lrank b{margin-left:auto}
+.abody{flex:1;overflow:auto;padding:0 14px 30px}
+.abar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;font-weight:800}
+.asec{display:flex;align-items:center;gap:8px;margin:16px 0 8px;color:#24324a}.asec small{color:#888}
+.arow{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:8px 12px;margin-bottom:8px}.arow.sold{opacity:.65}
+.apic{width:72px;height:54px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#fff4e2,#ffe7c8);flex:none}.ainf{flex:1;min-width:0}.ainf b{display:block}.ainf small{color:#888;font-weight:700;font-size:12px}.arow em{font-style:normal;font-weight:900;color:#e8402a;min-width:70px;text-align:right}.atag{color:#e8402a}
+.acats{display:flex;flex-direction:column;gap:8px;max-width:900px}.acat{display:flex;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:8px 10px;flex-wrap:wrap}
+.acat input{font-size:16px;padding:9px 10px;border:2px solid #e2e4ea;border-radius:10px;font-weight:700}.acat input:first-of-type{width:150px}.acat input+input{flex:1;min-width:180px}.acat select{font-size:14px;padding:6px;border-radius:8px;border:2px solid #e2e4ea}.acic{color:#ff8a1f}.acat small{color:#888;font-weight:700}
+.aform{max-width:640px;background:#fff;border-radius:16px;padding:16px;margin-top:6px}
+.ahelp{font-weight:700;color:#555}
+.adevs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.adv{background:#fff;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.adv b{display:flex;align-items:center;gap:6px}.adv .qr{width:150px}.adv a{font-weight:800;color:#ff7a00}.adv small{color:#888;font-size:11px;font-weight:700}
+.aupd{max-width:760px}.aupd .notes{background:#fff;border-radius:16px;padding:6px 16px}
+.iedit .ie2{display:grid;grid-template-columns:220px 1fr;gap:16px;margin-bottom:12px}
+.iephoto{display:flex;flex-direction:column;gap:8px}.iephoto .ipic{height:160px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#fff4e2,#ffe7c8)}.iephoto label.btn{cursor:pointer}
+.artpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;margin:0 0 12px;max-height:240px;overflow:auto;background:#f7f8fa;border-radius:14px;padding:8px}
+.artpick button{border:2px solid transparent;background:#fff;border-radius:12px;padding:4px;display:flex;flex-direction:column;align-items:center}.artpick button.on{border-color:#ff8a1f}.artpick .food{height:56px}.artpick small{font-size:11px;font-weight:700}
+.algpick{display:flex;flex-wrap:wrap;gap:6px}.algpick button{border:2px solid #e2e4ea;background:#fff;border-radius:16px;padding:6px 12px;font-weight:800}.algpick button.on{background:#fdecea;border-color:#e8402a;color:#c0392b}
+.oged{border:2px solid #eef0f4;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px}.ogh{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ogh input{flex:1;min-width:120px;font-size:16px;padding:8px 10px;border:2px solid #e2e4ea;border-radius:10px;font-weight:700}
+.ocr{display:flex;gap:6px;align-items:center;font-weight:800}.ocr input{font-size:15px;padding:7px 9px;border:2px solid #e2e4ea;border-radius:10px}.ocr input:first-child{flex:1;min-width:0}.ocr input[type=number]{width:90px}
+.ierow{display:flex;gap:6px;flex-wrap:wrap}
+/* ===================== はじめの画面 ===================== */
+.home{max-width:980px;margin:0 auto;padding:22px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.hhead{display:flex;align-items:center;gap:14px}.logo{width:64px;height:64px}.hhead b{font-size:34px;display:block;color:#ff7a00;letter-spacing:.02em}.hhead small{font-weight:800;color:#8a6a4a}.hver{margin-left:auto;font-weight:800;color:#aaa}
+.hstore{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(255,138,31,.1)}.hstore label{display:flex;align-items:center;gap:10px;font-weight:900}.hstore input{flex:1;font-size:20px;padding:10px 12px;border:2px solid #ffd3a6;border-radius:12px;font-weight:800}.hstore small{color:#999;font-weight:700}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.hcard{border:0;background:#fff;border-radius:22px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.hci{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;background:#ff8a1f}.hci .ic{width:32px;height:32px}
+.hcard.m .hci{background:#2aa7e8}.hcard.k .hci{background:#e8402a}.hcard.l .hci{background:#24324a}.hcard.a .hci{background:#16a35a}
+.hcard b{font-size:20px}.hcard small{color:#888;font-weight:700}
+.hsel{display:flex;gap:8px;align-items:center;margin-top:6px;font-weight:800}.hsel input{width:64px;font-size:20px;padding:8px;border:2px solid #e2e4ea;border-radius:10px;text-align:center;font-weight:800}
+.hcard.m .btn.main{background:#2aa7e8}
+.hnote{display:flex;gap:8px;align-items:center;background:#fff;border-radius:16px;padding:12px 16px;font-weight:700;color:#555}
+@media (max-width:900px){.tabl{grid-template-columns:1fr 250px}.welcome{grid-template-columns:1fr}.howto{grid-template-columns:1fr 1fr}.lwrap{grid-template-columns:1fr}.lgrid{grid-template-columns:1fr}.iedit .ie2{grid-template-columns:1fr}}
+@media (max-width:600px){.tcats button{min-width:80px;font-size:14px}.tbar button span{font-size:12px}.ochs{grid-template-columns:1fr 1fr}.idlg .ipic{height:190px}.lsum{grid-template-columns:1fr}.kgrid{grid-template-columns:1fr}.ktabs{overflow-x:auto}.ktabs button{white-space:nowrap}}
+.st,.kth span,.ktf small,.ktf .btn{white-space:nowrap}.kgrid{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ov"></div>
+<div id="toast"></div>
+<div id="upd"></div>
+<div id="fberr"></div>
+<script>
+/* ===================== T-oes（ティー・オーズ）なかよし食堂 オーダーシステム ===================== */
+const VERSION = '1.0.0';
+const NOTES = [["1.0.0", "2026-12-27", "T-oes を公開しました。店舗タブレット、モバイルオーダー、オーダー受付（厨房）、注文一覧、メニュー管理をご利用いただけます。お会計はなかよしレジで行えます。"]];
+/* ---------- アイコン（すべて自作SVG） ---------- */
+const P = {
+  home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+  list:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  yen:'<path d="M6 4l6 8 6-8M12 12v8M8 13h8M8 17h8"/>',
+  send:'<path d="M3 11 21 3l-6 18-4-8z"/><path d="M11 13 21 3"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3M14 21h1M21 14v1"/>',
+  cart:'<path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  minus:'<path d="M5 12h14"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  check:'<path d="M4 12.5 9.5 18 20 6"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>',
+  chef:'<path d="M7 14a4 4 0 0 1-1-7.8A5 5 0 0 1 12 3a5 5 0 0 1 6 3.2A4 4 0 0 1 17 14"/><path d="M7 14h10v6H7z"/><path d="M10 17h4"/>',
+  table:'<path d="M3 8h18M5 8v12M19 8v12M3 8l2-4h14l2 4"/><path d="M9 13h6"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
+  search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  back:'<path d="M15 5 8 12l7 7"/>',
+  next:'<path d="M9 5l7 7-7 7"/>',
+  up:'<path d="M5 15l7-7 7 7"/>',
+  down:'<path d="M5 9l7 7 7-7"/>',
+  flame:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-5 1-9z"/>',
+  tray:'<path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 8V6M10 6h4"/>',
+  people:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14a5 5 0 0 1 6 5"/>',
+  refresh:'<path d="M20 11A8 8 0 0 0 5.6 6.4L4 8M4 4v4h4M4 13a8 8 0 0 0 14.4 4.6L20 16M20 20v-4h-4"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  photo:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  tablet:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M11 17h2"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r=".8"/>',
+  battery:'<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4"/><path d="M5 10h9v4H5z"/>',
+  note:'<path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h6"/>',
+  fork:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 3-3 7h3v11"/>',
+  bowl:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',
+  rice:'<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M6 12c0-4 3-6 6-6s6 2 6 6"/>',
+  noodle:'<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M15 3 9 12M19 4l-6 8"/>',
+  drumstick:'<path d="M14 4a6 6 0 0 1 4 10l-5 1-3 3a2 2 0 1 1-3-2 2 2 0 1 1-2-3l3-3 1-5a6 6 0 0 1 5-1z"/>',
+  salad:'<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M7 12c0-3 2-5 5-5M12 12c0-3 3-6 6-5M9 9l-2-3"/>',
+  ice:'<path d="M8 11a4 4 0 1 1 8 0z"/><path d="M8 11l4 10 4-10"/>',
+  cup:'<path d="M6 4h12l-2 17H8z"/><path d="M6.5 9h11M14 2l-2 6"/>',
+  kids:'<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M10 7.5h.1M14 7.5h.1M10 10a3 3 0 0 0 4 0"/>',
+  sparkle:'<path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>',
+  door:'<path d="M5 21V3h11v18M16 5h3v16M12 12h.1"/>',
+  hand:'<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 10V4a1.5 1.5 0 0 1 3 0v6M14 10V5a1.5 1.5 0 0 1 3 0v8c0 4-2 8-6 8-3 0-5-2-7-5l-1.5-2.5a1.5 1.5 0 0 1 2.5-1.6L8 14"/>',
+  water:'<path d="M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z"/>',
+  ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+  upd:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+  store:'<path d="M3 9l2-5h14l2 5M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8M10 21v-5h4v5"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
+};
+const IC = new Proxy({}, {get:(o, k) => (cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[k] || P.info}</svg>`});
+/* ---------- アレルギー（特定原材料など） ---------- */
+const ALLERGENS = ['えび', 'かに', 'くるみ', '小麦', 'そば', '卵', '乳', '落花生', 'さば', '大豆', '鶏肉', '豚肉', '牛肉', 'ごま', 'りんご', 'オレンジ', 'バナナ', 'もも', 'キウイ', 'いか', 'いくら', 'さけ', 'ゼラチン', 'カシューナッツ', 'アーモンド', 'あわび', 'まつたけ', 'やまいも'];
+/* ---------- 店舗の初期設定（メニューは最初は空。見本は管理画面から読み込めます） ---------- */
+const DEF_STORE = {name:'なかよし食堂', tables:8, msg:'本日はご来店いただき、誠にありがとうございます。ご注文はタブレットまたはスマートフォンからどうぞ。',
+  cats:[
+    {id:'rec', name:'おすすめ', icon:'star', subs:[]},
+    {id:'rice', name:'ごはん', icon:'rice', subs:[]},
+    {id:'noodle', name:'めん', icon:'noodle', subs:[]},
+    {id:'dish', name:'おかず', icon:'drumstick', subs:[]},
+    {id:'side', name:'サイド', icon:'salad', subs:[]},
+    {id:'kids', name:'お子さま', icon:'kids', subs:[]},
+    {id:'sweet', name:'デザート', icon:'ice', subs:[]},
+    {id:'drink', name:'ドリンク', icon:'cup', subs:[]}
+  ]};
+const O_RICE = {id:'rice', name:'ごはんの量', type:'one', req:true, ch:[['普通', 0], ['少なめ', 0], ['大盛り', 100]]};
+const O_NOODLE = {id:'men', name:'めんの量', type:'one', req:true, ch:[['普通', 0], ['大盛り', 150]]};
+const O_RAMEN = {id:'top', name:'トッピング', type:'multi', req:false, ch:[['チャーシュー', 150], ['味付けたまご', 100], ['のり', 50], ['コーン', 80]]};
+const O_SAUCE = {id:'sauce', name:'ソース', type:'one', req:true, ch:[['デミグラス', 0], ['和風おろし', 0], ['チーズ', 120]]};
+const O_SET = {id:'set', name:'セット', type:'one', req:true, ch:[['単品', 0], ['ライスセット', 200], ['パンセット', 200]]};
+const O_SIZE = {id:'size', name:'サイズ', type:'one', req:true, ch:[['S', -50], ['M', 0], ['L', 100]]};
+const O_ICE = {id:'ice', name:'氷', type:'one', req:true, ch:[['普通', 0], ['少なめ', 0], ['なし', 0]]};
+const O_HOT = {id:'hot', name:'温度', type:'one', req:true, ch:[['つめたい', 0], ['あたたかい', 0]]};
+const O_SPICY = {id:'hot2', name:'辛さ', type:'one', req:true, ch:[['あまくち', 0], ['ちゅうから', 0], ['からくち', 0]]};
+const O_TOPSWEET = {id:'ts', name:'トッピング', type:'multi', req:false, ch:[['チョコソース', 50], ['いちご', 100], ['ホイップ', 80]]};
+const O_KIDS = {id:'toy', name:'おもちゃ', type:'one', req:true, ch:[['くるま', 0], ['ぬいぐるみ', 0], ['シール', 0]]};
+const DEF_ITEMS = [
+  ['i01', 'カレーライス', 'rice', '定番', 780, 'curry', 'じっくり煮込んだ自家製カレーです。', [O_SPICY, O_RICE], {rank:2, rec:true}],
+  ['i02', 'オムライス', 'rice', '定番', 880, 'omurice', 'ふわふわたまごのオムライス。ケチャップをかけてお届けします。', [O_RICE], {rank:1, rec:true}],
+  ['i03', '親子丼', 'rice', '丼もの', 820, 'oyako', '鶏肉とたまごの、やさしい味の丼です。', [O_RICE]],
+  ['i04', 'チャーハン', 'rice', '定番', 720, 'fried', 'パラパラに炒めた、香ばしいチャーハンです。', [O_RICE]],
+  ['i05', 'おにぎりセット', 'rice', '定番', 450, 'onigiri', 'しゃけ・うめの2個セットです。', []],
+  ['i06', 'しょうゆラーメン', 'noodle', 'ラーメン', 750, 'ramen', 'あっさりしょうゆスープのラーメンです。', [O_NOODLE, O_RAMEN], {rank:3}],
+  ['i07', 'みそラーメン', 'noodle', 'ラーメン', 820, 'miso', 'こくのある、みそスープのラーメンです。', [O_NOODLE, O_RAMEN]],
+  ['i08', 'きつねうどん', 'noodle', 'うどん', 620, 'udon', '甘く煮たおあげをのせた、おうどんです。', [O_NOODLE, O_HOT]],
+  ['i09', 'ミートソース', 'noodle', 'パスタ', 850, 'pasta', 'トマトたっぷりのミートソーススパゲッティです。', [O_NOODLE]],
+  ['i10', '焼きそば', 'noodle', 'パスタ', 680, 'yakisoba', 'ソースが香る、もちもちの焼きそばです。', [O_NOODLE]],
+  ['i11', 'ハンバーグ', 'dish', '定番', 1080, 'hamburg', '肉汁あふれる、ジューシーなハンバーグです。', [O_SAUCE, O_SET], {rec:true}],
+  ['i12', 'からあげ', 'dish', '揚げもの', 580, 'karaage', 'カリッとジューシーな、からあげ5個です。', [], {rec:true}],
+  ['i13', 'エビフライ', 'dish', '揚げもの', 780, 'ebi', 'ぷりぷりのエビフライ3本です。タルタルソース付き。', [O_SET]],
+  ['i14', 'ぎょうざ', 'dish', '定番', 420, 'gyoza', 'パリッと焼き上げた、ぎょうざ6個です。', []],
+  ['i15', 'たまご焼き', 'dish', '定番', 380, 'tamago', 'あまくて、ふわふわのたまご焼きです。', []],
+  ['i16', 'ポテトフライ', 'side', '', 380, 'fries', '揚げたての、ホクホクのポテトです。', [O_SIZE]],
+  ['i17', 'サラダ', 'side', '', 420, 'salad', 'シャキシャキ野菜のサラダです。', [{id:'dr', name:'ドレッシング', type:'one', req:true, ch:[['ごま', 0], ['和風', 0], ['フレンチ', 0]]}]],
+  ['i18', 'みそ汁', 'side', '', 180, 'misosoup', 'おとうふとわかめのお味噌汁です。', []],
+  ['i19', 'コーンスープ', 'side', '', 250, 'corn', 'あまくてクリーミーなコーンスープです。', []],
+  ['i20', 'お子さまランチ', 'kids', '', 680, 'kidslunch', 'ハンバーグ・エビフライ・ケチャップライスのセットです。おもちゃ付き。', [O_KIDS], {rec:true}],
+  ['i21', 'キッズカレー', 'kids', '', 480, 'curry', 'あまくちの、小さなカレーです。', []],
+  ['i22', 'ソフトクリーム', 'sweet', 'アイス', 300, 'soft', 'なめらかなバニラのソフトクリームです。', [O_TOPSWEET], {rank:1}],
+  ['i23', 'プリン', 'sweet', 'ケーキ', 320, 'pudding', 'カラメルたっぷりの、なめらかプリンです。', [O_TOPSWEET]],
+  ['i24', 'いちごパフェ', 'sweet', 'アイス', 580, 'parfait', 'いちごとアイスの、ごちそうパフェです。', [O_TOPSWEET], {rec:true}],
+  ['i25', 'ショートケーキ', 'sweet', 'ケーキ', 450, 'cake', 'いちごがのった、ふわふわのケーキです。', []],
+  ['i26', 'パンケーキ', 'sweet', 'ケーキ', 520, 'pancake', 'バターとメープルシロップのパンケーキです。', [O_TOPSWEET]],
+  ['i27', 'オレンジジュース', 'drink', 'ジュース', 280, 'orange', '果汁100%のオレンジジュースです。', [O_SIZE, O_ICE]],
+  ['i28', 'りんごジュース', 'drink', 'ジュース', 280, 'apple', '果汁100%のりんごジュースです。', [O_SIZE, O_ICE]],
+  ['i29', 'コーラ', 'drink', 'ジュース', 280, 'cola', 'シュワっと冷たいコーラです。', [O_SIZE, O_ICE]],
+  ['i30', 'メロンソーダ', 'drink', 'ジュース', 320, 'melon', 'アイスをのせた、クリームソーダもできます。', [O_SIZE, O_ICE, {id:'cr', name:'アイスのせ', type:'one', req:true, ch:[['なし', 0], ['アイスをのせる', 100]]}], {rank:2}],
+  ['i31', 'お茶', 'drink', 'お茶', 0, 'tea', 'あたたかい緑茶、または冷たい麦茶です。', [{id:'tk', name:'種類', type:'one', req:true, ch:[['緑茶（あたたかい）', 0], ['麦茶（つめたい）', 0]]}]],
+  ['i32', '牛乳', 'drink', 'お茶', 200, 'milk', '冷たい牛乳です。', []]
+].map(([id, name, cat, sub, price, art, desc, opts, x], i) => Object.assign({id, name, cat, sub, price, art, desc, opts:opts.map(o => ({id:o.id, name:o.name, type:o.type, req:o.req, ch:o.ch.map(([n, p]) => ({n, p}))})), rank:0, rec:false, soldout:false, sort:i}, x || {}));
+
+/* ===================== 料理の絵（すべて自作SVG） ===================== */
+const F = {
+  sh:(cy, rx) => `<ellipse cx="80" cy="${cy || 104}" rx="${rx || 60}" ry="8" fill="#000" opacity=".08"/>`,
+  plate:(rx) => `${F.sh(100, (rx || 64) + 2)}<ellipse cx="80" cy="88" rx="${rx || 64}" ry="22" fill="#fff" stroke="#dde2ea" stroke-width="2"/><ellipse cx="80" cy="86" rx="${(rx || 64) - 16}" ry="14" fill="#f4f6f9"/>`,
+  oval:() => `${F.sh(102, 68)}<ellipse cx="80" cy="88" rx="70" ry="24" fill="#fff" stroke="#dde2ea" stroke-width="2"/>`,
+  bowl:(body, broth, rim) => `${F.sh(108, 44)}<path d="M22 58h116c0 30-26 48-58 48S22 88 22 58z" fill="${body}"/><path d="M40 92c10 8 24 12 40 12s30-4 40-12" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/><ellipse cx="80" cy="58" rx="58" ry="14" fill="${rim || '#fff'}"/><ellipse cx="80" cy="58" rx="52" ry="11" fill="${broth}"/>`,
+  glass:(liq, extra) => `${F.sh(110, 28)}<path d="M52 18h56l-7 90H59z" fill="#eef8ff" stroke="#c9deee" stroke-width="2"/><path d="M55 38h50l-5.4 68H60.4z" fill="${liq}"/><rect x="62" y="44" width="14" height="12" rx="3" fill="#fff" opacity=".55" transform="rotate(-12 69 50)"/><rect x="82" y="50" width="13" height="11" rx="3" fill="#fff" opacity=".45" transform="rotate(10 88 55)"/><path d="M92 4l-8 64" stroke="#ff5a7a" stroke-width="5" stroke-linecap="round"/>${extra || ''}<path d="M58 24l4 80" stroke="#fff" stroke-width="3" opacity=".6"/>`,
+  steam:() => `<path d="M62 20c-6-6 6-10 0-16M80 22c-6-6 6-10 0-16M98 20c-6-6 6-10 0-16" fill="none" stroke="#c9ccd4" stroke-width="3" stroke-linecap="round" opacity=".8"/>`,
+  rice:(cx, cy, rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fffdf6" stroke="#ece6d4" stroke-width="2"/>${[[-.4, -.3], [.1, -.5], [.45, -.1], [-.2, .2], [.25, .3], [-.55, .05]].map(([a, b]) => `<ellipse cx="${cx + a * rx}" cy="${cy + b * ry}" rx="3" ry="1.8" fill="#efe9d6"/>`).join('')}`
+};
+const FOOD = {
+  curry:() => `${F.oval()}${F.rice(58, 82, 34, 16)}<path d="M76 74c14-8 44-6 50 8 4 10-14 18-36 16-14-1-22-8-14-24z" fill="#b8661c"/><circle cx="96" cy="80" r="6" fill="#f0a03a"/><rect x="104" y="84" width="10" height="8" rx="2" fill="#e9c77d"/><circle cx="86" cy="88" r="4" fill="#5aa34a"/><circle cx="112" cy="76" r="4" fill="#e35d3b"/>${F.steam()}`,
+  omurice:() => `${F.plate(66)}<path d="M28 84c4-24 32-34 54-34s48 10 52 34c-8 10-34 14-54 14s-46-4-52-14z" fill="#ffd23f"/><path d="M36 80c8-16 30-24 46-24" fill="none" stroke="#fff3b0" stroke-width="5" stroke-linecap="round"/><path d="M50 70c10 6 18-6 28 0s18-6 28 0" fill="none" stroke="#e0302a" stroke-width="7" stroke-linecap="round"/><circle cx="122" cy="88" r="6" fill="#5aa34a"/><circle cx="114" cy="92" r="5" fill="#e0302a"/>`,
+  oyako:() => `${F.bowl('#c0392b', '#f6c85f', '#fff')}<path d="M34 58c10-8 30-10 46-8s34 2 46 8c-10 6-28 9-46 9s-36-3-46-9z" fill="#ffd54a"/><path d="M50 54h12v6H50zM84 52h12v7H84zM70 58h10v5H70zM100 56h10v5h-10z" fill="#d9944a"/><path d="M60 50c4-3 8-3 12 0M92 50c4-3 8-3 12 0" stroke="#5aa34a" stroke-width="4" stroke-linecap="round" fill="none"/>${F.steam()}`,
+  fried:() => `${F.plate()}<path d="M36 86c0-20 20-34 44-34s44 14 44 34c-10 6-26 9-44 9s-34-3-44-9z" fill="#f3c86b"/>${[[54, 70, '#e35d3b'], [70, 62, '#5aa34a'], [88, 66, '#ffd23f'], [104, 74, '#e35d3b'], [62, 80, '#ffd23f'], [96, 82, '#5aa34a'], [80, 76, '#c97a3a']].map(([x, y, c]) => `<rect x="${x}" y="${y}" width="7" height="6" rx="2" fill="${c}"/>`).join('')}${F.steam()}`,
+  onigiri:() => `${F.plate()}<path d="M30 92 52 50l22 42z" fill="#fffdf6" stroke="#ece6d4" stroke-width="2" stroke-linejoin="round"/><rect x="40" y="76" width="24" height="18" rx="2" fill="#1f3b2b"/><path d="M86 92l22-42 22 42z" fill="#fffdf6" stroke="#ece6d4" stroke-width="2" stroke-linejoin="round"/><rect x="96" y="76" width="24" height="18" rx="2" fill="#1f3b2b"/><circle cx="52" cy="66" r="4" fill="#f08a5d"/><circle cx="108" cy="66" r="4" fill="#c0392b"/>`,
+  ramen:() => `${F.bowl('#d9342b', '#e9b76b')}${[0, 1, 2, 3].map(i => `<path d="M${42 + i * 8} 60c6-6 14 6 20 0s14 6 20 0" fill="none" stroke="#f7e08c" stroke-width="3"/>`).join('')}<circle cx="104" cy="56" r="11" fill="#e8b98a" stroke="#c98a5a" stroke-width="2"/><ellipse cx="58" cy="54" rx="9" ry="7" fill="#fff"/><ellipse cx="58" cy="54" rx="4" ry="3.4" fill="#ffb21e"/><rect x="74" y="46" width="14" height="10" fill="#1f3b2b"/><path d="M84 62h10M88 58l2 8" stroke="#5aa34a" stroke-width="3"/>${F.steam()}`,
+  miso:() => `${F.bowl('#3a2a1f', '#d19a4f')}${[0, 1, 2].map(i => `<path d="M${46 + i * 10} 60c6-6 14 6 20 0s14 6 20 0" fill="none" stroke="#f7e08c" stroke-width="3"/>`).join('')}<path d="M90 52h24l-4 10H94z" fill="#fff1a8"/><circle cx="60" cy="54" r="4" fill="#ffd23f"/><circle cx="66" cy="58" r="4" fill="#ffd23f"/><circle cx="56" cy="60" r="4" fill="#ffd23f"/><rect x="74" y="48" width="12" height="8" rx="2" fill="#e8b98a"/>${F.steam()}`,
+  udon:() => `${F.bowl('#2f5fa8', '#e7c27a')}${[0, 1, 2, 3].map(i => `<path d="M${40 + i * 8} 62c8-4 16 4 24 0s16 4 24 0" fill="none" stroke="#fffaf0" stroke-width="5"/>`).join('')}<path d="M70 46h34l-6 16H64z" fill="#d98b2b" stroke="#b56a1c" stroke-width="2"/><circle cx="56" cy="56" r="5" fill="#fff" stroke="#f3a0b0" stroke-width="2"/><path d="M110 56c2-2 6-2 8 0" stroke="#5aa34a" stroke-width="4" stroke-linecap="round"/>${F.steam()}`,
+  pasta:() => `${F.plate()}${[0, 1, 2, 3, 4].map(i => `<path d="M${42 + i * 6} ${84 - i}c10-14 30-14 40 0" fill="none" stroke="#f3d27a" stroke-width="5"/>`).join('')}<path d="M54 72c8-14 44-14 52 0 2 8-12 12-26 12s-28-4-26-12z" fill="#c8402a"/><circle cx="70" cy="72" r="4" fill="#8a2a1a"/><circle cx="88" cy="70" r="4" fill="#8a2a1a"/><path d="M76 62c2-3 6-3 8 0" stroke="#5aa34a" stroke-width="4" stroke-linecap="round"/>`,
+  yakisoba:() => `${F.plate()}${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${38 + i * 6} ${88 - i * 2}c12-12 30-12 42 0" fill="none" stroke="#9a5a2a" stroke-width="5"/>`).join('')}<rect x="60" y="68" width="10" height="6" rx="2" fill="#e8b98a"/><rect x="88" y="72" width="10" height="6" rx="2" fill="#e8b98a"/><path d="M74 64l8 4M92 64l6 6" stroke="#5aa34a" stroke-width="4" stroke-linecap="round"/><path d="M70 60l4 2M84 58l4 2" stroke="#e0309a" stroke-width="3" stroke-linecap="round"/>${F.steam()}`,
+  hamburg:() => `${F.sh(104, 64)}<ellipse cx="80" cy="88" rx="64" ry="20" fill="#3a3f47"/><ellipse cx="80" cy="84" rx="58" ry="17" fill="#4b525c"/><ellipse cx="72" cy="78" rx="32" ry="16" fill="#7a3f1f"/><path d="M44 74c10-8 46-10 56 0-8 4-46 6-56 0z" fill="#5a2a12"/><path d="M48 76c8 6 40 6 50 0" stroke="#3e1a08" stroke-width="4" fill="none"/><circle cx="114" cy="80" r="9" fill="#f0a03a"/><path d="M108 90h16l-2 6h-12z" fill="#5aa34a"/><ellipse cx="118" cy="72" rx="7" ry="4" fill="#ffd23f"/>${F.steam()}`,
+  karaage:() => `${F.plate()}<path d="M98 70l26-6 4 22-22 6z" fill="#8dd16a"/>${[[56, 76], [74, 70], [66, 88], [86, 84], [92, 70]].map(([x, y]) => `<path d="M${x - 12} ${y}c0-10 8-14 14-12 8-2 12 6 10 12 2 8-6 12-12 10-8 2-14-2-12-10z" fill="#c9782a" stroke="#a35d1c" stroke-width="2"/><circle cx="${x - 3}" cy="${y - 3}" r="2" fill="#e8a24a"/>`).join('')}<path d="M114 84l10 2-4 8z" fill="#ffe14a"/>`,
+  ebi:() => `${F.oval()}${[0, 1, 2].map(i => `<g transform="rotate(${-20 + i * 8} 80 80) translate(${i * 4} ${i * 10 - 10})"><path d="M30 80c0-10 10-14 26-14h50c6 0 10 4 10 8s-4 8-10 8H56c-16 0-26-2-26-2z" fill="#d98b2b" stroke="#b56a1c" stroke-width="2"/><path d="M116 74l12-8-2 14 10 4-14 2z" fill="#e8402a"/></g>`).join('')}<ellipse cx="44" cy="96" rx="14" ry="6" fill="#fff9e0" stroke="#e8d99a" stroke-width="2"/>`,
+  gyoza:() => `${F.oval()}${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${28 + i * 18} 92c0-16 6-26 16-26s10 10 6 26z" fill="#f3d9a8" stroke="#d8b37a" stroke-width="2"/><path d="M${30 + i * 18} 90c2-2 12-2 14 0" stroke="#b5702a" stroke-width="4"/>`).join('')}`,
+  tamago:() => `${F.plate()}${[0, 1, 2].map(i => `<rect x="${42 + i * 26}" y="66" width="24" height="24" rx="5" fill="#ffd23f" stroke="#e8b21e" stroke-width="2"/><path d="M${46 + i * 26} 72c6 4 10-4 16 0M${46 + i * 26} 80c6 4 10-4 16 0" stroke="#f2a51e" stroke-width="2" fill="none"/>`).join('')}<ellipse cx="112" cy="92" rx="10" ry="4" fill="#fff" opacity=".9"/>`,
+  fries:() => `${F.sh(108, 34)}${[44, 54, 64, 74, 84, 94, 104, 112].map((x, i) => `<rect x="${x}" y="${20 + (i % 3) * 8}" width="9" height="60" rx="2" fill="#f7c948" stroke="#e0a82a" stroke-width="1.5" transform="rotate(${(i - 4) * 4} ${x} 80)"/>`).join('')}<path d="M44 58h72l-8 48H52z" fill="#e8302a"/><path d="M58 70h44" stroke="#ffd23f" stroke-width="4"/><circle cx="80" cy="86" r="8" fill="#ffd23f"/>`,
+  salad:() => `${F.bowl('#ffffff', '#8dd16a', '#eef7f0')}<path d="M36 58c8-14 26-12 30-4 6-10 26-12 32 0 6-8 22-6 26 4-20 8-68 8-88 0z" fill="#6fbf4a"/><circle cx="62" cy="52" r="7" fill="#e8302a"/><circle cx="96" cy="52" r="7" fill="#e8302a"/><path d="M76 48h10v6H76z" fill="#ffd23f"/><circle cx="110" cy="56" r="4" fill="#fff"/>`,
+  misosoup:() => `${F.bowl('#2a1a12', '#c98a3f', '#5a3420')}<rect x="60" y="54" width="9" height="7" rx="1" fill="#fffdf3"/><rect x="86" y="56" width="9" height="7" rx="1" fill="#fffdf3"/><path d="M70 62c4-4 10-4 14 0M96 52c4 4 10 2 12-2" stroke="#2f6a3a" stroke-width="4" stroke-linecap="round" fill="none"/>${F.steam()}`,
+  corn:() => `${F.bowl('#fff', '#ffd75e', '#f7f2e2')}<circle cx="70" cy="56" r="3" fill="#f0b81e"/><circle cx="84" cy="60" r="3" fill="#f0b81e"/><circle cx="96" cy="54" r="3" fill="#f0b81e"/><path d="M72 52c4-2 6-2 8 0" stroke="#5aa34a" stroke-width="3" stroke-linecap="round"/>${F.steam()}`,
+  kidslunch:() => `${F.sh(106, 66)}<path d="M14 70h132l-12 30H26z" fill="#4fa8e8"/><path d="M14 70h132l-4 8H18z" fill="#80c8ff"/><path d="M20 74h40v20H24z" fill="#fff"/><path d="M28 86c0-12 8-20 18-20s18 8 18 20z" fill="#e8402a"/><path d="M46 66V44" stroke="#666" stroke-width="2"/><path d="M46 44h16l-4 5 4 5H46z" fill="#ff5a5a"/><ellipse cx="86" cy="82" rx="16" ry="9" fill="#7a3f1f"/><path d="M104 72c0-6 6-8 14-8h12c4 0 6 2 6 5s-2 5-6 5h-12c-8 0-14 0-14-2z" fill="#d98b2b"/><circle cx="114" cy="88" r="6" fill="#e8302a"/><circle cx="126" cy="90" r="5" fill="#ffd23f"/>`,
+  soft:() => `${F.sh(110, 18)}<path d="M64 62h32l-16 48z" fill="#e8b66a"/><path d="M68 66l20 8M66 72l24 10M70 80l16 6" stroke="#c98a3a" stroke-width="2"/><path d="M60 64c-4-12 6-18 14-18-4-10 4-18 6-26 2 8 12 14 6 26 8 0 18 6 14 18z" fill="#fffaf0" stroke="#efe4cc" stroke-width="2"/><path d="M70 50c4 2 14 2 18 0" stroke="#efe4cc" stroke-width="2" fill="none"/>`,
+  pudding:() => `${F.plate(54)}<path d="M56 86l8-40h32l8 40z" fill="#ffd35a"/><path d="M64 46h32l2 10c-12 4-24 4-36 0z" fill="#8a4a12"/><path d="M60 76c12 4 28 4 40 0" stroke="#ffe48a" stroke-width="4" fill="none"/><circle cx="80" cy="40" r="6" fill="#e8302a"/><ellipse cx="80" cy="44" rx="14" ry="5" fill="#fff"/>`,
+  parfait:() => `${F.sh(112, 22)}<path d="M54 30h52l-10 52H64z" fill="#f2f8ff" stroke="#d4e2ee" stroke-width="2"/><path d="M58 60h44l-4 22H62z" fill="#f7a8b8"/><path d="M60 46h40l-2 14H62z" fill="#fff8e6"/><rect x="74" y="82" width="12" height="20" fill="#e8eef4"/><ellipse cx="80" cy="104" rx="20" ry="5" fill="#e8eef4"/><circle cx="68" cy="26" r="12" fill="#fffaf0"/><circle cx="90" cy="24" r="12" fill="#ffd9e2"/><path d="M84 8c6 0 10 4 10 10-6 0-10-4-10-10z" fill="#e8302a"/><path d="M60 14l10 10" stroke="#8a4a12" stroke-width="4" stroke-linecap="round"/>`,
+  cake:() => `${F.plate(54)}<path d="M50 84V58l60-14v40z" fill="#fff6e0"/><path d="M50 58l60-14v8l-60 14z" fill="#fff"/><path d="M50 70l60-12v6l-60 12z" fill="#f7a8b8"/><path d="M110 44v40l10-4V48z" fill="#ffe9b8"/><path d="M48 56l62-14 10 6-62 14z" fill="#fff" stroke="#f0e6d0"/><path d="M78 36c6 0 10 4 10 10-6 2-12-2-10-10z" fill="#e8302a"/><path d="M84 34l2-4" stroke="#3a8a3a" stroke-width="3"/>`,
+  pancake:() => `${F.plate()}${[0, 1, 2].map(i => `<ellipse cx="80" cy="${84 - i * 10}" rx="40" ry="12" fill="#e5a250"/><ellipse cx="80" cy="${82 - i * 10}" rx="40" ry="11" fill="#f3c47a"/>`).join('')}<rect x="72" y="54" width="16" height="10" rx="2" fill="#fff4b0"/><path d="M58 64c10 6 30 6 44 0v6c-4 8-10 4-14 10-4-6-14-2-18-6-6 2-10-4-12-10z" fill="#c96a1c" opacity=".85"/>`,
+  orange:() => F.glass('#ffa21e', '<circle cx="104" cy="22" r="10" fill="#ffb84a" stroke="#f08a1e" stroke-width="2"/>'),
+  apple:() => F.glass('#f7d36a', '<path d="M100 14c8 0 12 6 10 12-2 6-8 8-12 6-4 2-10 0-12-6-2-6 2-12 10-12z" fill="#e8302a"/><path d="M98 14c0-4 2-6 4-8" stroke="#5a3a1a" stroke-width="2"/>'),
+  cola:() => F.glass('#4a2412', '<circle cx="70" cy="70" r="2" fill="#fff" opacity=".6"/><circle cx="86" cy="84" r="2" fill="#fff" opacity=".6"/><circle cx="78" cy="96" r="1.6" fill="#fff" opacity=".6"/>'),
+  melon:() => F.glass('#3ec46a', '<circle cx="80" cy="34" r="16" fill="#fffaf0" stroke="#efe4cc" stroke-width="2"/><circle cx="86" cy="20" r="6" fill="#e8302a"/>'),
+  tea:() => `${F.sh(110, 32)}<path d="M48 40h64l-6 66H54z" fill="#eaf2e4" stroke="#c9d8bf" stroke-width="2"/><path d="M52 52h56l-5 52H57z" fill="#9cc05a"/><path d="M62 30c-4-6 4-10 0-16M80 30c-4-6 4-10 0-16M98 30c-4-6 4-10 0-16" fill="none" stroke="#c9ccd4" stroke-width="3" stroke-linecap="round"/><path d="M58 64h44" stroke="#fff" stroke-width="2" opacity=".5"/>`,
+  milk:() => `${F.sh(110, 28)}<path d="M54 22h52l-6 86H60z" fill="#ffffff" stroke="#d6dde6" stroke-width="2"/><path d="M57 34h46l-5.4 72H62.4z" fill="#fbfbfd"/><path d="M57 34c8 6 38 6 46 0" stroke="#e8ecf2" stroke-width="3" fill="none"/><path d="M60 26l4 78" stroke="#eef2f6" stroke-width="3"/>`
+};
+const FOOD_KEYS = Object.keys(FOOD);
+const FOOD_NAMES = {curry:'カレー', omurice:'オムライス', oyako:'丼', fried:'チャーハン', onigiri:'おにぎり', ramen:'ラーメン', miso:'みそラーメン', udon:'うどん', pasta:'パスタ', yakisoba:'焼きそば', hamburg:'ハンバーグ', karaage:'からあげ', ebi:'エビフライ', gyoza:'ぎょうざ', tamago:'たまご焼き', fries:'ポテト', salad:'サラダ', misosoup:'みそ汁', corn:'スープ', kidslunch:'お子さまランチ', soft:'ソフトクリーム', pudding:'プリン', parfait:'パフェ', cake:'ケーキ', pancake:'パンケーキ', orange:'オレンジ', apple:'りんご', cola:'コーラ', melon:'メロンソーダ', tea:'お茶', milk:'牛乳'};
+function foodSVG(key){ const f = FOOD[key] || FOOD.curry; return `<svg class="food" viewBox="0 0 160 120">${f()}</svg>`; }
+function itemPic(it){ return it && it.img ? `<img class="food" src="${it.img}" alt="">` : foodSVG(it && it.art); }
+
+/* ===================== 共通 ===================== */
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+const yen = n => '¥' + Math.round(n || 0).toLocaleString();
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const LS = {get:(k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } }, set:(k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }};
+const SET = Object.assign({sound:true, voice:true, vol:80}, LS.get('toes:set', {}));
+const saveSet = () => LS.set('toes:set', SET);
+const uid = n => Math.random().toString(36).slice(2, 2 + (n || 10));
+const pad2 = n => String(n).padStart(2, '0');
+const dayKey = t => { const d = new Date(t || Date.now()); return `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`; };
+const hhmm = t => { const d = new Date(t); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const tno = t => pad2(t);
+const BASE = location.origin + location.pathname;
+let ROUTE = {};
+function toast(t, ms){ const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), ms || 2000); }
+function dialog(html, onClick, cls){ const ov = $('#ov'), fresh = !ov.classList.contains('on'); ov.className = 'on ' + (cls || '') + (fresh ? ' fresh' : ''); ov.innerHTML = `<div class="dlg">${html}</div>`; ov.onclick = e => { if (e.target === ov && ov.dataset.soft){ closeDlg(); return; } const b = e.target.closest('[data-d]'); if (b && onClick) onClick(b.dataset.d, b, e); }; ov.dataset.soft = ''; return ov.firstChild; }
+function closeDlg(){ const ov = $('#ov'); ov.className = ''; ov.innerHTML = ''; ov.onclick = null; }
+function ask(msg, yes, no, sub){ return new Promise(r => dialog(`<h2>${msg}</h2>${sub ? `<p>${sub}</p>` : ''}<div class="btns"><button class="btn gray" data-d="n">${no || 'いいえ'}</button><button class="btn main" data-d="y">${yes || 'はい'}</button></div>`, d => { closeDlg(); r(d === 'y'); })); }
+/* ---------- 音・声 ---------- */
+let AC = null;
+function ac(){ if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+function tone(f, t0, dur, type, vol){ const a = ac(); if (!a || !SET.sound) return; const o = a.createOscillator(), g = a.createGain(); o.type = type || 'sine'; o.frequency.value = f; const v = Math.max(.0002, (vol || .12) * (SET.vol / 100)); g.gain.setValueAtTime(v, a.currentTime + t0); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + t0 + dur); o.connect(g); g.connect(a.destination); o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur + .05); }
+const SFX = {
+  tap:() => tone(900, 0, .06, 'sine', .1),
+  add:() => { tone(1046, 0, .08, 'sine', .12); tone(1568, .07, .12, 'sine', .1); },
+  del:() => tone(500, 0, .1, 'triangle', .1),
+  send:() => { [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * .08, .16, 'sine', .12)); },
+  err:() => { tone(330, 0, .16, 'square', .06); tone(260, .18, .22, 'square', .06); },
+  bell:() => { tone(1318, 0, .5, 'sine', .14); tone(1046, .25, .7, 'sine', .14); },
+  order:() => { [659, 784, 988, 1318].forEach((f, i) => tone(f, i * .14, .3, 'triangle', .14)); },
+  ok:() => { tone(1046, 0, .12, 'sine', .12); tone(1318, .12, .12, 'sine', .12); tone(1568, .24, .25, 'sine', .12); }
+};
+function say(t){
+  if (!SET.voice || !window.speechSynthesis) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ja-JP'; u.rate = 1.02; u.volume = SET.vol / 100; const v = speechSynthesis.getVoices().find(v => /ja/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch(e){}
+}
+/* ---------- QRコード ---------- */
+function qrSVG(text){
+  if (typeof qrcode !== 'function') return '<div class="noqr">QRコードを表示できません</div>';
+  const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({cellSize:6, margin:2, scalable:true});
+}
+const mobileURL = (store, table) => `${BASE}#/m/${encodeURIComponent(store)}/${tno(table)}`;
+/* ---------- アップデート ---------- */
+const UPD = {latest:null};
+async function checkUpdate(manual){
+  try {
+    const r = await fetch('version.json?t=' + Date.now(), {cache:'no-store'}); if (!r.ok) throw 0;
+    const j = await r.json(); UPD.latest = j;
+    if (j.version && j.version !== VERSION){ $('#upd').innerHTML = `${IC.upd()}<span>新しいバージョン v${esc(j.version)} があります</span><button class="btn main" data-upd="go">アップデート</button><button class="updx" data-upd="x">${IC.x()}</button>`; $('#upd').classList.add('on'); return true; }
+    if (manual) toast(`最新の状態です（v${VERSION}）`);
+  } catch(e){ if (manual) toast('アップデートを確認できませんでした'); }
+  return false;
+}
+function doUpdate(){
+  const v = UPD.latest && UPD.latest.version || Date.now();
+  try { if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))); } catch(e){}
+  location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
+}
+function notesHTML(page){
+  const per = 5, pages = Math.max(1, Math.ceil(NOTES.length / per)), p = Math.min(pages - 1, page || 0);
+  return `<div class="notes">${NOTES.slice(p * per, p * per + per).map(([v, d, t]) => `<div class="note"><b>v${esc(v)}</b><small>${esc(d)}</small><p>${esc(t)}</p></div>`).join('')}</div>${pages > 1 ? `<div class="pager">${Array.from({length:pages}, (_, i) => `<button class="${i === p ? 'on' : ''}" data-d="np${i}">${i + 1}</button>`).join('')}</div>` : ''}`;
+}
+document.addEventListener('click', e => { const u = e.target.closest('[data-upd]'); if (!u) return; if (u.dataset.upd === 'go') doUpdate(); else $('#upd').classList.remove('on'); });
+document.addEventListener('pointerdown', () => ac(), {once:true});
+
+/* ===================== データ（Firestore の toes コレクション）＋ なかよしレジとの連絡（バス） ===================== */
+const FB_CFG = {apiKey:'AIzaSyDNKPM8KCe6RGWuaQOUDorBtjCD3IGoe1E', authDomain:'tai-account.firebaseapp.com', projectId:'tai-account', storageBucket:'tai-account.firebasestorage.app', messagingSenderId:'579819210756', appId:'1:579819210756:web:7eba19a9d4c2ac7697cd51'};
+const DB = {fs:null, err:'', unsub:[]};
+function dbInit(){
+  if (DB.fs) return true;
+  try { const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FB_CFG); DB.fs = firebase.firestore(app); return true; }
+  catch(e){ dbErr(e); return false; }
+}
+function dbErr(e){ DB.err = String(e && (e.code || e.message) || e); const b = $('#fberr'); if (b){ b.innerHTML = `${IC.wifi()}<span>サーバー（Firebase）に接続できません。インターネットの接続をご確認ください</span>`; b.classList.add('on'); } console.warn('firestore', e); }
+function dbOK(){ const b = $('#fberr'); if (b) b.classList.remove('on'); }
+const sref = s => DB.fs.collection('toes').doc(s);
+const docs = q => q.docs.map(d => Object.assign({id:d.id}, d.data()));
+function dbStop(){ DB.unsub.forEach(u => { try { u(); } catch(e){} }); DB.unsub = []; }
+function dbWatch(ref, cb, isQ){ const u = ref.onSnapshot(x => { dbOK(); cb(isQ ? docs(x) : (x.exists ? x.data() : null)); }, dbErr); DB.unsub.push(u); return u; }
+const dbWatchStore = (s, cb) => dbWatch(sref(s), cb);
+const dbWatchItems = (s, cb) => dbWatch(sref(s).collection('items'), l => cb(l.sort((a, b) => (a.sort || 0) - (b.sort || 0))), true);
+const dbWatchTables = (s, cb) => dbWatch(sref(s).collection('tables'), cb, true);
+const dbWatchTable = (s, t, cb) => dbWatch(sref(s).collection('tables').doc(tno(t)), cb);
+const dbWatchOrdersDay = (s, cb, day) => dbWatch(sref(s).collection('orders').where('day', '==', day || dayKey()), l => cb(l.sort((a, b) => a.at - b.at)), true);
+const dbWatchOrdersTable = (s, t, cb) => dbWatch(sref(s).collection('orders').where('table', '==', tno(t)), l => cb(l.sort((a, b) => a.at - b.at)), true);
+const dbSetOrder = (s, id, patch) => sref(s).collection('orders').doc(id).set(patch, {merge:true}).catch(dbErr);
+const dbSetTable = (s, t, patch) => sref(s).collection('tables').doc(tno(t)).set(patch, {merge:true}).catch(dbErr);
+const dbSaveItem = (s, it) => { const x = Object.assign({}, it); delete x.id; return sref(s).collection('items').doc(it.id).set(x).catch(dbErr); };
+const dbDelItem = (s, id) => sref(s).collection('items').doc(id).delete().catch(dbErr);
+const dbSaveStore = (s, patch) => sref(s).set(patch, {merge:true}).catch(dbErr);
+async function dbEnsure(s, force){
+  try {
+    const d = await sref(s).get();
+    if (d.exists && !force) return d.data();
+    const b = DB.fs.batch();
+    b.set(sref(s), Object.assign({}, DEF_STORE, {created:Date.now()}), {merge:!force});
+    if (force){ const old = await sref(s).collection('items').get(); old.docs.forEach(x => b.delete(x.ref)); }
+    await b.commit(); return DEF_STORE;
+  } catch(e){ dbErr(e); return null; }
+}
+/* 見本のメニュー（管理画面から読み込んだときだけ） */
+async function dbSample(s){ const b = DB.fs.batch(); DEF_ITEMS.forEach(it => { const x = Object.assign({allergy:[], note:''}, it); delete x.id; b.set(sref(s).collection('items').doc(it.id), x); }); await b.commit(); }
+async function dbAddOrder(s, o){ const id = Date.now().toString(36) + uid(4); o.id = id; await sref(s).collection('orders').doc(id).set(o); return id; }
+
+/* ===================== もう1台とつなぐ（Firebase ＋ 予備の中継サーバー MQTT） =====================
+   Firebase（Firestore の selfreg コレクション）と無料の中継サーバー2つに同時につなぎ、
+   同じメッセージは 1回だけ受け取る。送るのは商品名・金額などのごっこ遊びのデータだけ。 */
+const FB_CFG0 = {apiKey:'AIzaSyDNKPM8KCe6RGWuaQOUDorBtjCD3IGoe1E', authDomain:'tai-account.firebaseapp.com', projectId:'tai-account', storageBucket:'tai-account.firebasestorage.app', messagingSenderId:'579819210756', appId:'1:579819210756:web:7eba19a9d4c2ac7697cd51'};
+const FB = {db:null, ok:false, subs:{}};
+const fbKey = t => t.replace(/[^A-Za-z0-9_-]/g, '_');
+function fbStart(){
+  if (FB.db || LS.get('toes:nofbbus', false) || typeof firebase === 'undefined') return;
+  try { const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FB_CFG0); FB.db = firebase.firestore(app); } catch(e){ return; }
+  FB.db.collection('selfreg').doc('_ping').set({at:firebase.firestore.FieldValue.serverTimestamp()}).then(() => { FB.ok = true; busState(); }).catch(() => {});
+  Object.keys(BUS.subs).concat('rep/' + BUS.me).forEach(fbListen);
+}
+function fbListen(topic){
+  if (!FB.db || FB.subs[topic]) return;
+  const ref = FB.db.collection('selfreg').doc(fbKey(topic));
+  if (topic.startsWith('st/')){ FB.subs[topic] = ref.onSnapshot(d => { const v = d.data(); if (v && v.s) busIn(topic, v.s); }, () => {}); return; }
+  const since = firebase.firestore.Timestamp.fromMillis(Date.now() - 10000);
+  FB.subs[topic] = ref.collection('m').where('at', '>', since).onSnapshot(q => q.docChanges().forEach(ch => { if (ch.type === 'added'){ const v = ch.doc.data(); if (v && v.s) busIn(topic, v.s); } }), () => {});
+  /* 古いメッセージのおそうじ */
+  if (!topic.startsWith('rep/')) ref.collection('m').where('at', '<', firebase.firestore.Timestamp.fromMillis(Date.now() - 3600e3)).limit(100).get().then(q => q.forEach(d => d.ref.delete().catch(() => {}))).catch(() => {});
+}
+function fbUnlisten(topic){ const u = FB.subs[topic]; if (u){ try { u(); } catch(e){} delete FB.subs[topic]; } }
+function fbPub(topic, s, retain){
+  if (!FB.db) return;
+  const ref = FB.db.collection('selfreg').doc(fbKey(topic)), at = firebase.firestore.FieldValue.serverTimestamp();
+  (retain ? ref.set({s, at}) : ref.collection('m').add({s, at})).catch(() => {});
+}
+const BROKERS = LS.get('toes:brokers', null) || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+const TP = 'nakayoshi-selfreg-1/';
+const BUS = {cli:[], subs:{}, seen:new Set(), seenQ:[], me:'c' + Math.random().toString(36).slice(2, 10), wait:{}, up:-1, onUp:[]};
+function busStart(){
+  fbStart();
+  if (BUS.cli.length || typeof mqtt === 'undefined') return;
+  BROKERS.forEach(u => {
+    let c;
+    try { c = mqtt.connect(u, {clientId:BUS.me + Math.random().toString(36).slice(2, 6), keepalive:30, reconnectPeriod:3000, connectTimeout:9000, clean:true}); } catch(e){ return; }
+    c._ok = false;
+    c.on('connect', () => { c._ok = true; c.subscribe(Object.keys(BUS.subs).map(t => TP + t).concat(TP + 'rep/' + BUS.me)); busState(); });
+    c.on('close', () => { c._ok = false; busState(); });
+    c.on('offline', () => { c._ok = false; busState(); });
+    c.on('error', () => {});
+    c.on('message', (topic, buf) => busIn(topic.slice(TP.length), buf));
+    BUS.cli.push(c);
+  });
+}
+const busOK = () => FB.ok || BUS.cli.some(c => c._ok);
+function busState(){
+  const n = BUS.cli.filter(c => c._ok).length + (FB.ok ? 1 : 0); if (n === BUS.up) return; BUS.up = n;
+  $$('.netdot').forEach(e => e.classList.toggle('on', n > 0));
+  BUS.onUp.forEach(f => { try { f(n > 0); } catch(e){} });
+}
+function busIn(topic, buf){
+  let m; try { m = JSON.parse(typeof buf === 'string' ? buf : new TextDecoder().decode(buf)); } catch(e){ return; }
+  if (!m || !m._id || m._from === BUS.me || BUS.seen.has(m._id)) return;
+  BUS.seen.add(m._id); BUS.seenQ.push(m._id); if (BUS.seenQ.length > 500) BUS.seen.delete(BUS.seenQ.shift());
+  if (topic === 'rep/' + BUS.me){ const w = BUS.wait[m._re]; if (w){ delete BUS.wait[m._re]; w(m); } return; }
+  const h = BUS.subs[topic]; if (!h) return;
+  try { h(m, r => busPub('rep/' + m._from, Object.assign({}, r, {_re:m._id}))); } catch(e){ console.error(e); }
+}
+function busSub(topic, h){ const isNew = !BUS.subs[topic]; BUS.subs[topic] = h; busStart(); if (isNew){ BUS.cli.forEach(c => c._ok && c.subscribe(TP + topic)); fbListen(topic); } }
+function busUnsub(topic){ if (!BUS.subs[topic]) return; delete BUS.subs[topic]; BUS.cli.forEach(c => c._ok && c.unsubscribe(TP + topic)); fbUnlisten(topic); }
+function busPub(topic, msg, retain){
+  busStart();
+  const id = BUS.me + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const s = JSON.stringify(Object.assign({}, msg, {_id:id, _from:BUS.me}));
+  BUS.cli.forEach(c => { if (c._ok) c.publish(TP + topic, s, {qos:0, retain:!!retain}); });
+  fbPub(topic, s, retain);
+  return id;
+}
+function busReq(topic, msg, ms){
+  return new Promise(res => {
+    if (!busOK()) return res(null);
+    const id = busPub(topic, msg);
+    const t = setTimeout(() => { delete BUS.wait[id]; res(null); }, ms || 4000);
+    BUS.wait[id] = r => { clearTimeout(t); res(r); };
+  });
+}
+/* つながるまで少し待つ */
+function busReady(ms){ busStart(); return new Promise(res => { if (busOK()) return res(true); const f = ok => { if (ok){ BUS.onUp = BUS.onUp.filter(x => x !== f); res(true); } }; BUS.onUp.push(f); setTimeout(() => { BUS.onUp = BUS.onUp.filter(x => x !== f); res(busOK()); }, ms || 8000); }); }
+const netDot = () => `<i class="netdot ${busOK() ? 'on' : ''}"></i>`;
+
+/* ===================== 注文の共通処理（タブレット・モバイル） ===================== */
+const S = {store:'', t:'', from:'tablet', info:null, items:[], tdoc:null, orders:[], cart:[], draw:null, billSub:''};
+const ST_NAME = {new:'受付済み', cooking:'調理中', done:'お届け準備完了', served:'お届け済み', cancel:'取消'};
+const ST_IC = {new:'check', cooking:'flame', done:'tray', served:'check', cancel:'ban'};
+const catsOf = () => (S.info && S.info.cats) || DEF_STORE.cats;
+const itemsOf = (cat, sub) => S.items.filter(it => cat === 'rec' ? it.rec : it.cat === cat && (!sub || it.sub === sub));
+const optLine = l => (l.opts || []).map(o => o.n + (o.p ? `（${o.p > 0 ? '+' : ''}${yen(o.p).replace('¥-', '-¥')}）` : '')).join('・');
+const noMenu = () => `<div class="nomenu">${IC.fork('big')}<h2>メニューを準備中です</h2><p>管理画面（メニュー・設定）からメニューを追加してください</p></div>`;
+const cartTotal = () => S.cart.reduce((s, l) => s + l.unit * l.q, 0);
+const cartCount = () => S.cart.reduce((s, l) => s + l.q, 0);
+const sessOrders = () => S.tdoc && S.tdoc.session ? S.orders.filter(o => o.session === S.tdoc.session) : [];
+const sessTotal = () => sessOrders().filter(o => o.status !== 'cancel').reduce((s, o) => s + o.total, 0);
+const billPending = () => S.tdoc && S.tdoc.bill && !S.tdoc.bill.paid;
+function startOrder(store, table, from, draw){
+  Object.assign(S, {store, t:tno(table), from, draw, info:null, items:[], tdoc:null, orders:[], cart:LS.get(`toes:cart:${store}:${tno(table)}:${from}`, [])});
+  if (!dbInit()){ draw(); return; }
+  dbEnsure(store);
+  dbWatchStore(store, d => { S.info = d; draw(); });
+  dbWatchItems(store, l => { S.items = l; S.cart = S.cart.filter(c => l.some(it => it.id === c.id)); draw(); });
+  dbWatchTable(store, S.t, d => { const was = billPending(); S.tdoc = d; billWatch(); if (was && S.tdoc && S.tdoc.bill && S.tdoc.bill.paid) S.justPaid = Date.now(); draw(); });
+  dbWatchOrdersTable(store, S.t, l => { const prev = S.orders; S.orders = l; prev.forEach(o => { const n = l.find(x => x.id === o.id); if (n && n.status !== o.status && n.session === (S.tdoc && S.tdoc.session) && n.status === 'done') toast(`ご注文の料理ができあがりました。まもなくお届けします`, 3500); }); draw(); });
+  draw();
+}
+const saveCart = () => LS.set(`toes:cart:${S.store}:${S.t}:${S.from}`, S.cart);
+function cartAdd(it, opts, q){
+  const unit = it.price + opts.reduce((s, o) => s + o.p, 0), key = it.id + '|' + opts.map(o => o.g + ':' + o.n).join(',');
+  const l = S.cart.find(x => x.key === key);
+  if (l) l.q = Math.min(20, l.q + q); else S.cart.push({key, id:it.id, name:it.name, unit, q, opts});
+  saveCart(); SFX.add();
+}
+function cartQty(i, d){ const l = S.cart[i]; if (!l) return; l.q += d; if (l.q <= 0){ S.cart.splice(i, 1); SFX.del(); } else SFX.tap(); if (l.q > 20) l.q = 20; saveCart(); }
+function cartClear(){ S.cart = []; saveCart(); }
+/* ---------- 商品の詳細とオプション ---------- */
+function itemDlg(id, ui){
+  const it = S.items.find(x => x.id === id); if (!it) return;
+  if (it.soldout){ SFX.err(); toast('申し訳ございません。こちらの商品は売り切れです'); return; }
+  const sel = {}; (it.opts || []).forEach(g => { sel[g.id] = g.type === 'one' && g.req && g.ch.length ? [Math.max(0, g.ch.findIndex(c => !c.p))] : []; });
+  let q = 1;
+  const price = () => it.price + (it.opts || []).reduce((s, g) => s + sel[g.id].reduce((a, i) => a + (g.ch[i] ? g.ch[i].p : 0), 0), 0);
+  const draw = () => {
+    const d = dialog(`<div class="idlg ${ui}"><button class="dx" data-d="x">${IC.x()}</button><div class="ipic">${itemPic(it)}</div>
+      <div class="iinfo"><h2>${esc(it.name)}</h2><p>${esc(it.desc || '')}</p>${it.note ? `<p class="inote">${IC.info()}<span>${esc(it.note)}</span></p>` : ''}${(it.allergy || []).length ? `<div class="alg"><b>${IC.info()}アレルギー</b>${it.allergy.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}<b class="iprice">${yen(it.price)}<small>（税込）</small></b></div>
+      ${(it.opts || []).map(g => `<div class="ogrp"><div class="oh">${IC.list()}<b>${esc(g.name)}</b><small class="${g.req ? 'req' : ''}">${g.type === 'one' ? (g.req ? '1つお選びください' : '1つまで') : 'いくつでも'}</small></div>
+        <div class="ochs">${g.ch.map((c, i) => `<button class="och ${sel[g.id].includes(i) ? 'on' : ''}" data-d="o:${g.id}:${i}"><i>${sel[g.id].includes(i) ? IC.check() : ''}</i><span>${esc(c.n)}</span>${c.p ? `<small>${c.p > 0 ? '+' : '-'}${yen(Math.abs(c.p))}</small>` : ''}</button>`).join('')}</div></div>`).join('')}
+      <div class="ifoot"><div class="qbox"><button data-d="q-">${IC.minus()}</button><b>${q}</b><button data-d="q+">${IC.plus()}</button></div>
+      <button class="btn main big" data-d="add">${IC.cart()}<span>${ui === 'tab' ? 'リストに追加' : 'カートに追加'}</span><em>${yen(price() * q)}</em></button></div></div>`, onD, ui === 'mob' ? 'sheet' : '');
+  };
+  const onD = d => {
+    if (d === 'x'){ SFX.tap(); closeDlg(); return; }
+    if (d === 'q-'){ q = Math.max(1, q - 1); SFX.tap(); draw(); return; }
+    if (d === 'q+'){ q = Math.min(20, q + 1); SFX.tap(); draw(); return; }
+    if (d.startsWith('o:')){
+      const [, gid, si] = d.split(':'), g = it.opts.find(x => x.id === gid), i = +si, a = sel[gid];
+      if (g.type === 'one'){ sel[gid] = a.includes(i) && !g.req ? [] : [i]; } else { sel[gid] = a.includes(i) ? a.filter(x => x !== i) : a.concat(i); }
+      SFX.tap(); draw(); return;
+    }
+    if (d === 'add'){
+      const miss = (it.opts || []).find(g => g.req && !sel[g.id].length);
+      if (miss){ SFX.err(); toast(`「${miss.name}」をお選びください`); return; }
+      const opts = []; (it.opts || []).forEach(g => sel[g.id].forEach(i => { const c = g.ch[i]; if (c) opts.push({g:g.name, n:c.n, p:c.p}); }));
+      cartAdd(it, opts, q); closeDlg(); toast(`${it.name} を${ui === 'tab' ? 'リスト' : 'カート'}に追加しました`); S.draw();
+    }
+  };
+  SFX.tap(); draw();
+}
+/* ---------- 注文送信 ---------- */
+async function sendOrder(ui, skip){
+  if (!S.cart.length){ SFX.err(); toast(ui === 'tab' ? 'リストに商品がありません' : 'カートに商品がありません'); return; }
+  if (billPending()){ SFX.err(); toast('お会計の手続き中です'); return; }
+  const ok = skip || await new Promise(r => dialog(`<div class="cdlg ${ui}"><h2>${IC.send()}ご注文の確認</h2><div class="clist">${S.cart.map(l => `<div class="cl"><span>${esc(l.name)}${l.opts.length ? `<small>${esc(optLine(l))}</small>` : ''}</span><em>×${l.q}</em><b>${yen(l.unit * l.q)}</b></div>`).join('')}</div>
+    <div class="ctot"><span>合計 ${cartCount()}点</span><b>${yen(cartTotal())}</b></div><p class="cnote">こちらの内容でご注文を送信します。よろしいですか？</p>
+    <div class="btns"><button class="btn gray" data-d="n">${IC.back()}もどる</button><button class="btn main" data-d="y">${IC.send()}注文を送信する</button></div></div>`, d => { closeDlg(); r(d === 'y'); }, ui === 'mob' ? 'sheet' : ''));
+  if (!ok) return;
+  let session = S.tdoc && S.tdoc.session;
+  try {
+    if (!session){ session = uid(8); await dbSetTable(S.store, S.t, {session, start:Date.now(), call:null, bill:null}); }
+    const items = S.cart.map(l => ({id:l.id, name:l.name, unit:l.unit, q:l.q, opts:l.opts}));
+    await dbAddOrder(S.store, {table:S.t, session, items, total:cartTotal(), count:cartCount(), at:Date.now(), day:dayKey(), status:'new', from:S.from});
+  } catch(e){ dbErr(e); SFX.err(); toast('注文を送信できませんでした。もう一度お試しください', 3500); return; }
+  cartClear(); SFX.send(); say('ご注文ありがとうございます');
+  dialog(`<div class="thanks ${ui}">${IC.check('big')}<h2>ご注文を承りました</h2><p>お料理ができあがるまで、少々お待ちください</p><button class="btn main" data-d="x">閉じる</button></div>`, () => closeDlg(), ui === 'mob' ? 'sheet' : '');
+  setTimeout(() => { if ($('.thanks')) closeDlg(); }, 4000);
+  S.draw();
+}
+/* ---------- 店員呼び出し ---------- */
+async function callStaff(){
+  const ok = await ask('店員をお呼びしますか？', '呼び出す', 'やめる');
+  if (!ok) return;
+  await dbSetTable(S.store, S.t, {call:{at:Date.now(), from:S.from}}); SFX.bell(); say('店員をお呼びしました。少々お待ちください'); toast('店員をお呼びしました。少々お待ちください', 3000);
+}
+/* ---------- お会計（なかよしレジ） ---------- */
+function billItems(){
+  const m = {};
+  sessOrders().filter(o => o.status !== 'cancel').forEach(o => o.items.forEach(l => { const nm = l.name + ((l.opts || []).length ? '（' + l.opts.map(x => x.n).join('・') + '）' : ''), k = nm + '|' + l.unit; m[k] = m[k] || {name:nm, price:l.unit, q:0}; m[k].q += l.q; }));
+  return Object.values(m);
+}
+async function startBill(){
+  const orders = sessOrders().filter(o => o.status !== 'cancel');
+  if (!orders.length){ SFX.err(); toast('まだご注文がありません'); return; }
+  if (S.cart.length && !(await ask('リストに送信していない商品があります。このままお会計に進みますか？', 'お会計に進む', 'もどる'))) return;
+  if (!(await ask(`お会計 ${yen(sessTotal())}`, 'お会計する', 'もどる', 'お会計はレジで行います。この後に表示される「お会計番号」をレジでお伝えください'))) return;
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  const data = {t:'bill', code, store:S.store, storeName:(S.info && S.info.name) || '', table:S.t, session:S.tdoc.session, items:billItems(), total:sessTotal(), at:Date.now(), paid:false};
+  await dbSetTable(S.store, S.t, {bill:{code, total:data.total, at:data.at, paid:false, data}});
+  busReady(6000).then(() => busPub('st/bill-' + code, data, true));
+  SFX.ok(); say('お会計番号をレジでお伝えください');
+}
+async function cancelBill(){
+  const b = S.tdoc && S.tdoc.bill; if (!b) return;
+  if (!(await ask('お会計を取り消して、ご注文にもどりますか？', '取り消す', 'もどる'))) return;
+  busPub('st/bill-' + b.code, Object.assign({}, b.data, {canceled:true}), true); dbSetTable(S.store, S.t, {bill:null});
+}
+function billWatch(){
+  const b = S.tdoc && S.tdoc.bill;
+  if (!b || b.paid){ if (S.billSub){ busUnsub(S.billSub); S.billSub = ''; } return; }
+  const tp = 'st/bill-' + b.code; if (S.billSub === tp) return;
+  if (S.billSub) busUnsub(S.billSub); S.billSub = tp;
+  busSub(tp, m => { if (m && m.paid && m.code === b.code) billPaid(b, m); });
+}
+function billPaid(b, m){
+  if (!S.tdoc || !S.tdoc.bill || S.tdoc.bill.code !== b.code || S.tdoc.bill.paid) return;
+  dbSetTable(S.store, S.t, {bill:Object.assign({}, b, {paid:true, paidAt:Date.now(), kind:m.kind || ''}), session:'', call:null, lastPaid:Date.now()});
+  SFX.ok(); say('ありがとうございました');
+}
+function billCodeHTML(ui){
+  const b = S.tdoc.bill;
+  return `<div class="billcode ${ui}"><h2>${IC.receipt()}お会計番号</h2><div class="bcnum">${b.code.split('').map(c => `<b>${c}</b>`).join('')}</div>
+    <div class="bcqr">${qrSVG('NKTOES:' + b.code)}</div><div class="bctot"><span>お会計金額</span><b>${yen(b.total)}</b></div>
+    <p>レジで「お会計番号」をお伝えいただくか、このQRコードをかざしてください。<br>お支払いが終わると、自動で画面が切り替わります</p>
+    <button class="btn gray" data-bcancel>${IC.back()}お会計を取り消す</button></div>`;
+}
+function thanksHTML(ui){ return `<div class="paid ${ui}">${IC.check('big')}<h2>ありがとうございました</h2><p>お支払いが完了しました。<br>またのご来店を、心よりお待ちしております</p></div>`; }
+const justPaid = () => S.tdoc && S.tdoc.lastPaid && Date.now() - S.tdoc.lastPaid < 15000 && !S.tdoc.session;
+function histHTML(ui){
+  const l = sessOrders().slice().reverse();
+  return `<div class="hist ${ui}"><h2>${IC.clock()}ご注文の履歴</h2>${l.length ? l.map(o => `<div class="ho ${o.status}"><div class="hoh"><span>${hhmm(o.at)}</span><em class="st ${o.status}">${IC[ST_IC[o.status] || 'check']()}${ST_NAME[o.status] || ''}</em><small>${o.from === 'mobile' ? IC.phone() + 'スマートフォン' : IC.tablet() + 'タブレット'}</small></div>
+    ${o.items.map(l => `<div class="hl"><span>${esc(l.name)}${(l.opts || []).length ? `<small>${esc(optLine(l))}</small>` : ''}</span><em>×${l.q}</em><b>${yen(l.unit * l.q)}</b></div>`).join('')}</div>`).join('') : `<p class="none">まだご注文はありません</p>`}
+    <div class="htot"><span>ご注文の合計</span><b>${yen(sessTotal())}</b></div></div>`;
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-bcancel]')){ SFX.tap(); cancelBill(); } });
+setInterval(() => { if (S.draw && S.tdoc && S.tdoc.lastPaid && !S.tdoc.session && Date.now() - S.tdoc.lastPaid < 17000) S.draw(); }, 5000);
+
+/* ===================== 店舗タブレット ===================== */
+const TV = {view:'top', cat:'rec', sub:'', list:true, taps:0};
+function startTablet(store, table){
+  TV.view = 'top'; TV.cat = 'rec'; TV.sub = '';
+  startOrder(store, table, 'tablet', tabDraw);
+}
+function tabDraw(){
+  if (ROUTE.page !== 't') return;
+  const app = $('#app'), sc = $('#tgrid') ? $('#tgrid').scrollTop : 0, name = (S.info && S.info.name) || DEF_STORE.name;
+  const pending = billPending(), paidNow = justPaid();
+  let view = pending ? 'billing' : paidNow ? 'paid' : TV.view;
+  const cats = catsOf(), cat = cats.find(c => c.id === TV.cat) || cats[0];
+  let main;
+  if (view === 'billing') main = billCodeHTML('tab');
+  else if (view === 'paid') main = thanksHTML('tab');
+  else if (view === 'top') main = tabTop(name);
+  else if (view === 'hist') main = `<div class="tscroll">${histHTML('tab')}</div>`;
+  else if (view === 'bill') main = `<div class="tscroll"><div class="tbill"><h2>${IC.receipt()}お会計</h2>${histHTML('tab').replace(/<h2>.*?<\/h2>/, '')}<button class="btn pay big" data-tdo="startbill">${IC.yen()}お会計する</button><p class="cnote">お会計は、なかよしレジで行います</p></div></div>`;
+  else {
+    const list = itemsOf(cat.id, TV.sub);
+    main = !S.items.length ? noMenu() : `<div class="tgrid" id="tgrid">${list.length ? list.map(it => tabCard(it)).join('') : '<p class="none">このカテゴリーには商品がありません</p>'}</div>`;
+  }
+  const lines = S.cart.map((l, i) => `<div class="tl"><div class="tln"><b>${esc(l.name)}</b>${l.opts.length ? `<small>${esc(optLine(l))}</small>` : ''}<em>${yen(l.unit * l.q)}</em></div><div class="tlq"><button data-tq="${i}:-1">${IC.minus()}</button><b>${l.q}</b><button data-tq="${i}:1">${IC.plus()}</button></div></div>`).join('');
+  app.innerHTML = `<div class="tabl ${TV.list ? '' : 'nolist'}">
+    <header class="ttop"><span class="tsig">${IC.wifi()}${IC.battery()}</span><button class="tno" data-tno><small>テーブル</small><b>${esc(S.t)}</b></button>
+      <div class="marq"><span>${esc((S.info && S.info.msg) || DEF_STORE.msg)}</span></div>
+      <button class="tbtn" data-tdo="call">${IC.bell()}<span>店員呼出</span></button><button class="tbtn" data-tdo="qr">${IC.qr()}<span>スマホで注文</span></button></header>
+    <nav class="tcats">${cats.map(c => `<button class="${view === 'menu' && TV.cat === c.id ? 'on' : ''}" data-tcat="${c.id}">${IC[c.icon || 'fork']()}<span>${esc(c.name)}</span></button>`).join('')}</nav>
+    <nav class="tsubs">${view === 'menu' ? (cat.subs || []).length ? ['', ...cat.subs].map(s => `<button class="${TV.sub === s ? 'on' : ''}" data-tsub="${esc(s)}">${s ? esc(s) : 'すべて'}</button>`).join('') : `<span class="tsubt">${IC[cat.icon || 'fork']()}${esc(cat.name)}</span>` : `<span class="tsubt">${IC.store()}${esc(name)}</span>`}</nav>
+    <main class="tmain">${main}</main>
+    <aside class="tlist"><button class="tlh" data-tlist>${IC.list()}<span>ご注文リスト</span><em>${cartCount()}</em>${IC[TV.list ? 'next' : 'back']()}</button>
+      <div class="tlb">${lines || `<p class="tlnone">${IC.cart()}<span>商品を選ぶと、<br>ここに表示されます</span></p>`}</div>
+      <div class="tlt"><span>合計 ${cartCount()}点</span><b>${yen(cartTotal())}</b></div><button class="tlclr" data-tdo="clr">${IC.trash()}リスト全取消</button></aside>
+    <footer class="tbar">
+      <button class="${view === 'top' ? 'on' : ''}" data-tview="top">${IC.home()}<span>TOP</span></button>
+      <button class="${view === 'menu' ? 'on' : ''}" data-tview="menu">${IC.pen()}<span>注文</span></button>
+      <button class="${view === 'hist' ? 'on' : ''}" data-tview="hist">${IC.clock()}<span>りれき</span>${sessOrders().length ? `<i>${sessOrders().length}</i>` : ''}</button>
+      <button class="${view === 'bill' || view === 'billing' ? 'on' : ''}" data-tview="bill">${IC.yen()}<span>お会計</span></button>
+      <button class="tsend" data-tdo="send" ${S.cart.length && !pending ? '' : 'disabled'}>${IC.send()}<span>注文送信</span>${cartCount() ? `<i>${cartCount()}</i>` : ''}</button></footer></div>`;
+  const g = $('#tgrid'); if (g) g.scrollTop = sc;
+}
+function tabCard(it){
+  return `<button class="tcard ${it.soldout ? 'sold' : ''}" data-titem="${it.id}">${it.rank ? `<span class="crown r${it.rank}">${IC.crown()}<b>${it.rank}</b></span>` : ''}${it.rec && !it.rank ? `<span class="recb">${IC.star()}おすすめ</span>` : ''}
+    <div class="tpic">${itemPic(it)}${it.soldout ? '<span class="soldb">売り切れ</span>' : ''}</div><div class="tci"><b>${esc(it.name)}</b><span><em>${yen(it.price)}</em><small>（税込）</small></span></div>${(it.opts || []).length ? `<i class="optb">${IC.list()}</i>` : ''}</button>`;
+}
+function tabTop(name){
+  const rec = S.items.filter(it => it.rec).slice(0, 6);
+  return `<div class="tscroll"><div class="ttopv"><div class="welcome"><div><small>いらっしゃいませ</small><h1>${esc(name)}</h1><p>お好きな料理をお選びください。<br>「注文送信」を押すと、キッチンにご注文が届きます</p>
+      <button class="btn main big" data-tview="menu">${IC.pen()}注文をはじめる</button></div>
+      <div class="tqr"><div class="qr">${qrSVG(mobileURL(S.store, S.t))}</div><b>${IC.phone()}スマートフォンでも注文できます</b><small>カメラで読み取ってください</small></div></div>
+    ${rec.length ? `<h3 class="sect">${IC.star()}本日のおすすめ</h3><div class="trec">${rec.map(it => tabCard(it)).join('')}</div>` : ''}
+    <h3 class="sect">${IC.info()}ご利用方法</h3><div class="howto">${[['fork', '料理を選ぶ', '写真をタッチして、数やオプションを選びます'], ['list', 'リストを確認', '右側のリストで、数を変更できます'], ['send', '注文送信', '「注文送信」を押すと、キッチンに届きます'], ['yen', 'お会計', '「お会計」を押して、番号をレジでお伝えください']].map(([ic, t, d], i) => `<div><em>${i + 1}</em>${IC[ic]()}<b>${t}</b><small>${d}</small></div>`).join('')}</div></div></div>`;
+}
+function tabSettings(){
+  dialog(`<h2>${IC.gear()}タブレットの設定</h2><div class="form"><label>テーブル番号<input id="stno" inputmode="numeric" maxlength="2" value="${esc(S.t)}"></label>
+    <label class="row">音<button class="tog ${SET.sound ? 'on' : ''}" data-d="snd">${SET.sound ? 'オン' : 'オフ'}</button></label><label class="row">声<button class="tog ${SET.voice ? 'on' : ''}" data-d="vc">${SET.voice ? 'オン' : 'オフ'}</button></label>
+    <label class="row">音量<input type="range" id="svol" min="0" max="100" value="${SET.vol}"></label></div>
+    <div class="btns"><button class="btn gray" data-d="home">${IC.home()}最初の画面へ</button><button class="btn gray" data-d="upd">${IC.upd()}アップデートを確認</button><button class="btn main" data-d="ok">${IC.check()}保存</button></div>`, d => {
+      if (d === 'snd'){ SET.sound = !SET.sound; saveSet(); tabSettings(); return; }
+      if (d === 'vc'){ SET.voice = !SET.voice; saveSet(); tabSettings(); return; }
+      if (d === 'upd'){ checkUpdate(true); return; }
+      if (d === 'home'){ closeDlg(); location.hash = '#/'; return; }
+      if (d === 'ok'){ const v = +($('#stno').value || 0); SET.vol = +$('#svol').value; saveSet(); closeDlg(); if (v >= 1 && v <= 99 && tno(v) !== S.t) location.hash = `#/t/${encodeURIComponent(S.store)}/${tno(v)}`; }
+    });
+}
+document.addEventListener('click', e => {
+  if (ROUTE.page !== 't') return;
+  const t = e.target;
+  const c = t.closest('[data-tcat]'); if (c){ SFX.tap(); TV.cat = c.dataset.tcat; TV.sub = ''; TV.view = 'menu'; tabDraw(); const g = $('#tgrid'); if (g) g.scrollTop = 0; return; }
+  const sb = t.closest('[data-tsub]'); if (sb){ SFX.tap(); TV.sub = sb.dataset.tsub; tabDraw(); return; }
+  const it = t.closest('[data-titem]'); if (it){ itemDlg(it.dataset.titem, 'tab'); return; }
+  const q = t.closest('[data-tq]'); if (q){ const [i, d] = q.dataset.tq.split(':').map(Number); cartQty(i, d); tabDraw(); return; }
+  const v = t.closest('[data-tview]'); if (v){ SFX.tap(); TV.view = v.dataset.tview; tabDraw(); return; }
+  if (t.closest('[data-tlist]')){ SFX.tap(); TV.list = !TV.list; tabDraw(); return; }
+  if (t.closest('[data-tno]')){ TV.taps++; clearTimeout(TV.tt); TV.tt = setTimeout(() => TV.taps = 0, 1500); if (TV.taps >= 5){ TV.taps = 0; tabSettings(); } return; }
+  const d = t.closest('[data-tdo]'); if (!d) return;
+  const a = d.dataset.tdo;
+  if (a === 'send') sendOrder('tab');
+  else if (a === 'call') callStaff();
+  else if (a === 'clr'){ if (!S.cart.length) return; ask('リストの商品をすべて取り消しますか？', '取り消す', 'もどる').then(y => { if (y){ cartClear(); SFX.del(); tabDraw(); } }); }
+  else if (a === 'qr'){ SFX.tap(); dialog(`<div class="qrdlg"><h2>${IC.phone()}スマートフォンで注文</h2><div class="qr">${qrSVG(mobileURL(S.store, S.t))}</div><p>スマートフォンのカメラで読み取ると、テーブル ${esc(S.t)} のご注文ができます</p><button class="btn main" data-d="x">閉じる</button></div>`, () => closeDlg()); }
+  else if (a === 'startbill') startBill();
+});
+
+/* ===================== モバイルオーダー（お客さまのスマートフォン） ===================== */
+const MV = {search:false, q:'', act:'', sheet:''};
+function startMobile(store, table){ MV.search = false; MV.q = ''; MV.sheet = ''; startOrder(store, table, 'mobile', mobDraw); }
+function mobRow(it){
+  return `<button class="mrow ${it.soldout ? 'sold' : ''}" data-mitem="${it.id}"><div class="mpic">${itemPic(it)}${it.soldout ? '<span class="soldb">売り切れ</span>' : ''}</div>
+    <div class="mri"><b>${esc(it.name)}</b>${it.desc ? `<small>${esc(it.desc)}</small>` : ''}<span><em>${yen(it.price)}</em><i>（税込）</i>${it.rank ? `<u class="mrank">${IC.crown()}人気${it.rank}位</u>` : ''}</span></div>${it.soldout ? '' : `<i class="madd">${IC.plus()}</i>`}</button>`;
+}
+function mobDraw(){
+  if (ROUTE.page !== 'm') return;
+  const app = $('#app'), ml = $('#mlist'), sc = ml ? ml.scrollTop : 0, name = (S.info && S.info.name) || DEF_STORE.name;
+  const cats = catsOf().filter(c => c.id !== 'rec'), rec = S.items.filter(it => it.rec), n = cartCount();
+  let body;
+  if (billPending()) body = `<div class="mfull">${billCodeHTML('mob')}</div>`;
+  else if (justPaid()) body = `<div class="mfull">${thanksHTML('mob')}</div>`;
+  else if (!S.items.length) body = `<div class="mfull">${noMenu()}</div>`;
+  else if (MV.q){
+    const l = S.items.filter(it => (it.name + (it.desc || '')).includes(MV.q));
+    body = `<main class="mlist wide" id="mlist"><h3 class="msec">${IC.search()}「${esc(MV.q)}」の検索結果</h3>${l.length ? l.map(mobRow).join('') : '<p class="none">見つかりませんでした</p>'}</main>`;
+  } else {
+    const secs = cats.map(c => ({c, l:S.items.filter(it => it.cat === c.id)})).filter(x => x.l.length);
+    if (!MV.act) MV.act = rec.length ? 'rec' : secs.length ? secs[0].c.id : '';
+    body = `<div class="mbody"><nav class="mside" id="mside">${rec.length ? `<button class="${MV.act === 'rec' ? 'on' : ''}" data-mcat="rec">${IC.star()}<span>おすすめ</span></button>` : ''}${secs.map(x => `<button class="${MV.act === x.c.id ? 'on' : ''}" data-mcat="${x.c.id}">${IC[x.c.icon || 'fork']()}<span>${esc(x.c.name)}</span></button>`).join('')}</nav>
+      <main class="mlist" id="mlist">${rec.length ? `<section id="ms-rec"><h3 class="msec">本日のおすすめ</h3><div class="mrec">${rec.map(it => `<button class="mrc ${it.soldout ? 'sold' : ''}" data-mitem="${it.id}"><div class="mpic">${itemPic(it)}</div><b>${esc(it.name)}</b><span>${yen(it.price)}<small>（税込）</small></span></button>`).join('')}</div></section>` : ''}
+      ${secs.map(x => `<section id="ms-${x.c.id}"><h3 class="msec">${esc(x.c.name)}</h3>${x.l.map(mobRow).join('')}</section>`).join('')}<div class="mpadb"></div></main></div>`;
+  }
+  app.innerHTML = `<div class="mob">
+    <header class="mtop"><button class="mic" data-msearch>${IC.search()}</button><div class="mtt"><b>${esc(S.t)}番</b><small>${esc(name)}</small></div><button class="mic" data-mhelp>${IC.info()}</button></header>
+    ${MV.search ? `<div class="msearch">${IC.search()}<input id="mq" placeholder="料理の名前で探す" value="${esc(MV.q)}"><button data-mqx>${IC.x()}</button></div>` : ''}
+    ${body}
+    ${!billPending() && S.items.length ? `<button class="mfab ${n ? 'has' : ''}" data-mcart>${IC.cart()}${n ? `<i>${n}</i>` : ''}</button>` : ''}
+    <footer class="mbar"><button data-mcall>${IC.bell()}<span>呼び出し</span></button><button data-mhist>${IC.receipt()}<span>注文履歴</span><b>${sessOrders().length}</b></button>
+      <button class="mcartb ${n ? 'has' : ''}" data-mcart>${n ? `${IC.cart()}<span>カートを見る<small>${n}点　${yen(cartTotal())}</small></span>` : '<span>カートに<br>商品がありません</span>'}</button></footer></div>`;
+  const m2 = $('#mlist'); if (m2){ m2.scrollTop = sc; m2.onscroll = mobSpy; }
+  if (MV.search){ const q = $('#mq'); q.oninput = () => { MV.q = q.value.trim(); mobDraw(); const q2 = $('#mq'); if (q2){ q2.focus(); q2.setSelectionRange(q2.value.length, q2.value.length); } }; }
+}
+function mobSpy(){
+  const ml = $('#mlist'); if (!ml) return; let act = '';
+  $$('#mlist section').forEach(s => { if (s.offsetTop - ml.offsetTop <= ml.scrollTop + 30) act = s.id.slice(3); });
+  if (act && act !== MV.act){ MV.act = act; $$('#mside button').forEach(b => b.classList.toggle('on', b.dataset.mcat === act)); const b = $(`#mside [data-mcat="${act}"]`); if (b) b.scrollIntoView({block:'nearest'}); }
+}
+function mobCart(){
+  MV.sheet = 'cart';
+  dialog(`<div class="msheet"><div class="mgrab"></div><h2>${IC.cart()}カート</h2>${S.cart.length ? `<div class="mcl">${S.cart.map((l, i) => `<div class="mcli"><div><b>${esc(l.name)}</b>${l.opts.length ? `<small>${esc(optLine(l))}</small>` : ''}<em>${yen(l.unit * l.q)}</em></div><div class="qbox sm"><button data-d="q${i}:-1">${IC.minus()}</button><b>${l.q}</b><button data-d="q${i}:1">${IC.plus()}</button></div></div>`).join('')}</div>
+    <div class="ctot"><span>合計 ${cartCount()}点</span><b>${yen(cartTotal())}</b></div><button class="btn main big" data-d="send">${IC.send()}注文を確定する</button>` : `<p class="none">${IC.cart()}カートに商品がありません</p>`}<button class="btn gray" data-d="x">閉じる</button></div>`, d => {
+      if (d === 'x'){ MV.sheet = ''; closeDlg(); return; }
+      if (d[0] === 'q'){ const [i, v] = d.slice(1).split(':').map(Number); cartQty(i, v); mobDraw(); mobCart(); return; }
+      if (d === 'send'){ MV.sheet = ''; closeDlg(); sendOrder('mob', true); }
+    }, 'sheet');
+}
+function mobHist(){
+  MV.sheet = 'hist';
+  dialog(`<div class="msheet"><div class="mgrab"></div>${histHTML('mob')}${sessOrders().length ? `<button class="btn pay big" data-d="bill">${IC.yen()}お会計する</button><p class="cnote">お会計は、レジで行います</p>` : ''}<button class="btn gray" data-d="x">閉じる</button></div>`, d => {
+    MV.sheet = ''; closeDlg(); if (d === 'bill') startBill();
+  }, 'sheet');
+}
+document.addEventListener('click', e => {
+  if (ROUTE.page !== 'm') return;
+  const t = e.target;
+  const it = t.closest('[data-mitem]'); if (it){ itemDlg(it.dataset.mitem, 'mob'); return; }
+  const c = t.closest('[data-mcat]'); if (c){ SFX.tap(); const s = $('#ms-' + c.dataset.mcat), ml = $('#mlist'); if (s && ml) ml.scrollTo({top:s.offsetTop - ml.offsetTop, behavior:'smooth'}); MV.act = c.dataset.mcat; $$('#mside button').forEach(b => b.classList.toggle('on', b === c)); return; }
+  if (t.closest('[data-mcart]')){ SFX.tap(); mobCart(); return; }
+  if (t.closest('[data-mhist]')){ SFX.tap(); mobHist(); return; }
+  if (t.closest('[data-mcall]')){ callStaff(); return; }
+  if (t.closest('[data-msearch]')){ SFX.tap(); MV.search = !MV.search; if (!MV.search) MV.q = ''; mobDraw(); const q = $('#mq'); if (q) q.focus(); return; }
+  if (t.closest('[data-mqx]')){ MV.search = false; MV.q = ''; mobDraw(); return; }
+  if (t.closest('[data-mhelp]')){ SFX.tap(); dialog(`<div class="msheet"><div class="mgrab"></div><h2>${IC.info()}ご利用方法</h2><div class="howto mob">${[['fork', '料理を選ぶ'], ['cart', 'カートで確認して注文'], ['receipt', '注文履歴からお会計'], ['yen', 'レジで番号をお伝えください']].map(([ic, tx], i) => `<div><em>${i + 1}</em>${IC[ic]()}<b>${tx}</b></div>`).join('')}</div><button class="btn gray" data-d="x">閉じる</button></div>`, () => closeDlg(), 'sheet'); }
+});
+
+/* ===================== オーダー受付（厨房） ===================== */
+const KV = {tab:'new', orders:[], tables:[], seen:null, info:null, done:{}};
+function startKitchen(store){
+  Object.assign(KV, {orders:[], tables:[], seen:null});
+  if (!dbInit()){ kitDraw(); return; }
+  dbWatchStore(store, d => { KV.info = d; kitDraw(); });
+  dbWatchOrdersDay(store, l => {
+    const fresh = KV.seen ? l.filter(o => !KV.seen.has(o.id) && o.status === 'new') : [];
+    KV.seen = new Set(l.map(o => o.id)); KV.orders = l; kitDraw();
+    if (fresh.length){ SFX.order(); say(fresh.map(o => `テーブル${+o.table}番、ご注文です`).join('。')); }
+  });
+  dbWatchTables(store, l => { const before = KV.tables; KV.tables = l; l.forEach(t => { const b = before.find(x => x.id === t.id); if (t.call && (!b || !b.call || b.call.at !== t.call.at) && before.length){ SFX.bell(); say(`テーブル${+t.id}番で、お呼びです`); } }); kitDraw(); });
+  kitDraw();
+}
+const KTABS = [['new', '新しい注文', 'bell'], ['cooking', '調理中', 'flame'], ['done', 'できあがり', 'tray'], ['all', 'すべて', 'list']];
+const elapsed = t => { const m = Math.floor((Date.now() - t) / 60000); return m < 1 ? 'たった今' : m + '分前'; };
+function kitDraw(){
+  if (ROUTE.page !== 'k') return;
+  const cnt = k => KV.orders.filter(o => o.status === k).length;
+  const list = KV.orders.filter(o => KV.tab === 'all' ? true : o.status === KV.tab).slice().sort((a, b) => KV.tab === 'all' ? b.at - a.at : a.at - b.at);
+  const calls = KV.tables.filter(t => t.call), bills = KV.tables.filter(t => t.bill && !t.bill.paid);
+  const next = {new:['cooking', '調理を開始', 'flame'], cooking:['done', 'できあがり', 'tray'], done:['served', 'お届けしました', 'check']};
+  $('#app').innerHTML = `<div class="kit"><header class="khead">${IC.chef()}<b>オーダー受付</b><small>${esc((KV.info && KV.info.name) || '')}</small><span class="kclock" id="kclock">${hhmm(Date.now())}</span><span class="netinfo">${netDot()}</span><a class="hbtn" href="#/l/${encodeURIComponent(ROUTE.store)}">${IC.table()}注文一覧</a><a class="hbtn" href="#/">${IC.home()}</a></header>
+    ${calls.length || bills.length ? `<div class="kalert">${calls.map(t => `<div class="kcall">${IC.bell()}<b>テーブル ${esc(t.id)}</b><span>お呼びです（${elapsed(t.call.at)}）</span><button data-kcallok="${t.id}">${IC.check()}対応しました</button></div>`).join('')}${bills.map(t => `<div class="kbill">${IC.yen()}<b>テーブル ${esc(t.id)}</b><span>お会計待ち ${yen(t.bill.total)}（番号 ${esc(t.bill.code)}）</span></div>`).join('')}</div>` : ''}
+    <nav class="ktabs">${KTABS.map(([k, n, ic]) => `<button class="${KV.tab === k ? 'on' : ''}" data-ktab="${k}">${IC[ic]()}<span>${n}</span>${k !== 'all' && cnt(k) ? `<i>${cnt(k)}</i>` : ''}</button>`).join('')}</nav>
+    <main class="kgrid">${list.length ? list.map(o => `<div class="kt ${o.status}"><div class="kth"><b>${esc(o.table)}</b><div><small>テーブル</small><span>${hhmm(o.at)}　${elapsed(o.at)}</span></div><em class="st ${o.status}">${IC[ST_IC[o.status]]()}${ST_NAME[o.status]}</em></div>
+      <div class="ktb">${o.items.map((l, i) => { const k = o.id + i; return `<button class="kl ${KV.done[k] ? 'ck' : ''}" data-kck="${k}"><em>${l.q}</em><span>${esc(l.name)}${(l.opts || []).length ? `<small>${esc(l.opts.map(x => x.n).join('・'))}</small>` : ''}</span></button>`; }).join('')}</div>
+      <div class="ktf"><small>${o.from === 'mobile' ? IC.phone() + 'スマートフォン' : IC.tablet() + 'タブレット'}</small>${next[o.status] ? `<button class="btn ${o.status}" data-kgo="${o.id}:${next[o.status][0]}">${IC[next[o.status][2]]()}${next[o.status][1]}</button>` : ''}${o.status !== 'cancel' && o.status !== 'served' ? `<button class="kcan" data-kcan="${o.id}">${IC.ban()}</button>` : ''}</div></div>`).join('') : `<p class="none big">${IC.chef('big')}<span>${KV.tab === 'new' ? '新しい注文はありません' : '注文はありません'}</span></p>`}</main></div>`;
+}
+setInterval(() => { if (ROUTE.page === 'k'){ const c = $('#kclock'); if (c) c.textContent = hhmm(Date.now()); } }, 20000);
+setInterval(() => { if (ROUTE.page === 'k' && !$('#ov').classList.contains('on')) kitDraw(); }, 60000);
+document.addEventListener('click', async e => {
+  if (ROUTE.page !== 'k') return;
+  const t = e.target;
+  const tb = t.closest('[data-ktab]'); if (tb){ SFX.tap(); KV.tab = tb.dataset.ktab; kitDraw(); return; }
+  const g = t.closest('[data-kgo]'); if (g){ const [id, st] = g.dataset.kgo.split(':'); SFX.ok(); dbSetOrder(ROUTE.store, id, {status:st, [st + 'At']:Date.now()}); return; }
+  const ck = t.closest('[data-kck]'); if (ck){ SFX.tap(); KV.done[ck.dataset.kck] = !KV.done[ck.dataset.kck]; ck.classList.toggle('ck'); return; }
+  const cn = t.closest('[data-kcan]'); if (cn){ if (await ask('この注文を取り消しますか？', '取り消す', 'もどる')) dbSetOrder(ROUTE.store, cn.dataset.kcan, {status:'cancel'}); return; }
+  const co = t.closest('[data-kcallok]'); if (co){ SFX.ok(); dbSetTable(ROUTE.store, co.dataset.kcallok, {call:null}); }
+});
+
+/* ===================== 注文一覧（テーブルの状況・本日の注文） ===================== */
+const LV = {tab:'tables', sel:'', orders:[], tables:[], info:null};
+function startList(store){
+  Object.assign(LV, {orders:[], tables:[]});
+  if (!dbInit()){ listDraw(); return; }
+  dbWatchStore(store, d => { LV.info = d; listDraw(); });
+  dbWatchOrdersDay(store, l => { LV.orders = l; listDraw(); });
+  dbWatchTables(store, l => { LV.tables = l; listDraw(); });
+  listDraw();
+}
+function tState(t){
+  if (!t) return ['free', '空席'];
+  if (t.bill && !t.bill.paid) return ['bill', 'お会計待ち'];
+  if (t.call) return ['call', '呼び出し中'];
+  if (t.session) return ['use', 'ご利用中'];
+  return ['free', '空席'];
+}
+function listDraw(){
+  if (ROUTE.page !== 'l') return;
+  const n = Math.max(1, Math.min(99, (LV.info && LV.info.tables) || DEF_STORE.tables)), ids = Array.from({length:n}, (_, i) => tno(i + 1));
+  LV.tables.forEach(t => { if (!ids.includes(t.id)) ids.push(t.id); });
+  const tdoc = id => LV.tables.find(t => t.id === id), tOrders = id => { const t = tdoc(id); return t && t.session ? LV.orders.filter(o => o.table === id && o.session === t.session) : []; };
+  const sum = l => l.filter(o => o.status !== 'cancel').reduce((s, o) => s + o.total, 0);
+  const day = LV.orders.filter(o => o.status !== 'cancel');
+  let body;
+  if (LV.tab === 'tables'){
+    const sel = LV.sel && tdoc(LV.sel) !== undefined || LV.sel ? LV.sel : '';
+    const st = sel ? tState(tdoc(sel)) : null, so = sel ? tOrders(sel) : [];
+    body = `<div class="lwrap"><div class="ltables">${ids.map(id => { const [k, nm] = tState(tdoc(id)), l = tOrders(id); return `<button class="ltile ${k} ${LV.sel === id ? 'sel' : ''}" data-lsel="${id}"><b>${esc(id)}</b><em>${IC[{free:'table', use:'fork', call:'bell', bill:'yen'}[k]]()}${nm}</em>${l.length ? `<span>${l.length}件　${yen(sum(l))}</span>` : '<span>　</span>'}</button>`; }).join('')}</div>
+      <div class="ldet">${sel ? `<div class="ldh"><b>テーブル ${esc(sel)}</b><em class="ls ${st[0]}">${st[1]}</em></div>
+        ${(() => { const t = tdoc(sel) || {}; return `${t.call ? `<div class="kcall">${IC.bell()}<span>お呼びです（${elapsed(t.call.at)}）</span><button data-lcall>${IC.check()}対応しました</button></div>` : ''}${t.bill && !t.bill.paid ? `<div class="kbill">${IC.yen()}<span>お会計待ち　番号 <b>${esc(t.bill.code)}</b>　${yen(t.bill.total)}</span></div>` : ''}`; })()}
+        ${so.length ? so.slice().reverse().map(o => `<div class="lo ${o.status}"><div class="loh"><span>${hhmm(o.at)}</span><em class="st ${o.status}">${IC[ST_IC[o.status]]()}${ST_NAME[o.status]}</em><b>${yen(o.total)}</b>${o.status !== 'cancel' ? `<button class="kcan" data-lcan="${o.id}">${IC.ban()}取消</button>` : ''}</div>${o.items.map(l => `<div class="hl"><span>${esc(l.name)}${(l.opts || []).length ? `<small>${esc(optLine(l))}</small>` : ''}</span><em>×${l.q}</em><b>${yen(l.unit * l.q)}</b></div>`).join('')}</div>`).join('') : '<p class="none">ご注文はありません</p>'}
+        <div class="htot"><span>合計</span><b>${yen(sum(so))}</b></div>
+        <div class="lbtns">${(tdoc(sel) || {}).bill && !(tdoc(sel) || {}).bill.paid ? `<button class="btn pay" data-lpaid>${IC.check()}お会計済みにする</button>` : ''}<button class="btn gray" data-lreset>${IC.refresh()}テーブルを片付ける</button></div>` : `<p class="none big">${IC.table('big')}<span>テーブルを選択してください</span></p>`}</div></div>`;
+  } else {
+    const items = {}; day.forEach(o => o.items.forEach(l => { items[l.name] = (items[l.name] || 0) + l.q; }));
+    body = `<div class="lday"><div class="lsum"><div><small>本日の注文</small><b>${day.length}件</b></div><div><small>売上（注文の合計）</small><b>${yen(sum(day))}</b></div><div><small>お会計済み</small><b>${LV.tables.filter(t => t.bill && t.bill.paid && dayKey(t.bill.paidAt) === dayKey()).length}組</b></div></div>
+      <div class="lgrid"><div class="lcard"><h3>${IC.list()}本日の注文</h3>${LV.orders.slice().reverse().map(o => `<div class="lrow ${o.status}"><span>${hhmm(o.at)}</span><b>テーブル ${esc(o.table)}</b><small>${esc(o.items.map(l => l.name + '×' + l.q).join('、'))}</small><em class="st ${o.status}">${ST_NAME[o.status]}</em><b>${yen(o.total)}</b></div>`).join('') || '<p class="none">まだありません</p>'}</div>
+      <div class="lcard"><h3>${IC.crown()}よく出ている料理</h3>${Object.entries(items).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([nm, q], i) => `<div class="lrank"><em>${i + 1}</em><span>${esc(nm)}</span><b>${q}</b></div>`).join('') || '<p class="none">まだありません</p>'}</div></div></div>`;
+  }
+  $('#app').innerHTML = `<div class="lst"><header class="khead">${IC.table()}<b>注文一覧</b><small>${esc((LV.info && LV.info.name) || '')}</small><span class="netinfo">${netDot()}</span><a class="hbtn" href="#/k/${encodeURIComponent(ROUTE.store)}">${IC.chef()}オーダー受付</a><a class="hbtn" href="#/">${IC.home()}</a></header>
+    <nav class="ktabs"><button class="${LV.tab === 'tables' ? 'on' : ''}" data-ltab="tables">${IC.table()}<span>テーブル</span></button><button class="${LV.tab === 'day' ? 'on' : ''}" data-ltab="day">${IC.chart()}<span>本日の注文</span></button></nav>${body}</div>`;
+}
+document.addEventListener('click', async e => {
+  if (ROUTE.page !== 'l') return;
+  const t = e.target, st = ROUTE.store;
+  const tb = t.closest('[data-ltab]'); if (tb){ SFX.tap(); LV.tab = tb.dataset.ltab; listDraw(); return; }
+  const s = t.closest('[data-lsel]'); if (s){ SFX.tap(); LV.sel = s.dataset.lsel; listDraw(); return; }
+  if (t.closest('[data-lcall]')){ SFX.ok(); dbSetTable(st, LV.sel, {call:null}); return; }
+  const c = t.closest('[data-lcan]'); if (c){ if (await ask('この注文を取り消しますか？', '取り消す', 'もどる')) dbSetOrder(st, c.dataset.lcan, {status:'cancel'}); return; }
+  if (t.closest('[data-lpaid]')){ const td = LV.tables.find(x => x.id === LV.sel); if (!td || !td.bill) return; if (await ask('お会計済みにしますか？', 'お会計済みにする', 'もどる', 'レジでお支払いが終わっている場合に使います')){ busPub('st/bill-' + td.bill.code, Object.assign({}, td.bill.data, {paid:true, kind:'手動'}), true); dbSetTable(st, LV.sel, {bill:Object.assign({}, td.bill, {paid:true, paidAt:Date.now()}), session:'', call:null, lastPaid:Date.now()}); } return; }
+  if (t.closest('[data-lreset]')){ if (await ask(`テーブル ${LV.sel} を片付けて、空席にしますか？`, '空席にする', 'もどる', 'ご注文の履歴は「本日の注文」に残ります')){ const td = LV.tables.find(x => x.id === LV.sel); if (td && td.bill && !td.bill.paid) busPub('st/bill-' + td.bill.code, Object.assign({}, td.bill.data, {canceled:true}), true); dbSetTable(st, LV.sel, {session:'', call:null, bill:null}); } }
+});
+
+/* ===================== メニュー・設定（管理） ===================== */
+const AV = {tab:'menu', items:[], info:null, np:0};
+const CAT_ICONS = ['star', 'rice', 'noodle', 'bowl', 'drumstick', 'salad', 'kids', 'ice', 'cup', 'fork', 'water', 'sparkle'];
+function startAdmin(store){
+  Object.assign(AV, {items:[], info:null});
+  if (!dbInit()){ admDraw(); return; }
+  dbEnsure(store);
+  dbWatchStore(store, d => { AV.info = d; if (!$('#ov').classList.contains('on')) admDraw(); });
+  dbWatchItems(store, l => { AV.items = l; if (!$('#ov').classList.contains('on')) admDraw(); });
+  admDraw();
+}
+const aCats = () => (AV.info && AV.info.cats) || DEF_STORE.cats;
+function admDraw(){
+  if (ROUTE.page !== 'a') return;
+  const st = ROUTE.store, info = AV.info || DEF_STORE;
+  let body;
+  if (AV.tab === 'menu'){
+    const cats = aCats().filter(c => c.id !== 'rec');
+    const other = AV.items.filter(it => !cats.some(c => c.id === it.cat));
+    const sec = (name, l) => `<h3 class="asec">${esc(name)}<small>${l.length}品</small></h3>${l.map(it => `<div class="arow ${it.soldout ? 'sold' : ''}"><div class="apic">${itemPic(it)}</div><div class="ainf"><b>${esc(it.name)}</b><small>${it.sub ? esc(it.sub) + '　' : ''}${(it.opts || []).length ? `オプション ${it.opts.length}　` : ''}${(it.allergy || []).length ? 'アレルギー：' + esc(it.allergy.join('・')) : ''}</small></div><em>${yen(it.price)}</em>${it.rec ? `<i class="atag">${IC.star()}</i>` : ''}<button class="tog ${it.soldout ? 'on red' : ''}" data-asold="${it.id}">${it.soldout ? '売り切れ' : '販売中'}</button><button class="btn gray sm" data-aedit="${it.id}">${IC.edit()}編集</button></div>`).join('') || '<p class="none">まだありません</p>'}`;
+    body = `<div class="abar"><button class="btn main" data-aedit="">${IC.plus()}メニューを追加</button><span>${AV.items.length}品</span>${AV.items.length ? '' : `<button class="btn gray sm" data-asample>${IC.sparkle()}見本のメニューを読み込む</button>`}</div>
+      ${AV.items.length ? cats.map(c => sec(c.name, AV.items.filter(it => it.cat === c.id))).join('') + (other.length ? sec('カテゴリーなし', other) : '') : `<div class="nomenu">${IC.fork('big')}<h2>メニューはまだありません</h2><p>「メニューを追加」から、写真・メニュー名・値段・アレルギーなどを登録してください</p></div>`}`;
+  } else if (AV.tab === 'cats'){
+    body = `<div class="acats">${aCats().map((c, i) => `<div class="acat"><select data-cic="${i}">${CAT_ICONS.map(k => `<option value="${k}" ${c.icon === k ? 'selected' : ''}>${k}</option>`).join('')}</select><span class="acic">${IC[c.icon || 'fork']()}</span><input data-cnm="${i}" value="${esc(c.name)}" maxlength="10" ${c.id === 'rec' ? 'disabled' : ''}><input data-csub="${i}" value="${esc((c.subs || []).join('、'))}" placeholder="小分類（「、」で区切る）" ${c.id === 'rec' ? 'disabled' : ''}>
+      <button class="mini" data-cup="${i}">${IC.up()}</button><button class="mini" data-cdn="${i}">${IC.down()}</button>${c.id === 'rec' ? '<small>おすすめに設定した商品が並びます</small>' : `<button class="mini red" data-cdel="${i}">${IC.trash()}</button>`}</div>`).join('')}
+      <div class="abar"><button class="btn gray" data-cadd>${IC.plus()}カテゴリーを追加</button><button class="btn main" data-csave>${IC.check()}保存</button></div></div>`;
+  } else if (AV.tab === 'store'){
+    body = `<div class="form aform"><label>お店の名前<input id="s_name" maxlength="20" value="${esc(info.name)}"></label><label>テーブルの数<input id="s_tables" type="number" min="1" max="99" value="${info.tables || 8}"></label>
+      <label>タブレットに流れるお知らせ<textarea id="s_msg" maxlength="120">${esc(info.msg || '')}</textarea></label><button class="btn main" data-ssave>${IC.check()}保存</button></div>`;
+  } else if (AV.tab === 'dev'){
+    const n = (info.tables || 8);
+    body = `<div class="adev"><p class="ahelp">それぞれの端末で、下のQRコードを読み取るかURLを開いてください。店舗ID：<b>${esc(st)}</b></p>
+      <div class="adevs"><div class="adv"><b>${IC.chef()}オーダー受付（厨房）</b><div class="qr">${qrSVG(`${BASE}#/k/${st}`)}</div><a href="#/k/${esc(st)}">開く</a></div><div class="adv"><b>${IC.table()}注文一覧</b><div class="qr">${qrSVG(`${BASE}#/l/${st}`)}</div><a href="#/l/${esc(st)}">開く</a></div></div>
+      <h3 class="asec">${IC.tablet()}店舗タブレット（テーブルごと）</h3><div class="adevs">${Array.from({length:n}, (_, i) => tno(i + 1)).map(t => `<div class="adv"><b>テーブル ${t}</b><div class="qr">${qrSVG(`${BASE}#/t/${st}/${t}`)}</div><a href="#/t/${esc(st)}/${t}">開く</a><small>モバイルオーダーのQRコードは、タブレットに表示されます</small></div>`).join('')}</div></div>`;
+  } else {
+    body = `<div class="aupd"><div class="abar"><span>現在のバージョン <b>v${VERSION}</b></span><button class="btn main" data-aupd>${IC.upd()}アップデートを確認</button></div><h3 class="asec">アップデートの記録</h3><div id="anotes">${notesHTML(AV.np)}</div></div>`;
+  }
+  $('#app').innerHTML = `<div class="adm"><header class="khead">${IC.gear()}<b>メニュー・設定</b><small>${esc(info.name)}（店舗ID：${esc(st)}）</small><span class="netinfo">${netDot()}</span><a class="hbtn" href="#/">${IC.home()}</a></header>
+    <nav class="ktabs">${[['menu', 'メニュー', 'fork'], ['cats', 'カテゴリー', 'list'], ['store', 'お店の設定', 'store'], ['dev', '端末をつなぐ', 'link'], ['upd', 'アップデート', 'upd']].map(([k, nm, ic]) => `<button class="${AV.tab === k ? 'on' : ''}" data-atab="${k}">${IC[ic]()}<span>${nm}</span></button>`).join('')}</nav><main class="abody">${body}</main></div>`;
+}
+/* ---------- メニューの編集 ---------- */
+function photoResize(file){
+  return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => { const m = 420, k = Math.min(1, m / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .72)); }; im.onerror = rej; im.src = fr.result; }; fr.onerror = rej; fr.readAsDataURL(file); });
+}
+function itemEdit(id){
+  const src = AV.items.find(x => x.id === id), cats = aCats().filter(c => c.id !== 'rec');
+  const e = src ? JSON.parse(JSON.stringify(src)) : {id:'m' + Date.now().toString(36) + uid(3), name:'', price:0, cat:cats[0] ? cats[0].id : '', sub:'', art:'curry', img:'', desc:'', note:'', allergy:[], opts:[], rank:0, rec:false, soldout:false, sort:AV.items.length};
+  e.allergy = e.allergy || []; e.opts = e.opts || [];
+  let showArt = false;
+  const collect = () => {
+    const v = s => { const x = $(s); return x ? x.value : ''; };
+    e.name = v('#e_name').trim(); e.price = Math.max(0, Math.round(+v('#e_price') || 0)); e.cat = v('#e_cat'); e.sub = v('#e_sub'); e.desc = v('#e_desc').trim(); e.note = v('#e_note').trim();
+    e.opts.forEach((g, gi) => { g.name = v(`[data-ogn="${gi}"]`).trim(); g.ch.forEach((c, ci) => { c.n = v(`[data-ocn="${gi}:${ci}"]`).trim(); c.p = Math.round(+v(`[data-ocp="${gi}:${ci}"]`) || 0); }); });
+  };
+  const draw = () => {
+    const cat = cats.find(c => c.id === e.cat), subs = cat ? cat.subs || [] : [];
+    dialog(`<div class="iedit"><h2>${IC.edit()}${src ? 'メニューを編集' : 'メニューを追加'}</h2>
+      <div class="ie2"><div class="iephoto"><div class="ipic">${itemPic(e)}</div><label class="btn gray sm">${IC.photo()}写真を選ぶ<input type="file" accept="image/*" id="e_file" hidden></label>${e.img ? `<button class="btn gray sm" data-d="noimg">${IC.trash()}写真を消す</button>` : ''}<button class="btn gray sm" data-d="art">${IC.sparkle()}${e.img ? '絵にする' : '絵を選ぶ'}</button></div>
+      <div class="form"><label>メニュー名<input id="e_name" maxlength="24" value="${esc(e.name)}" placeholder="例：カレーライス"></label><label>値段（税込）<input id="e_price" type="number" min="0" max="99999" value="${e.price}"></label>
+        <label>カテゴリー<select id="e_cat">${cats.map(c => `<option value="${c.id}" ${c.id === e.cat ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+        ${subs.length ? `<label>小分類<select id="e_sub"><option value="">なし</option>${subs.map(s => `<option ${s === e.sub ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>` : ''}</div></div>
+      ${showArt ? `<div class="artpick">${FOOD_KEYS.map(k => `<button class="${!e.img && e.art === k ? 'on' : ''}" data-d="a:${k}">${foodSVG(k)}<small>${FOOD_NAMES[k] || ''}</small></button>`).join('')}</div>` : ''}
+      <div class="form"><label>説明<textarea id="e_desc" maxlength="80" placeholder="例：じっくり煮込んだカレーです">${esc(e.desc)}</textarea></label>
+        <div class="flab">${IC.info()}アレルギー（含まれるものを選択）</div><div class="algpick">${ALLERGENS.map(a => `<button class="${e.allergy.includes(a) ? 'on' : ''}" data-d="al:${a}">${esc(a)}</button>`).join('')}</div>
+        <label>その他のお知らせ<input id="e_note" maxlength="60" value="${esc(e.note)}" placeholder="例：辛いです／お時間がかかります"></label>
+        <div class="flab">${IC.list()}オプション（サイズ・トッピングなど）</div>
+        ${e.opts.map((g, gi) => `<div class="oged"><div class="ogh"><input data-ogn="${gi}" value="${esc(g.name)}" placeholder="例：サイズ"><button class="tog ${g.type === 'one' ? 'on' : ''}" data-d="ot:${gi}">${g.type === 'one' ? '1つ選ぶ' : 'いくつでも'}</button><button class="tog ${g.req ? 'on' : ''}" data-d="or:${gi}">${g.req ? '必ず選ぶ' : '選ばなくてもよい'}</button><button class="mini red" data-d="od:${gi}">${IC.trash()}</button></div>
+          ${g.ch.map((c, ci) => `<div class="ocr"><input data-ocn="${gi}:${ci}" value="${esc(c.n)}" placeholder="例：大盛り"><span>＋</span><input data-ocp="${gi}:${ci}" type="number" value="${c.p}"><span>円</span><button class="mini" data-d="ocd:${gi}:${ci}">${IC.x()}</button></div>`).join('')}<button class="btn gray sm" data-d="oca:${gi}">${IC.plus()}選択肢を追加</button></div>`).join('')}
+        <button class="btn gray sm" data-d="oga">${IC.plus()}オプションを追加</button>
+        <div class="flab">${IC.star()}表示</div><div class="ierow"><button class="tog ${e.rec ? 'on' : ''}" data-d="rec">${IC.star()}おすすめ</button>${[0, 1, 2, 3].map(r => `<button class="tog ${(e.rank || 0) === r ? 'on' : ''}" data-d="rk:${r}">${r ? IC.crown() + '人気' + r + '位' : '順位なし'}</button>`).join('')}<button class="tog ${e.soldout ? 'on red' : ''}" data-d="so">${e.soldout ? '売り切れ' : '販売中'}</button></div></div>
+      <div class="btns">${src ? `<button class="btn red" data-d="del">${IC.trash()}削除</button>` : ''}<button class="btn gray" data-d="x">やめる</button><button class="btn main" data-d="save">${IC.check()}保存</button></div></div>`, onD);
+    const f = $('#e_file'); if (f) f.onchange = async () => { if (!f.files[0]) return; collect(); try { e.img = await photoResize(f.files[0]); } catch(er){ toast('写真を読み込めませんでした'); } draw(); };
+    const c = $('#e_cat'); if (c) c.onchange = () => { collect(); e.sub = ''; draw(); };
+  };
+  const onD = async (d, b) => {
+    if (d === 'x'){ closeDlg(); admDraw(); return; }
+    collect();
+    if (d === 'noimg') e.img = '';
+    else if (d === 'art') showArt = !showArt;
+    else if (d.startsWith('a:')){ e.art = d.slice(2); e.img = ''; }
+    else if (d.startsWith('al:')){ const a = d.slice(3); e.allergy = e.allergy.includes(a) ? e.allergy.filter(x => x !== a) : e.allergy.concat(a); }
+    else if (d === 'oga') e.opts.push({id:'o' + uid(5), name:'', type:'one', req:true, ch:[{n:'', p:0}]});
+    else if (d.startsWith('ot:')){ const g = e.opts[+d.slice(3)]; g.type = g.type === 'one' ? 'multi' : 'one'; }
+    else if (d.startsWith('or:')){ const g = e.opts[+d.slice(3)]; g.req = !g.req; }
+    else if (d.startsWith('od:')) e.opts.splice(+d.slice(3), 1);
+    else if (d.startsWith('oca:')) e.opts[+d.slice(4)].ch.push({n:'', p:0});
+    else if (d.startsWith('ocd:')){ const [gi, ci] = d.slice(4).split(':').map(Number); e.opts[gi].ch.splice(ci, 1); }
+    else if (d === 'rec') e.rec = !e.rec;
+    else if (d.startsWith('rk:')) e.rank = +d.slice(3);
+    else if (d === 'so') e.soldout = !e.soldout;
+    else if (d === 'del'){ if (await ask(`「${e.name || 'このメニュー'}」を削除しますか？`, '削除する', 'もどる')){ await dbDelItem(ROUTE.store, e.id); toast('削除しました'); admDraw(); } else draw(); return; }
+    else if (d === 'save'){
+      if (!e.name){ SFX.err(); toast('メニュー名を入力してください'); return; }
+      e.opts = e.opts.filter(g => g.name && g.ch.some(c => c.n)).map(g => Object.assign(g, {ch:g.ch.filter(c => c.n)}));
+      await dbSaveItem(ROUTE.store, e); SFX.ok(); closeDlg(); toast('保存しました'); admDraw(); return;
+    }
+    draw();
+  };
+  draw();
+}
+document.addEventListener('click', async e => {
+  if (ROUTE.page !== 'a') return;
+  const t = e.target, st = ROUTE.store;
+  const tb = t.closest('[data-atab]'); if (tb){ SFX.tap(); AV.tab = tb.dataset.atab; admDraw(); return; }
+  const ed = t.closest('[data-aedit]'); if (ed){ SFX.tap(); itemEdit(ed.dataset.aedit); return; }
+  const so = t.closest('[data-asold]'); if (so){ const it = AV.items.find(x => x.id === so.dataset.asold); if (it){ SFX.tap(); dbSaveItem(st, Object.assign({}, it, {soldout:!it.soldout})); } return; }
+  if (t.closest('[data-asample]')){ if (await ask('見本のメニュー（32品）を読み込みますか？', '読み込む', 'やめる', 'あとから編集・削除できます')){ try { await dbSample(st); toast('見本のメニューを読み込みました'); } catch(er){ dbErr(er); } } return; }
+  if (t.closest('[data-aupd]')){ checkUpdate(true); return; }
+  const np = t.closest('[data-d^="np"]'); if (np && $('#anotes')){ AV.np = +np.dataset.d.slice(2); $('#anotes').innerHTML = notesHTML(AV.np); return; }
+  if (t.closest('[data-ssave]')){ const name = $('#s_name').value.trim() || DEF_STORE.name, tables = Math.max(1, Math.min(99, +$('#s_tables').value || 8)); await dbSaveStore(st, {name, tables, msg:$('#s_msg').value.trim()}); SFX.ok(); toast('保存しました'); return; }
+  /* カテゴリー */
+  const cats = () => { const l = JSON.parse(JSON.stringify(aCats())); $$('[data-cnm]').forEach(x => { const i = +x.dataset.cnm; if (l[i] && l[i].id !== 'rec') l[i].name = x.value.trim() || l[i].name; }); $$('[data-csub]').forEach(x => { const i = +x.dataset.csub; if (l[i] && l[i].id !== 'rec') l[i].subs = x.value.split(/[、,，]/).map(s => s.trim()).filter(Boolean).slice(0, 8); }); $$('[data-cic]').forEach(x => { const i = +x.dataset.cic; if (l[i]) l[i].icon = x.value; }); return l; };
+  const saveCats = async l => { await dbSaveStore(st, {cats:l}); };
+  const up = t.closest('[data-cup]'), dn = t.closest('[data-cdn]'), dl = t.closest('[data-cdel]');
+  if (up || dn){ const l = cats(), i = +(up ? up.dataset.cup : dn.dataset.cdn), j = up ? i - 1 : i + 1; if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; await saveCats(l); return; }
+  if (dl){ const l = cats(), i = +dl.dataset.cdel; if (!(await ask(`カテゴリー「${l[i].name}」を削除しますか？`, '削除する', 'もどる', 'このカテゴリーのメニューは「カテゴリーなし」になります'))) return; l.splice(i, 1); await saveCats(l); return; }
+  if (t.closest('[data-cadd]')){ const l = cats(); l.push({id:'c' + uid(5), name:'新しいカテゴリー', icon:'fork', subs:[]}); await saveCats(l); return; }
+  if (t.closest('[data-csave]')){ await saveCats(cats()); SFX.ok(); toast('保存しました'); }
+});
+document.addEventListener('change', e => { if (ROUTE.page === 'a' && e.target.matches('[data-cic]')){ const s = e.target.nextElementSibling; if (s) s.innerHTML = IC[e.target.value](); } });
+
+/* ===================== 画面の切り替え（#/t/店舗ID/01 など） ===================== */
+const LOGO = `<svg class="logo" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="#ff8a1f"/><path d="M14 30h36a18 18 0 0 1-36 0z" fill="#fff"/><path d="M24 22c0-4 4-4 4-8M33 22c0-4 4-4 4-8" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/><rect x="20" y="49" width="24" height="4" rx="2" fill="#ffd9b0"/></svg>`;
+const cleanId = s => String(s || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
+function route(){
+  dbStop(); closeDlg(); if (S.billSub){ busUnsub(S.billSub); S.billSub = ''; }
+  const p = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  ROUTE = {page:p[0] || '', store:cleanId(p[1]), table:p[2] || ''};
+  document.body.className = 'pg-' + (ROUTE.page || 'home');
+  if (ROUTE.store) LS.set('toes:store', ROUTE.store);
+  const tOK = /^\d{1,2}$/.test(ROUTE.table) && +ROUTE.table > 0;
+  if (ROUTE.page === 't' && ROUTE.store && tOK) startTablet(ROUTE.store, +ROUTE.table);
+  else if (ROUTE.page === 'm' && ROUTE.store && tOK) startMobile(ROUTE.store, +ROUTE.table);
+  else if (ROUTE.page === 'k' && ROUTE.store) startKitchen(ROUTE.store);
+  else if (ROUTE.page === 'l' && ROUTE.store) startList(ROUTE.store);
+  else if (ROUTE.page === 'a' && ROUTE.store) startAdmin(ROUTE.store);
+  else { ROUTE.page = ''; homeDraw(); }
+}
+function homeDraw(){
+  document.body.className = 'pg-home';
+  const st = LS.get('toes:store', 'nakayoshi'), tb = LS.get('toes:lasttable', '01');
+  $('#app').innerHTML = `<div class="home"><div class="hhead">${LOGO}<div><b>T-oes</b><small>なかよし食堂 オーダーシステム</small></div><span class="hver">v${VERSION}</span></div>
+    <div class="hstore"><label>${IC.store()}店舗ID<input id="h_store" value="${esc(st)}" maxlength="24" autocapitalize="off"></label><small>同じ店舗IDの端末どうしがつながります（半角英数字）</small></div>
+    <div class="hgrid">
+      <div class="hcard t"><div class="hci">${IC.tablet()}</div><b>店舗タブレット</b><small>テーブルに置くタブレット</small><div class="hsel"><span>テーブル</span><input id="h_t1" inputmode="numeric" maxlength="2" value="${esc(tb)}"><button class="btn main" data-h="t">${IC.next()}開く</button></div></div>
+      <div class="hcard m"><div class="hci">${IC.phone()}</div><b>モバイルオーダー</b><small>お客さまのスマートフォン（タブレットのQRコードからも開けます）</small><div class="hsel"><span>テーブル</span><input id="h_t2" inputmode="numeric" maxlength="2" value="${esc(tb)}"><button class="btn main" data-h="m">${IC.next()}開く</button></div></div>
+      <button class="hcard k" data-h="k"><div class="hci">${IC.chef()}</div><b>オーダー受付（厨房）</b><small>届いた注文を確認して、調理・お届け</small></button>
+      <button class="hcard l" data-h="l"><div class="hci">${IC.table()}</div><b>注文一覧</b><small>テーブルの状況と、本日の注文</small></button>
+      <button class="hcard a" data-h="a"><div class="hci">${IC.gear()}</div><b>メニュー・設定</b><small>メニューの登録、お店の設定、端末をつなぐ</small></button>
+    </div><p class="hnote">${IC.yen()}お会計は「なかよしレジ」で行います。タブレットまたはスマートフォンで「お会計」を押し、表示されたお会計番号をレジに入力してください</p></div>`;
+}
+document.addEventListener('click', e => {
+  const h = e.target.closest('[data-h]'); if (!h || ROUTE.page) return;
+  const st = cleanId($('#h_store').value); if (!st){ SFX.err(); toast('店舗IDを入力してください'); return; }
+  LS.set('toes:store', st); SFX.tap();
+  const k = h.dataset.h;
+  if (k === 't' || k === 'm'){ const v = +($(k === 't' ? '#h_t1' : '#h_t2').value || 0); if (!(v >= 1 && v <= 99)){ SFX.err(); toast('テーブル番号（1〜99）を入力してください'); return; } LS.set('toes:lasttable', tno(v)); location.hash = `#/${k}/${st}/${tno(v)}`; }
+  else location.hash = `#/${k}/${st}`;
+});
+window.addEventListener('hashchange', route);
+route();
+checkUpdate(); setInterval(checkUpdate, 10 * 60e3);
+
+</script>
+</body>
+</html>
