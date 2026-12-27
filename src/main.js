@@ -2,7 +2,7 @@
 const LOGO = `<svg class="logo" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="#ff8a1f"/><path d="M14 30h36a18 18 0 0 1-36 0z" fill="#fff"/><path d="M24 22c0-4 4-4 4-8M33 22c0-4 4-4 4-8" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/><rect x="20" y="49" width="24" height="4" rx="2" fill="#ffd9b0"/></svg>`;
 const cleanId = s => String(s || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
 function route(){
-  dbStop(); closeDlg(); if (S.billSub){ busUnsub(S.billSub); S.billSub = ''; }
+  dbStop(); closeDlg(); resetTheme(); if (S.billSub){ busUnsub(S.billSub); S.billSub = ''; }
   const p = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   ROUTE = {page:p[0] || '', store:cleanId(p[1]), table:p[2] || ''};
   document.body.className = 'pg-' + (ROUTE.page || 'home');
@@ -37,5 +37,5 @@ document.addEventListener('click', e => {
   else location.hash = `#/${k}/${st}`;
 });
 window.addEventListener('hashchange', route);
-route();
+fsDraw(); route();
 checkUpdate(); setInterval(checkUpdate, 10 * 60e3);

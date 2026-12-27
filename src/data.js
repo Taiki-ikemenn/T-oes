@@ -1,5 +1,5 @@
 /* ===================== T-oes（ティー・オーズ）なかよし食堂 オーダーシステム ===================== */
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const NOTES = /*NOTES*/[];
 /* ---------- アイコン（すべて自作SVG） ---------- */
 const P = {
@@ -58,9 +58,27 @@ const P = {
   ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
   upd:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
   store:'<path d="M3 9l2-5h14l2 5M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8M10 21v-5h4v5"/>',
+  full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+  unfull:'<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
 };
 const IC = new Proxy({}, {get:(o, k) => (cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[k] || P.info}</svg>`});
+/* ---------- アクセントカラー（タブレット・モバイルオーダー） ---------- */
+const THEMES = {
+  t:{orange:['オレンジ', '#ff8a1f #ffb12e #ffd23f #a35a00 #ffe2c2 #fff1de #ffd3a6 #fff8ef #fff4e2 #ffe7c8 #fff4e8 #ffc48a #5a3a00'],
+     green:['グリーン', '#22a85a #5cc97a #c8ef6a #1e6b3a #cdeed6 #e6f7ea #b5e2c2 #f4fbf5 #eefaf0 #d6f2dc #e9f8ed #9fdcb2 #24502f'],
+     pink:['ピンク', '#f0508a #ff86ad #ffd1e2 #a8285a #ffd6e4 #ffe9f0 #ffc2d6 #fff6f9 #fff0f5 #ffdbe7 #ffeef4 #ffb0c9 #7a1f45']},
+  m:{blue:['ライトブルー', '#2aa7e8 #1b8fd6 #e3f3ff #f2f9ff #d9ecfa #8fd0f5 #d9f0ff'],
+     pink:['ピンク', '#ee6a9a #d94c80 #ffe6ef #fff5f8 #f9dbe6 #f7b3cb #ffe0eb'],
+     mint:['ミント', '#2bbf9a #179c7c #ddf6ee #f1fbf7 #cfeee3 #95dcc6 #d3f3e8']}
+};
+const THEME_DEF = {t:'orange', m:'blue'};
+function applyTheme(kind, key){
+  const set = THEMES[kind], th = set[key] || set[THEME_DEF[kind]], r = document.documentElement.style;
+  th[1].split(' ').forEach((c, i) => r.setProperty(`--${kind}${i + 1}`, c));
+  const mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.content = th[1].split(' ')[0];
+}
+function resetTheme(){ applyTheme('t', THEME_DEF.t); applyTheme('m', THEME_DEF.m); }
 /* ---------- アレルギー（特定原材料など） ---------- */
 const ALLERGENS = ['えび', 'かに', 'くるみ', '小麦', 'そば', '卵', '乳', '落花生', 'さば', '大豆', '鶏肉', '豚肉', '牛肉', 'ごま', 'りんご', 'オレンジ', 'バナナ', 'もも', 'キウイ', 'いか', 'いくら', 'さけ', 'ゼラチン', 'カシューナッツ', 'アーモンド', 'あわび', 'まつたけ', 'やまいも'];
 /* ---------- 店舗の初期設定（メニューは最初は空。見本は管理画面から読み込めます） ---------- */

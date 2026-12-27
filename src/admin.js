@@ -26,7 +26,9 @@ function admDraw(){
       <div class="abar"><button class="btn gray" data-cadd>${IC.plus()}カテゴリーを追加</button><button class="btn main" data-csave>${IC.check()}保存</button></div></div>`;
   } else if (AV.tab === 'store'){
     body = `<div class="form aform"><label>お店の名前<input id="s_name" maxlength="20" value="${esc(info.name)}"></label><label>テーブルの数<input id="s_tables" type="number" min="1" max="99" value="${info.tables || 8}"></label>
-      <label>タブレットに流れるお知らせ<textarea id="s_msg" maxlength="120">${esc(info.msg || '')}</textarea></label><button class="btn main" data-ssave>${IC.check()}保存</button></div>`;
+      <label>タブレットに流れるお知らせ<textarea id="s_msg" maxlength="120">${esc(info.msg || '')}</textarea></label><button class="btn main" data-ssave>${IC.check()}保存</button>
+      ${[['t', 'tcolor', IC.tablet() + '店舗タブレットの色'], ['m', 'mcolor', IC.phone() + 'モバイルオーダーの色']].map(([k, f, lab]) => `<div class="flab">${lab}</div><div class="colrow">${Object.entries(THEMES[k]).map(([key, [nm, cs]]) => { const c = cs.split(' '); return `<button class="colsw ${(info[f] || THEME_DEF[k]) === key ? 'on' : ''}" data-scol="${f}:${key}"><i><b style="background:${c[0]}"></b><b style="background:${k === 't' ? c[2] : c[5]}"></b><b style="background:${k === 't' ? c[7] : c[2]}"></b></i><span>${nm}</span>${(info[f] || THEME_DEF[k]) === key ? IC.check() : ''}</button>`; }).join('')}</div>`).join('')}
+      <small class="ahelp">色は、この店舗IDのすべてのタブレット・スマートフォンに反映されます</small></div>`;
   } else if (AV.tab === 'dev'){
     const n = (info.tables || 8);
     body = `<div class="adev"><p class="ahelp">それぞれの端末で、下のQRコードを読み取るかURLを開いてください。店舗ID：<b>${esc(st)}</b></p>
@@ -107,6 +109,7 @@ document.addEventListener('click', async e => {
   if (t.closest('[data-asample]')){ if (await ask('見本のメニュー（32品）を読み込みますか？', '読み込む', 'やめる', 'あとから編集・削除できます')){ try { await dbSample(st); toast('見本のメニューを読み込みました'); } catch(er){ dbErr(er); } } return; }
   if (t.closest('[data-aupd]')){ checkUpdate(true); return; }
   const np = t.closest('[data-d^="np"]'); if (np && $('#anotes')){ AV.np = +np.dataset.d.slice(2); $('#anotes').innerHTML = notesHTML(AV.np); return; }
+  const sc = t.closest('[data-scol]'); if (sc){ const [f, key] = sc.dataset.scol.split(':'); SFX.tap(); await dbSaveStore(st, {[f]:key}); toast('色を変更しました'); return; }
   if (t.closest('[data-ssave]')){ const name = $('#s_name').value.trim() || DEF_STORE.name, tables = Math.max(1, Math.min(99, +$('#s_tables').value || 8)); await dbSaveStore(st, {name, tables, msg:$('#s_msg').value.trim()}); SFX.ok(); toast('保存しました'); return; }
   /* カテゴリー */
   const cats = () => { const l = JSON.parse(JSON.stringify(aCats())); $$('[data-cnm]').forEach(x => { const i = +x.dataset.cnm; if (l[i] && l[i].id !== 'rec') l[i].name = x.value.trim() || l[i].name; }); $$('[data-csub]').forEach(x => { const i = +x.dataset.csub; if (l[i] && l[i].id !== 'rec') l[i].subs = x.value.split(/[、,，]/).map(s => s.trim()).filter(Boolean).slice(0, 8); }); $$('[data-cic]').forEach(x => { const i = +x.dataset.cic; if (l[i]) l[i].icon = x.value; }); return l; };

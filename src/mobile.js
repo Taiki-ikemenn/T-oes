@@ -7,6 +7,7 @@ function mobRow(it){
 }
 function mobDraw(){
   if (ROUTE.page !== 'm') return;
+  applyTheme('m', S.info && S.info.mcolor);
   const app = $('#app'), ml = $('#mlist'), sc = ml ? ml.scrollTop : 0, name = (S.info && S.info.name) || DEF_STORE.name;
   const cats = catsOf().filter(c => c.id !== 'rec'), rec = S.items.filter(it => it.rec), n = cartCount();
   let body;

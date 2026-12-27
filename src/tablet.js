@@ -6,6 +6,7 @@ function startTablet(store, table){
 }
 function tabDraw(){
   if (ROUTE.page !== 't') return;
+  applyTheme('t', S.info && S.info.tcolor);
   const app = $('#app'), sc = $('#tgrid') ? $('#tgrid').scrollTop : 0, name = (S.info && S.info.name) || DEF_STORE.name;
   const pending = billPending(), paidNow = justPaid();
   let view = pending ? 'billing' : paidNow ? 'paid' : TV.view;

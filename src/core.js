@@ -62,3 +62,16 @@ function notesHTML(page){
 }
 document.addEventListener('click', e => { const u = e.target.closest('[data-upd]'); if (!u) return; if (u.dataset.upd === 'go') doUpdate(); else $('#upd').classList.remove('on'); });
 document.addEventListener('pointerdown', () => ac(), {once:true});
+/* ---------- 全画面 ---------- */
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+function fsDraw(){ const b = $('#fsbtn'); if (b) b.innerHTML = fsEl() ? IC.unfull() : IC.full(); }
+async function fsToggle(){
+  const d = document.documentElement;
+  try {
+    if (fsEl()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    const f = d.requestFullscreen || d.webkitRequestFullscreen;
+    if (!f) throw 0; await f.call(d);
+  } catch(e){ toast('この端末では全画面にできません。「ホーム画面に追加」から開くと、全画面でご利用いただけます', 4000); }
+}
+document.addEventListener('fullscreenchange', fsDraw); document.addEventListener('webkitfullscreenchange', fsDraw);
+document.addEventListener('click', e => { if (e.target.closest('#fsbtn')){ SFX.tap(); fsToggle(); } });
