@@ -300,3 +300,6 @@ ruby rt{font-size:.5em;font-weight:700;opacity:.85}
 .ocr select{font-size:13px;padding:6px;border:2px solid #e2e4ea;border-radius:10px;max-width:150px}
 @media (max-width:900px){.svs{grid-template-columns:1fr}.svp{height:40vh}.wmain{grid-template-columns:1fr}.sugl{grid-template-columns:repeat(2,1fr)}}
 .paid{justify-content:flex-start}.paid>:first-child{margin-top:auto}.paid>:last-child{margin-bottom:auto}
+
+.tobill{color:#16a35a!important;font-style:normal;font-weight:900}
+.tgrid,.trec{grid-auto-rows:max-content}.tcard{flex:none}

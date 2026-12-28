@@ -72,6 +72,7 @@ async function startSession(){
 /* ---------- 商品の詳細とオプション（セットはステップ式） ---------- */
 function itemDlg(id, ui){
   const it = S.items.find(x => x.id === id); if (!it) return;
+  if (it.action === 'bill'){ SFX.tap(); openBill(ui); return; }
   if (it.soldout){ SFX.err(); toast('申し訳ございません。こちらの商品は売り切れです'); return; }
   const groups = it.opts || [], sel = {}; groups.forEach(g => { sel[g.id] = g.type === 'one' && g.req && g.ch.length ? [Math.max(0, g.ch.findIndex(c => !c.p))] : []; });
   let q = 1, step = 0; const isSet = !!it.set && groups.length > 0;
@@ -134,7 +135,7 @@ async function sendOrder(ui, skip){
   if (!ok) return;
   const cats = catsOf();
   try {
-    const items = S.cart.map(l => { const it = S.items.find(x => x.id === l.id); return {id:l.id, name:l.name, unit:lineUnit(l), q:l.q, opts:l.opts, k:it ? catKind(cats, it.cat) : 'f'}; });
+    const items = S.cart.map(l => { const it = S.items.find(x => x.id === l.id); return {id:l.id, name:l.name, unit:lineUnit(l), q:l.q, opts:l.opts, k:it ? (it.k || catKind(cats, it.cat)) : 'f'}; });
     await dbAddOrder(S.store, {table:S.t, session:S.tdoc.session, items, total:cartTotal(), count:cartCount(), at:Date.now(), day:dayKey(), status:'new', from:S.from});
   } catch(e){ dbErr(e); SFX.err(); toast('注文を送信できませんでした。もう一度お試しください', 3500); return; }
   cartClear(); SFX.send(); say('ご注文ありがとうございます');
@@ -159,6 +160,11 @@ function deliverNotice(names){
   clearTimeout(deliverNotice.t); deliverNotice.t = setTimeout(() => n.classList.remove('on'), 7000);
 }
 /* ---------- お会計（なかよしレジ） ---------- */
+function openBill(ui){
+  if (billPending()) return;
+  if (ui === 'tab'){ TV.view = 'bill'; tabDraw(); return; }
+  dialog(`<div class="msheet"><div class="mgrab"></div><h2>${IC.receipt()}お会計の明細</h2>${billDetailHTML('mob')}<button class="btn gray" data-d="x">もどる</button></div>`, () => closeDlg(), 'sheet');
+}
 function billItems(){
   const m = {};
   sessOrders().filter(o => o.status !== 'cancel').forEach(o => o.items.forEach(l => { const nm = l.name + ((l.opts || []).length ? '（' + l.opts.map(x => x.n).join('・') + '）' : ''), k = nm + '|' + l.unit; m[k] = m[k] || {name:nm, price:l.unit, q:0}; m[k].q += l.q; }));
@@ -295,7 +301,7 @@ function numDlg(ui){
       if (d.startsWith('m:')){ mode = d.slice(2); v = ''; msg = ''; SFX.tap(); draw(); return; }
       if (d[0] === 'k'){ const k = d.slice(1); SFX.tap(); msg = ''; if (k === 'C') v = ''; else if (k === '←') v = v.slice(0, -1); else if (v.length < 8) v += k; draw(); return; }
       if (d === 'ok'){
-        if (mode === 'menu'){ const it = S.items.find(x => String(x.no || '') === v); if (!it){ SFX.err(); msg = `メニュー番号「${v}」は見つかりません`; draw(); return; } if (!canOrder(ui)) return; closeDlg(); itemDlg(it.id, ui); return; }
+        if (mode === 'menu'){ const it = S.items.find(x => String(x.no || '') === v); if (!it){ SFX.err(); msg = `メニュー番号「${v}」は見つかりません`; draw(); return; } if (it.action === 'bill'){ closeDlg(); openBill(ui); return; } if (!canOrder(ui)) return; closeDlg(); itemDlg(it.id, ui); return; }
         const er = await couponApply(v); if (er){ SFX.err(); msg = er; draw(); return; }
         closeDlg(); SFX.ok(); say('クーポンを、ご利用いただけます'); toast('クーポンを適用しました。お会計のときに値引きされます', 3500);
       }

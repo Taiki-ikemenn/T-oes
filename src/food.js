@@ -41,7 +41,48 @@ const FOOD = {
   tea:() => `${F.sh(110, 32)}<path d="M48 40h64l-6 66H54z" fill="#eaf2e4" stroke="#c9d8bf" stroke-width="2"/><path d="M52 52h56l-5 52H57z" fill="#9cc05a"/><path d="M62 30c-4-6 4-10 0-16M80 30c-4-6 4-10 0-16M98 30c-4-6 4-10 0-16" fill="none" stroke="#c9ccd4" stroke-width="3" stroke-linecap="round"/><path d="M58 64h44" stroke="#fff" stroke-width="2" opacity=".5"/>`,
   milk:() => `${F.sh(110, 28)}<path d="M54 22h52l-6 86H60z" fill="#ffffff" stroke="#d6dde6" stroke-width="2"/><path d="M57 34h46l-5.4 72H62.4z" fill="#fbfbfd"/><path d="M57 34c8 6 38 6 46 0" stroke="#e8ecf2" stroke-width="3" fill="none"/><path d="M60 26l4 78" stroke="#eef2f6" stroke-width="3"/>`
 };
-const FOOD_KEYS = Object.keys(FOOD);
+
 const FOOD_NAMES = {curry:'カレー', omurice:'オムライス', oyako:'丼', fried:'チャーハン', onigiri:'おにぎり', ramen:'ラーメン', miso:'みそラーメン', udon:'うどん', pasta:'パスタ', yakisoba:'焼きそば', hamburg:'ハンバーグ', karaage:'からあげ', ebi:'エビフライ', gyoza:'ぎょうざ', tamago:'たまご焼き', fries:'ポテト', salad:'サラダ', misosoup:'みそ汁', corn:'スープ', kidslunch:'お子さまランチ', soft:'ソフトクリーム', pudding:'プリン', parfait:'パフェ', cake:'ケーキ', pancake:'パンケーキ', orange:'オレンジ', apple:'りんご', cola:'コーラ', melon:'メロンソーダ', tea:'お茶', milk:'牛乳'};
+
+/* ---------- 定食・見本メニュー用の絵 ---------- */
+F.tray = main => `${F.sh(112, 76)}<rect x="6" y="40" width="148" height="72" rx="12" fill="#b9733a"/><rect x="10" y="44" width="140" height="64" rx="9" fill="#d8955a"/><path d="M14 52h132" stroke="#e7ad76" stroke-width="2"/>
+  <g transform="translate(20 10) scale(.62)">${main}</g>
+  <g transform="translate(-6 46) scale(.42)">${F.bowl('#2a1a12', '#fffdf6', '#5a3420')}${[[66, 54], [80, 50], [94, 55], [74, 60], [88, 61]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="3" fill="#f2ecd8"/>`).join('')}</g>
+  <g transform="translate(98 48) scale(.4)">${F.bowl('#7a1f1f', '#c98a3f', '#a33a2a')}<rect x="66" y="54" width="10" height="8" rx="1" fill="#fffdf3"/><path d="M84 60c4-4 10-4 14 0" stroke="#2f6a3a" stroke-width="5" stroke-linecap="round" fill="none"/></g>`;
+F.eggs = () => `${F.plate()}<path d="M30 84c0-14 14-20 24-18 10-6 26 0 26 12 6 10-4 18-20 18-18 2-30-2-30-12z" fill="#fff" stroke="#eee" stroke-width="2"/><circle cx="54" cy="80" r="10" fill="#ffc21e"/><circle cx="51" cy="77" r="3" fill="#ffe58a"/>
+  <path d="M78 80c0-12 12-18 22-16 10-4 22 2 22 12 4 10-6 16-20 16-16 2-24-2-24-12z" fill="#fff" stroke="#eee" stroke-width="2"/><circle cx="100" cy="78" r="9" fill="#ffc21e"/><circle cx="97" cy="75" r="3" fill="#ffe58a"/>
+  <rect x="104" y="88" width="30" height="10" rx="5" fill="#c9512e" transform="rotate(-12 119 93)"/><path d="M110 90l3 4M118 88l3 4M126 86l3 4" stroke="#fff" stroke-width="1.6" opacity=".6"/><circle cx="36" cy="96" r="5" fill="#5aa34a"/>`;
+F.yaki = () => `${F.plate()}<path d="M100 66c10-8 30-2 28 12-8 4-20 6-30 0z" fill="#8dd16a"/>${[[48, 70, -14], [66, 64, 8], [58, 84, -4], [80, 78, 12], [92, 90, -8]].map(([x, y, r]) => `<g transform="rotate(${r} ${x} ${y})"><path d="M${x - 16} ${y}c4-8 28-8 32 0 2 6-6 10-16 10s-18-4-16-10z" fill="#7a3418"/><path d="M${x - 12} ${y - 1}c8-4 18-4 24 0" stroke="#b5552a" stroke-width="2" fill="none"/><path d="M${x - 8} ${y + 3}l3-5M${x + 2} ${y + 4}l3-5" stroke="#3a1408" stroke-width="2"/></g>`).join('')}<circle cx="62" cy="62" r="2" fill="#fff"/><circle cx="76" cy="72" r="2" fill="#fff"/><circle cx="88" cy="84" r="2" fill="#fff"/>`;
+Object.assign(FOOD, {
+  teihamburg:() => F.tray(FOOD.hamburg()),
+  teiomu:() => F.tray(FOOD.omurice()),
+  teiegg:() => F.tray(F.eggs()),
+  teiyaki:() => F.tray(F.yaki()),
+  medamayaki:() => F.eggs(),
+  yakiniku:() => F.yaki(),
+  bigmeat:() => `${F.plate(68)}<rect x="14" y="62" width="30" height="12" rx="6" fill="#fff6e6" stroke="#e6d8bd" stroke-width="2" transform="rotate(-18 29 68)"/><circle cx="16" cy="70" r="8" fill="#fff6e6" stroke="#e6d8bd" stroke-width="2"/><circle cx="20" cy="60" r="8" fill="#fff6e6" stroke="#e6d8bd" stroke-width="2"/>
+    <rect x="116" y="74" width="30" height="12" rx="6" fill="#fff6e6" stroke="#e6d8bd" stroke-width="2" transform="rotate(-18 131 80)"/><circle cx="144" cy="74" r="8" fill="#fff6e6" stroke="#e6d8bd" stroke-width="2"/><circle cx="140" cy="84" r="8" fill="#fff6e6" stroke="#e6d8bd" stroke-width="2"/>
+    <path d="M36 70c0-24 24-38 46-38s44 12 44 34c0 20-20 30-44 30S36 88 36 70z" fill="#9b4a1f"/><path d="M44 66c4-18 22-28 40-28s32 8 36 22" stroke="#c46a33" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M58 56c6-6 14-8 22-8" stroke="#e39a5c" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M50 80c10 6 40 8 60-2" stroke="#6e3010" stroke-width="4" fill="none" stroke-linecap="round"/>${F.steam()}`,
+  tuna:() => `${F.sh(108, 46)}<ellipse cx="80" cy="96" rx="46" ry="12" fill="#b9c1cc"/><rect x="34" y="52" width="92" height="44" fill="#d6dde6"/><rect x="34" y="58" width="92" height="30" fill="#2f78c8"/><path d="M34 58h92M34 88h92" stroke="#1d5aa0" stroke-width="2"/>
+    <path d="M58 73c8-8 24-8 34 0-10 8-26 8-34 0z" fill="#ffd23f"/><path d="M92 73l10-7v14z" fill="#ffd23f"/><circle cx="66" cy="72" r="2" fill="#1d5aa0"/><ellipse cx="80" cy="52" rx="46" ry="12" fill="#e6ebf1" stroke="#b9c1cc" stroke-width="2"/><ellipse cx="80" cy="52" rx="36" ry="8" fill="#f2c79a"/><path d="M58 50c8 4 26 4 40-2" stroke="#e0a86a" stroke-width="3" fill="none"/><path d="M114 44l12-10" stroke="#9aa4b0" stroke-width="5" stroke-linecap="round"/>`,
+  pumpkin:() => `${F.bowl('#fff', '#ff9f2e', '#f7f2e2')}<path d="M62 58c6-6 14-6 20 0s14 6 20 0" stroke="#fff4d6" stroke-width="3" fill="none"/>${[[66, 54], [76, 60], [92, 54]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3" ry="2" fill="#3f8a3a"/>`).join('')}<path d="M118 34c0-8 10-12 14-6 6-4 14 2 10 10 4 6-4 14-12 10-8 4-16-4-12-14z" fill="#ff9f2e" stroke="#e07a10" stroke-width="2"/><path d="M128 26l2-8" stroke="#3f8a3a" stroke-width="3" stroke-linecap="round"/>${F.steam()}`,
+  banana:() => `${F.plate()}${[0, 1, 2].map(i => `<path d="M${36 + i * 6} ${64 + i * 6}c10 26 50 30 80 10l4 4c-30 26-82 22-90-12z" fill="${['#ffe14a', '#ffd21e', '#f7c600'][i]}" stroke="#d9a400" stroke-width="2" stroke-linejoin="round"/>`).join('')}<path d="M36 62l-6-8 8 2z" fill="#6a4a1a"/><path d="M118 76l6 2-2 6z" fill="#6a4a1a"/>`,
+  mixjuice:() => F.glass('#ffb43a', '<path d="M55 38h50l-1.6 22H56.6z" fill="#ff7a8a" opacity=".85"/><path d="M57 60h46l-1.8 24H58.8z" fill="#ffd23f" opacity=".8"/><circle cx="102" cy="22" r="10" fill="#ffe14a" stroke="#f0b81e" stroke-width="2"/><path d="M96 14c6-6 12-4 14 0" stroke="#3f8a3a" stroke-width="3" fill="none"/><circle cx="62" cy="20" r="7" fill="#e8302a"/>'),
+  milkbottle:() => `${F.sh(112, 26)}<path d="M64 14h32v14c0 6 10 10 10 22v52c0 4-4 8-8 8H62c-4 0-8-4-8-8V50c0-12 10-16 10-22z" fill="#f4f8ff" stroke="#c9d6e6" stroke-width="2"/><path d="M58 52h44v50c0 3-3 5-6 5H64c-3 0-6-2-6-5z" fill="#fff"/><rect x="62" y="8" width="36" height="10" rx="4" fill="#e8f0fa" stroke="#c9d6e6" stroke-width="2"/><circle cx="80" cy="13" r="4" fill="#4aa0e8"/>
+    <rect x="62" y="64" width="36" height="24" rx="4" fill="#4aa0e8"/><path d="M70 80c3-8 6-8 10-2 4-6 7-6 10 2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M62 30l4 70" stroke="#fff" stroke-width="3" opacity=".7"/>`,
+  coldtea:() => F.glass('#b9d66a', '<path d="M100 10c6 2 8 8 4 12-4 4-10 2-12-2 0-4 2-8 8-10z" fill="#5aa34a"/><path d="M100 10l-4 12" stroke="#3f7a3a" stroke-width="1.5"/>'),
+  spoonfork:() => `<rect x="20" y="28" width="120" height="80" rx="10" fill="#fff" stroke="#e3e7ee" stroke-width="2"/><path d="M20 44h120M20 92h120" stroke="#ffd3a6" stroke-width="4"/>
+    <g transform="rotate(-28 80 68)"><ellipse cx="62" cy="40" rx="11" ry="16" fill="#cfd6df" stroke="#9aa4b0" stroke-width="2"/><rect x="59" y="54" width="6" height="52" rx="3" fill="#b5bec9" stroke="#9aa4b0" stroke-width="1.5"/></g>
+    <g transform="rotate(28 80 68)"><path d="M88 22v20c0 8 6 12 10 12s10-4 10-12V22M94 22v18M102 22v18" stroke="#9aa4b0" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="95" y="52" width="6" height="54" rx="3" fill="#b5bec9" stroke="#9aa4b0" stroke-width="1.5"/></g>`,
+  knife:() => `<rect x="20" y="28" width="120" height="80" rx="10" fill="#fff" stroke="#e3e7ee" stroke-width="2"/><path d="M20 44h120M20 92h120" stroke="#ffd3a6" stroke-width="4"/>
+    <g transform="rotate(-24 80 68)"><path d="M40 62h62c6 0 10 4 6 10l-2 2H40z" fill="#dfe5ec" stroke="#9aa4b0" stroke-width="2"/><path d="M44 66h56" stroke="#fff" stroke-width="2"/><rect x="104" y="62" width="34" height="12" rx="5" fill="#6a4a2a"/><circle cx="114" cy="68" r="2" fill="#d9b88a"/><circle cx="126" cy="68" r="2" fill="#d9b88a"/></g>
+    <path d="M120 14l18 30h-36z" fill="#ffd23f" stroke="#e0a000" stroke-width="2" stroke-linejoin="round"/><path d="M120 24v10M120 38v1" stroke="#5a3a00" stroke-width="3" stroke-linecap="round"/>`,
+  bill:() => `${F.sh(110, 40)}<path d="M50 10h60v94l-7-5-8 5-8-5-7 5-8-5-7 5-8-5-7 5z" fill="#fff" stroke="#dde2ea" stroke-width="2"/><path d="M60 26h40M60 38h30M60 50h40M60 62h24" stroke="#c9ced8" stroke-width="3" stroke-linecap="round"/><path d="M60 78h40" stroke="#2b2b33" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="112" cy="84" r="20" fill="#ffd23f" stroke="#e0a000" stroke-width="3"/><path d="M104 74l8 10 8-10M112 84v12M105 86h14M105 91h14" stroke="#a36a00" stroke-width="3" fill="none" stroke-linecap="round"/>`
+});
+Object.assign(FOOD_NAMES, {teihamburg:'ハンバーグ定食', teiomu:'オムライス定食', teiegg:'目玉焼き定食', teiyaki:'焼肉定食', medamayaki:'目玉焼き', yakiniku:'焼肉', bigmeat:'大きなお肉', tuna:'ツナ缶', pumpkin:'かぼちゃスープ', banana:'バナナ', mixjuice:'ミックスジュース', milkbottle:'牛乳びん', coldtea:'冷たいお茶', spoonfork:'スプーンとフォーク', knife:'ナイフ', bill:'お会計'});
+
+const FOOD_KEYS = Object.keys(FOOD);
 function foodSVG(key){ const f = FOOD[key] || FOOD.curry; return `<svg class="food" viewBox="0 0 160 120">${f()}</svg>`; }
 function itemPic(it){ return it && it.img ? `<img class="food" src="${it.img}" alt="">` : foodSVG(it && it.art); }

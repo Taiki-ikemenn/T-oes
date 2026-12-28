@@ -47,7 +47,7 @@ function tabDraw(){
 function tabCard(it){
   const free = planCovers(it);
   return `<button class="tcard ${it.soldout ? 'sold' : ''}" data-titem="${it.id}">${it.rank ? `<span class="crown r${it.rank}">${IC.crown()}<b>${it.rank}</b></span>` : ''}${it.rec && !it.rank ? `<span class="recb">${IC.star()}おすすめ</span>` : ''}${it.set ? '<span class="setb2">セット</span>' : ''}
-    <div class="tpic">${itemPic(it)}${it.soldout ? '<span class="soldb">売り切れ</span>' : ''}${free ? '<span class="planb">放題</span>' : ''}${it.no ? `<span class="nob">No.${esc(it.no)}</span>` : ''}</div><div class="tci"><b>${esc(it.name)}</b><span><em>${yen(basePrice(it))}</em><small>（税込）</small></span></div>${(it.opts || []).length ? `<i class="optb">${IC.list()}</i>` : ''}</button>`;
+    <div class="tpic">${itemPic(it)}${it.soldout ? '<span class="soldb">売り切れ</span>' : ''}${free ? '<span class="planb">放題</span>' : ''}${it.no ? `<span class="nob">No.${esc(it.no)}</span>` : ''}</div><div class="tci"><b>${esc(it.name)}</b><span>${it.action === 'bill' ? '<em class="tobill">お会計へ</em>' : `<em>${yen(basePrice(it))}</em><small>（税込）</small>`}</span></div>${(it.opts || []).length ? `<i class="optb">${IC.list()}</i>` : ''}</button>`;
 }
 function tabTop(name){
   const rec = S.items.filter(it => it.rec).slice(0, 6);
@@ -86,7 +86,7 @@ document.addEventListener('click', e => {
   const t = e.target;
   const c = t.closest('[data-tcat]'); if (c){ SFX.tap(); TV.cat = c.dataset.tcat; TV.sub = ''; TV.view = 'menu'; tabDraw(); const g = $('#tgrid'); if (g) g.scrollTop = 0; return; }
   const sb = t.closest('[data-tsub]'); if (sb){ SFX.tap(); TV.sub = sb.dataset.tsub; tabDraw(); return; }
-  const it = t.closest('[data-titem]'); if (it){ if (!(S.tdoc && S.tdoc.session)){ SFX.err(); toast('はじめに、ご来店の人数をお選びください'); return; } itemDlg(it.dataset.titem, 'tab'); return; }
+  const it = t.closest('[data-titem]'); if (it){ const x = S.items.find(y => y.id === it.dataset.titem); if (x && x.action === 'bill'){ openBill('tab'); return; } if (!(S.tdoc && S.tdoc.session)){ SFX.err(); toast('はじめに、ご来店の人数をお選びください'); return; } itemDlg(it.dataset.titem, 'tab'); return; }
   const q = t.closest('[data-tq]'); if (q){ const [i, d] = q.dataset.tq.split(':').map(Number); cartQty(i, d); tabDraw(); return; }
   const v = t.closest('[data-tview]'); if (v){ SFX.tap(); TV.view = v.dataset.tview; tabDraw(); return; }
   if (t.closest('[data-tlist]')){ SFX.tap(); TV.list = !TV.list; tabDraw(); return; }

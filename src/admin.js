@@ -1,6 +1,6 @@
 /* ===================== メニュー・設定（管理） ===================== */
 const AV = {tab:'menu', items:[], info:null, np:0};
-const SAMPLE_IDS = new Set(DEF_ITEMS.map(it => it.id));
+const SAMPLE_IDS = new Set(DEF_ITEMS.map(it => it.id).concat(OLD_SAMPLE_IDS));
 const CAT_ICONS = ['star', 'rice', 'noodle', 'bowl', 'drumstick', 'salad', 'kids', 'ice', 'cup', 'fork', 'water', 'sparkle'];
 function startAdmin(store){
   Object.assign(AV, {items:[], info:null});
@@ -119,7 +119,7 @@ document.addEventListener('click', async e => {
   const tb = t.closest('[data-atab]'); if (tb){ SFX.tap(); AV.tab = tb.dataset.atab; admDraw(); return; }
   const ed = t.closest('[data-aedit]'); if (ed){ SFX.tap(); itemEdit(ed.dataset.aedit); return; }
   const so = t.closest('[data-asold]'); if (so){ const it = AV.items.find(x => x.id === so.dataset.asold); if (it){ SFX.tap(); dbSaveItem(st, Object.assign({}, it, {soldout:!it.soldout})); } return; }
-  if (t.closest('[data-asample]')){ if (await ask('見本のメニュー（32品）を読み込みますか？', '読み込む', 'やめる', 'あとから編集・削除できます')){ try { await dbSample(st); toast('見本のメニューを読み込みました'); } catch(er){ dbErr(er); } } return; }
+  if (t.closest('[data-asample]')){ if (await ask(`見本のメニュー（${DEF_ITEMS.length}品）を読み込みますか？`, '読み込む', 'やめる', 'カテゴリーも見本の内容（メインフード・サイドメニュー・デザート・ドリンク・サービス）になります。あとから編集・削除できます')){ try { await dbSample(st); toast('見本のメニューを読み込みました'); } catch(er){ dbErr(er); } } return; }
   if (t.closest('[data-aupd]')){ checkUpdate(true); return; }
   if (t.closest('[data-asdel]')){ const l = AV.items.filter(it => SAMPLE_IDS.has(it.id)); if (await ask(`見本のメニュー（${l.length}品）を消しますか？`, '消す', 'やめる', 'ご自分で追加したメニューは残ります')){ const b = DB.fs.batch(); l.forEach(it => b.delete(sref(st).collection('items').doc(it.id))); try { await b.commit(); SFX.ok(); toast('見本のメニューを消しました'); } catch(er){ dbErr(er); } } return; }
   /* プラン */

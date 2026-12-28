@@ -3,7 +3,7 @@ const MV = {search:false, q:'', act:'', sheet:''};
 function startMobile(store, table){ MV.search = false; MV.q = ''; MV.sheet = ''; startOrder(store, table, 'mobile', mobDraw); }
 function mobRow(it){
   return `<button class="mrow ${it.soldout ? 'sold' : ''}" data-mitem="${it.id}"><div class="mpic">${itemPic(it)}${it.soldout ? '<span class="soldb">売り切れ</span>' : ''}${planCovers(it) ? '<span class="planb">放題</span>' : ''}</div>
-    <div class="mri"><b>${it.no ? `<u class="mno">No.${esc(it.no)}</u>` : ''}${esc(it.name)}${it.set ? '<u class="msetb">セット</u>' : ''}</b>${it.desc ? `<small>${esc(it.desc)}</small>` : ''}<span><em>${yen(basePrice(it))}</em><i>（税込）</i>${it.rank ? `<u class="mrank">${IC.crown()}人気${it.rank}位</u>` : ''}</span></div>${it.soldout ? '' : `<i class="madd">${IC.plus()}</i>`}</button>`;
+    <div class="mri"><b>${it.no ? `<u class="mno">No.${esc(it.no)}</u>` : ''}${esc(it.name)}${it.set ? '<u class="msetb">セット</u>' : ''}</b>${it.desc ? `<small>${esc(it.desc)}</small>` : ''}<span>${it.action === 'bill' ? '<em class="tobill">お会計へ</em>' : `<em>${yen(basePrice(it))}</em><i>（税込）</i>`}${it.rank ? `<u class="mrank">${IC.crown()}人気${it.rank}位</u>` : ''}</span></div>${it.soldout ? '' : `<i class="madd">${it.action === 'bill' ? IC.next() : IC.plus()}</i>`}</button>`;
 }
 function mobDraw(){
   if (ROUTE.page !== 'm') return;

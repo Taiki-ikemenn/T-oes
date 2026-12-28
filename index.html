@@ -318,6 +318,9 @@ ruby rt{font-size:.5em;font-weight:700;opacity:.85}
 .ocr select{font-size:13px;padding:6px;border:2px solid #e2e4ea;border-radius:10px;max-width:150px}
 @media (max-width:900px){.svs{grid-template-columns:1fr}.svp{height:40vh}.wmain{grid-template-columns:1fr}.sugl{grid-template-columns:repeat(2,1fr)}}
 .paid{justify-content:flex-start}.paid>:first-child{margin-top:auto}.paid>:last-child{margin-bottom:auto}
+
+.tobill{color:#16a35a!important;font-style:normal;font-weight:900}
+.tgrid,.trec{grid-auto-rows:max-content}.tcard{flex:none}
 </style>
 </head>
 <body>
@@ -329,8 +332,8 @@ ruby rt{font-size:.5em;font-weight:700;opacity:.85}
 <button id="fsbtn" aria-label="全画面"></button>
 <script>
 /* ===================== T-oes（ティー・オーズ）なかよし食堂 オーダーシステム ===================== */
-const VERSION = '1.2.0';
-const NOTES = [["1.2.0", "2026-12-27", "ご来店人数の入力、待ち受け画面、受付機（順番待ち）、テーブル移動・合算、ご一緒にいかが、セットメニュー、食べ放題・飲み放題プラン、ラストオーダー、呼び出しの理由、お届けのお知らせ、English表示、ふりがな表示、厨房の料理・ドリンク分けと1品ずつの完成、割り勘、アンケート、お会計の明細、メニュー番号・クーポン番号の入力、見本のメニューを消すボタンを追加しました。"], ["1.1.0", "2026-12-27", "店舗タブレットとモバイルオーダーのアクセントカラーを選べるようにしました（タブレット：オレンジ・グリーン・ピンク、モバイルオーダー：ライトブルー・ピンク・ミント）。「メニュー・設定」→「お店の設定」から変更できます。すべての画面の左下に、全画面ボタンを追加しました。"], ["1.0.0", "2026-12-27", "T-oes を公開しました。店舗タブレット、モバイルオーダー、オーダー受付（厨房）、注文一覧、メニュー管理をご利用いただけます。お会計はなかよしレジで行えます。"]];
+const VERSION = '1.3.0';
+const NOTES = [["1.3.0", "2026-12-28", "見本のメニューを、お店のメニュー表（メインフード・サイドメニュー・デザート・ドリンク・サービス）と同じ内容にしました。メニュー番号付きで、料理の絵も新しくしました。メニュー番号「12345」を入力すると、お会計の明細が表示されます。"], ["1.2.0", "2026-12-27", "ご来店人数の入力、待ち受け画面、受付機（順番待ち）、テーブル移動・合算、ご一緒にいかが、セットメニュー、食べ放題・飲み放題プラン、ラストオーダー、呼び出しの理由、お届けのお知らせ、English表示、ふりがな表示、厨房の料理・ドリンク分けと1品ずつの完成、割り勘、アンケート、お会計の明細、メニュー番号・クーポン番号の入力、見本のメニューを消すボタンを追加しました。"], ["1.1.0", "2026-12-27", "店舗タブレットとモバイルオーダーのアクセントカラーを選べるようにしました（タブレット：オレンジ・グリーン・ピンク、モバイルオーダー：ライトブルー・ピンク・ミント）。「メニュー・設定」→「お店の設定」から変更できます。すべての画面の左下に、全画面ボタンを追加しました。"], ["1.0.0", "2026-12-27", "T-oes を公開しました。店舗タブレット、モバイルオーダー、オーダー受付（厨房）、注文一覧、メニュー管理をご利用いただけます。お会計はなかよしレジで行えます。"]];
 /* ---------- アイコン（すべて自作SVG） ---------- */
 const P = {
   home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
@@ -416,16 +419,14 @@ function resetTheme(){ applyTheme('t', THEME_DEF.t); applyTheme('m', THEME_DEF.m
 /* ---------- アレルギー（特定原材料など） ---------- */
 const ALLERGENS = ['えび', 'かに', 'くるみ', '小麦', 'そば', '卵', '乳', '落花生', 'さば', '大豆', '鶏肉', '豚肉', '牛肉', 'ごま', 'りんご', 'オレンジ', 'バナナ', 'もも', 'キウイ', 'いか', 'いくら', 'さけ', 'ゼラチン', 'カシューナッツ', 'アーモンド', 'あわび', 'まつたけ', 'やまいも'];
 /* ---------- 店舗の初期設定（メニューは最初は空。見本は管理画面から読み込めます） ---------- */
+const OLD_SAMPLE_IDS = Array.from({length:32}, (_, i) => 'i' + String(i + 1).padStart(2, '0'));
 const DEF_STORE = {name:'なかよし食堂', tables:8, msg:'本日はご来店いただき、誠にありがとうございます。ご注文はタブレットまたはスマートフォンからどうぞ。',
   cats:[
     {id:'rec', name:'おすすめ', icon:'star', subs:[]},
-    {id:'rice', name:'ごはん', icon:'rice', subs:[]},
-    {id:'noodle', name:'めん', icon:'noodle', subs:[]},
-    {id:'dish', name:'おかず', icon:'drumstick', subs:[]},
-    {id:'side', name:'サイド', icon:'salad', subs:[]},
-    {id:'kids', name:'お子さま', icon:'kids', subs:[]},
-    {id:'sweet', name:'デザート', icon:'ice', subs:[]},
-    {id:'drink', name:'ドリンク', icon:'cup', subs:[]}
+    {id:'main', name:'メインフード', icon:'rice', subs:[]},
+    {id:'side', name:'サイドメニュー', icon:'salad', subs:[]},
+    {id:'sweet', name:'デザート・ドリンク', icon:'cup', subs:['デザート', 'ドリンク']},
+    {id:'svc', name:'サービス', icon:'fork', subs:[]}
   ]};
 const O_RICE = {id:'rice', name:'ごはんの量', type:'one', req:true, ch:[['普通', 0], ['少なめ', 0], ['大盛り', 100]]};
 const O_NOODLE = {id:'men', name:'めんの量', type:'one', req:true, ch:[['普通', 0], ['大盛り', 150]]};
@@ -438,39 +439,28 @@ const O_HOT = {id:'hot', name:'温度', type:'one', req:true, ch:[['つめたい
 const O_SPICY = {id:'hot2', name:'辛さ', type:'one', req:true, ch:[['あまくち', 0], ['ちゅうから', 0], ['からくち', 0]]};
 const O_TOPSWEET = {id:'ts', name:'トッピング', type:'multi', req:false, ch:[['チョコソース', 50], ['いちご', 100], ['ホイップ', 80]]};
 const O_KIDS = {id:'toy', name:'おもちゃ', type:'one', req:true, ch:[['くるま', 0], ['ぬいぐるみ', 0], ['シール', 0]]};
+/* 見本のメニュー（お店のメニュー表と同じ番号） */
 const DEF_ITEMS = [
-  ['i01', 'カレーライス', 'rice', '定番', 780, 'curry', 'じっくり煮込んだ自家製カレーです。', [O_SPICY, O_RICE], {rank:2, rec:true}],
-  ['i02', 'オムライス', 'rice', '定番', 880, 'omurice', 'ふわふわたまごのオムライス。ケチャップをかけてお届けします。', [O_RICE], {rank:1, rec:true}],
-  ['i03', '親子丼', 'rice', '丼もの', 820, 'oyako', '鶏肉とたまごの、やさしい味の丼です。', [O_RICE]],
-  ['i04', 'チャーハン', 'rice', '定番', 720, 'fried', 'パラパラに炒めた、香ばしいチャーハンです。', [O_RICE]],
-  ['i05', 'おにぎりセット', 'rice', '定番', 450, 'onigiri', 'しゃけ・うめの2個セットです。', []],
-  ['i06', 'しょうゆラーメン', 'noodle', 'ラーメン', 750, 'ramen', 'あっさりしょうゆスープのラーメンです。', [O_NOODLE, O_RAMEN], {rank:3}],
-  ['i07', 'みそラーメン', 'noodle', 'ラーメン', 820, 'miso', 'こくのある、みそスープのラーメンです。', [O_NOODLE, O_RAMEN]],
-  ['i08', 'きつねうどん', 'noodle', 'うどん', 620, 'udon', '甘く煮たおあげをのせた、おうどんです。', [O_NOODLE, O_HOT]],
-  ['i09', 'ミートソース', 'noodle', 'パスタ', 850, 'pasta', 'トマトたっぷりのミートソーススパゲッティです。', [O_NOODLE]],
-  ['i10', '焼きそば', 'noodle', 'パスタ', 680, 'yakisoba', 'ソースが香る、もちもちの焼きそばです。', [O_NOODLE]],
-  ['i11', 'ハンバーグ', 'dish', '定番', 1080, 'hamburg', '肉汁あふれる、ジューシーなハンバーグです。', [O_SAUCE, O_SET], {rec:true}],
-  ['i12', 'からあげ', 'dish', '揚げもの', 580, 'karaage', 'カリッとジューシーな、からあげ5個です。', [], {rec:true}],
-  ['i13', 'エビフライ', 'dish', '揚げもの', 780, 'ebi', 'ぷりぷりのエビフライ3本です。タルタルソース付き。', [O_SET]],
-  ['i14', 'ぎょうざ', 'dish', '定番', 420, 'gyoza', 'パリッと焼き上げた、ぎょうざ6個です。', []],
-  ['i15', 'たまご焼き', 'dish', '定番', 380, 'tamago', 'あまくて、ふわふわのたまご焼きです。', []],
-  ['i16', 'ポテトフライ', 'side', '', 380, 'fries', '揚げたての、ホクホクのポテトです。', [O_SIZE]],
-  ['i17', 'サラダ', 'side', '', 420, 'salad', 'シャキシャキ野菜のサラダです。', [{id:'dr', name:'ドレッシング', type:'one', req:true, ch:[['ごま', 0], ['和風', 0], ['フレンチ', 0]]}]],
-  ['i18', 'みそ汁', 'side', '', 180, 'misosoup', 'おとうふとわかめのお味噌汁です。', []],
-  ['i19', 'コーンスープ', 'side', '', 250, 'corn', 'あまくてクリーミーなコーンスープです。', []],
-  ['i20', 'お子さまランチ', 'kids', '', 680, 'kidslunch', 'ハンバーグ・エビフライ・ケチャップライスのセットです。おもちゃ付き。', [O_KIDS], {rec:true}],
-  ['i21', 'キッズカレー', 'kids', '', 480, 'curry', 'あまくちの、小さなカレーです。', []],
-  ['i22', 'ソフトクリーム', 'sweet', 'アイス', 300, 'soft', 'なめらかなバニラのソフトクリームです。', [O_TOPSWEET], {rank:1}],
-  ['i23', 'プリン', 'sweet', 'ケーキ', 320, 'pudding', 'カラメルたっぷりの、なめらかプリンです。', [O_TOPSWEET]],
-  ['i24', 'いちごパフェ', 'sweet', 'アイス', 580, 'parfait', 'いちごとアイスの、ごちそうパフェです。', [O_TOPSWEET], {rec:true}],
-  ['i25', 'ショートケーキ', 'sweet', 'ケーキ', 450, 'cake', 'いちごがのった、ふわふわのケーキです。', []],
-  ['i26', 'パンケーキ', 'sweet', 'ケーキ', 520, 'pancake', 'バターとメープルシロップのパンケーキです。', [O_TOPSWEET]],
-  ['i27', 'オレンジジュース', 'drink', 'ジュース', 280, 'orange', '果汁100%のオレンジジュースです。', [O_SIZE, O_ICE]],
-  ['i28', 'りんごジュース', 'drink', 'ジュース', 280, 'apple', '果汁100%のりんごジュースです。', [O_SIZE, O_ICE]],
-  ['i29', 'コーラ', 'drink', 'ジュース', 280, 'cola', 'シュワっと冷たいコーラです。', [O_SIZE, O_ICE]],
-  ['i30', 'メロンソーダ', 'drink', 'ジュース', 320, 'melon', 'アイスをのせた、クリームソーダもできます。', [O_SIZE, O_ICE, {id:'cr', name:'アイスのせ', type:'one', req:true, ch:[['なし', 0], ['アイスをのせる', 100]]}], {rank:2}],
-  ['i31', 'お茶', 'drink', 'お茶', 0, 'tea', 'あたたかい緑茶、または冷たい麦茶です。', [{id:'tk', name:'種類', type:'one', req:true, ch:[['緑茶（あたたかい）', 0], ['麦茶（つめたい）', 0]]}]],
-  ['i32', '牛乳', 'drink', 'お茶', 200, 'milk', '冷たい牛乳です。', []]
+  ['n01', 'ハンバーグー定食', 'main', '', 980, 'teihamburg', 'ジューシーなハンバーグに、ごはんとみそ汁が付いた定食です。', [O_RICE, O_SAUCE], {no:'85489', rank:2, rec:true}],
+  ['n02', 'オムライス定食', 'main', '', 880, 'teiomu', 'ふわふわたまごのオムライスに、スープとサラダが付いた定食です。', [O_RICE], {no:'08745', rec:true}],
+  ['n03', '目玉焼き定食', 'main', '', 680, 'teiegg', '目玉焼きとウインナーに、ごはんとみそ汁が付いた定食です。', [O_RICE], {no:'14598'}],
+  ['n04', 'おにぎり', 'main', '', 200, 'onigiri', 'しゃけとうめの、手づくりおにぎりです。', [], {no:'25980'}],
+  ['n05', 'カレーライス', 'main', '', 780, 'curry', 'じっくり煮込んだ、自家製のカレーです。', [O_SPICY, O_RICE], {no:'58249'}],
+  ['n06', 'でかでかお肉', 'main', '', 1500, 'bigmeat', 'みんなで食べられる、大きなお肉です。', [], {no:'95874', rank:1, rec:true}],
+  ['n07', '激うま焼肉定食', 'main', '', 1280, 'teiyaki', '甘辛いたれの焼肉に、ごはんとみそ汁が付いた定食です。', [O_RICE], {no:'47965', rec:true}],
+  ['n08', 'ツナ缶', 'main', '', 300, 'tuna', 'そのまま食べられる、ツナの缶詰です。', [], {no:'44244'}],
+  ['n09', 'ポテト', 'side', '', 380, 'fries', '揚げたての、ホクホクのポテトです。', [O_SIZE], {no:'88098'}],
+  ['n10', 'サラダ', 'side', '', 350, 'salad', 'シャキシャキ野菜のサラダです。', [{id:'dr', name:'ドレッシング', type:'one', req:true, ch:[['ごま', 0], ['和風', 0], ['フレンチ', 0]]}], {no:'46582'}],
+  ['n11', 'かぼちゃスープ', 'side', '', 300, 'pumpkin', 'あまくて、なめらかなかぼちゃのスープです。', [], {no:'96528'}],
+  ['n12', 'バナナ', 'sweet', 'デザート', 150, 'banana', 'あまい、まるごとバナナです。', [], {no:'15980'}],
+  ['n13', 'パンケーキ', 'sweet', 'デザート', 500, 'pancake', 'バターとメープルシロップのパンケーキです。', [O_TOPSWEET], {no:'12457', rank:3, rec:true}],
+  ['n14', 'MIXジュース', 'sweet', 'ドリンク', 300, 'mixjuice', 'いろいろな果物をまぜた、ミックスジュースです。', [O_ICE], {no:'51234', k:'d'}],
+  ['n15', '牛乳', 'sweet', 'ドリンク', 150, 'milkbottle', 'びんに入った、冷たい牛乳です。', [], {no:'21345', k:'d'}],
+  ['n16', 'さわやか茶', 'sweet', 'ドリンク', 150, 'coldtea', 'すっきり飲める、冷たいお茶です。', [O_ICE], {no:'31245', k:'d'}],
+  ['n17', 'ミルク', 'sweet', 'ドリンク', 150, 'milk', 'コップに入った、冷たいミルクです。', [], {no:'41235', k:'d'}],
+  ['n18', 'スプーンとフォーク', 'svc', '', 0, 'spoonfork', 'スプーンとフォークをお持ちします。', [], {no:'15647'}],
+  ['n19', 'ナイフ', 'svc', '', 0, 'knife', 'ナイフをお持ちします。', [], {no:'49490', note:'取扱にご注意ください'}],
+  ['n20', 'お会計', 'svc', '', 0, 'bill', 'お会計の明細を表示します。', [], {no:'12345', action:'bill'}]
 ].map(([id, name, cat, sub, price, art, desc, opts, x], i) => Object.assign({id, name, cat, sub, price, art, desc, opts:opts.map(o => ({id:o.id, name:o.name, type:o.type, req:o.req, ch:o.ch.map(([n, p]) => ({n, p}))})), rank:0, rec:false, soldout:false, sort:i}, x || {}));
 
 /* ===================== 料理の絵（すべて自作SVG） ===================== */
@@ -516,8 +506,49 @@ const FOOD = {
   tea:() => `${F.sh(110, 32)}<path d="M48 40h64l-6 66H54z" fill="#eaf2e4" stroke="#c9d8bf" stroke-width="2"/><path d="M52 52h56l-5 52H57z" fill="#9cc05a"/><path d="M62 30c-4-6 4-10 0-16M80 30c-4-6 4-10 0-16M98 30c-4-6 4-10 0-16" fill="none" stroke="#c9ccd4" stroke-width="3" stroke-linecap="round"/><path d="M58 64h44" stroke="#fff" stroke-width="2" opacity=".5"/>`,
   milk:() => `${F.sh(110, 28)}<path d="M54 22h52l-6 86H60z" fill="#ffffff" stroke="#d6dde6" stroke-width="2"/><path d="M57 34h46l-5.4 72H62.4z" fill="#fbfbfd"/><path d="M57 34c8 6 38 6 46 0" stroke="#e8ecf2" stroke-width="3" fill="none"/><path d="M60 26l4 78" stroke="#eef2f6" stroke-width="3"/>`
 };
-const FOOD_KEYS = Object.keys(FOOD);
+
 const FOOD_NAMES = {curry:'カレー', omurice:'オムライス', oyako:'丼', fried:'チャーハン', onigiri:'おにぎり', ramen:'ラーメン', miso:'みそラーメン', udon:'うどん', pasta:'パスタ', yakisoba:'焼きそば', hamburg:'ハンバーグ', karaage:'からあげ', ebi:'エビフライ', gyoza:'ぎょうざ', tamago:'たまご焼き', fries:'ポテト', salad:'サラダ', misosoup:'みそ汁', corn:'スープ', kidslunch:'お子さまランチ', soft:'ソフトクリーム', pudding:'プリン', parfait:'パフェ', cake:'ケーキ', pancake:'パンケーキ', orange:'オレンジ', apple:'りんご', cola:'コーラ', melon:'メロンソーダ', tea:'お茶', milk:'牛乳'};
+
+/* ---------- 定食・見本メニュー用の絵 ---------- */
+F.tray = main => `${F.sh(112, 76)}<rect x="6" y="40" width="148" height="72" rx="12" fill="#b9733a"/><rect x="10" y="44" width="140" height="64" rx="9" fill="#d8955a"/><path d="M14 52h132" stroke="#e7ad76" stroke-width="2"/>
+  <g transform="translate(20 10) scale(.62)">${main}</g>
+  <g transform="translate(-6 46) scale(.42)">${F.bowl('#2a1a12', '#fffdf6', '#5a3420')}${[[66, 54], [80, 50], [94, 55], [74, 60], [88, 61]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="3" fill="#f2ecd8"/>`).join('')}</g>
+  <g transform="translate(98 48) scale(.4)">${F.bowl('#7a1f1f', '#c98a3f', '#a33a2a')}<rect x="66" y="54" width="10" height="8" rx="1" fill="#fffdf3"/><path d="M84 60c4-4 10-4 14 0" stroke="#2f6a3a" stroke-width="5" stroke-linecap="round" fill="none"/></g>`;
+F.eggs = () => `${F.plate()}<path d="M30 84c0-14 14-20 24-18 10-6 26 0 26 12 6 10-4 18-20 18-18 2-30-2-30-12z" fill="#fff" stroke="#eee" stroke-width="2"/><circle cx="54" cy="80" r="10" fill="#ffc21e"/><circle cx="51" cy="77" r="3" fill="#ffe58a"/>
+  <path d="M78 80c0-12 12-18 22-16 10-4 22 2 22 12 4 10-6 16-20 16-16 2-24-2-24-12z" fill="#fff" stroke="#eee" stroke-width="2"/><circle cx="100" cy="78" r="9" fill="#ffc21e"/><circle cx="97" cy="75" r="3" fill="#ffe58a"/>
+  <rect x="104" y="88" width="30" height="10" rx="5" fill="#c9512e" transform="rotate(-12 119 93)"/><path d="M110 90l3 4M118 88l3 4M126 86l3 4" stroke="#fff" stroke-width="1.6" opacity=".6"/><circle cx="36" cy="96" r="5" fill="#5aa34a"/>`;
+F.yaki = () => `${F.plate()}<path d="M100 66c10-8 30-2 28 12-8 4-20 6-30 0z" fill="#8dd16a"/>${[[48, 70, -14], [66, 64, 8], [58, 84, -4], [80, 78, 12], [92, 90, -8]].map(([x, y, r]) => `<g transform="rotate(${r} ${x} ${y})"><path d="M${x - 16} ${y}c4-8 28-8 32 0 2 6-6 10-16 10s-18-4-16-10z" fill="#7a3418"/><path d="M${x - 12} ${y - 1}c8-4 18-4 24 0" stroke="#b5552a" stroke-width="2" fill="none"/><path d="M${x - 8} ${y + 3}l3-5M${x + 2} ${y + 4}l3-5" stroke="#3a1408" stroke-width="2"/></g>`).join('')}<circle cx="62" cy="62" r="2" fill="#fff"/><circle cx="76" cy="72" r="2" fill="#fff"/><circle cx="88" cy="84" r="2" fill="#fff"/>`;
+Object.assign(FOOD, {
+  teihamburg:() => F.tray(FOOD.hamburg()),
+  teiomu:() => F.tray(FOOD.omurice()),
+  teiegg:() => F.tray(F.eggs()),
+  teiyaki:() => F.tray(F.yaki()),
+  medamayaki:() => F.eggs(),
+  yakiniku:() => F.yaki(),
+  bigmeat:() => `${F.plate(68)}<rect x="14" y="62" width="30" height="12" rx="6" fill="#fff6e6" stroke="#e6d8bd" stroke-width="2" transform="rotate(-18 29 68)"/><circle cx="16" cy="70" r="8" fill="#fff6e6" stroke="#e6d8bd" stroke-width="2"/><circle cx="20" cy="60" r="8" fill="#fff6e6" stroke="#e6d8bd" stroke-width="2"/>
+    <rect x="116" y="74" width="30" height="12" rx="6" fill="#fff6e6" stroke="#e6d8bd" stroke-width="2" transform="rotate(-18 131 80)"/><circle cx="144" cy="74" r="8" fill="#fff6e6" stroke="#e6d8bd" stroke-width="2"/><circle cx="140" cy="84" r="8" fill="#fff6e6" stroke="#e6d8bd" stroke-width="2"/>
+    <path d="M36 70c0-24 24-38 46-38s44 12 44 34c0 20-20 30-44 30S36 88 36 70z" fill="#9b4a1f"/><path d="M44 66c4-18 22-28 40-28s32 8 36 22" stroke="#c46a33" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M58 56c6-6 14-8 22-8" stroke="#e39a5c" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M50 80c10 6 40 8 60-2" stroke="#6e3010" stroke-width="4" fill="none" stroke-linecap="round"/>${F.steam()}`,
+  tuna:() => `${F.sh(108, 46)}<ellipse cx="80" cy="96" rx="46" ry="12" fill="#b9c1cc"/><rect x="34" y="52" width="92" height="44" fill="#d6dde6"/><rect x="34" y="58" width="92" height="30" fill="#2f78c8"/><path d="M34 58h92M34 88h92" stroke="#1d5aa0" stroke-width="2"/>
+    <path d="M58 73c8-8 24-8 34 0-10 8-26 8-34 0z" fill="#ffd23f"/><path d="M92 73l10-7v14z" fill="#ffd23f"/><circle cx="66" cy="72" r="2" fill="#1d5aa0"/><ellipse cx="80" cy="52" rx="46" ry="12" fill="#e6ebf1" stroke="#b9c1cc" stroke-width="2"/><ellipse cx="80" cy="52" rx="36" ry="8" fill="#f2c79a"/><path d="M58 50c8 4 26 4 40-2" stroke="#e0a86a" stroke-width="3" fill="none"/><path d="M114 44l12-10" stroke="#9aa4b0" stroke-width="5" stroke-linecap="round"/>`,
+  pumpkin:() => `${F.bowl('#fff', '#ff9f2e', '#f7f2e2')}<path d="M62 58c6-6 14-6 20 0s14 6 20 0" stroke="#fff4d6" stroke-width="3" fill="none"/>${[[66, 54], [76, 60], [92, 54]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3" ry="2" fill="#3f8a3a"/>`).join('')}<path d="M118 34c0-8 10-12 14-6 6-4 14 2 10 10 4 6-4 14-12 10-8 4-16-4-12-14z" fill="#ff9f2e" stroke="#e07a10" stroke-width="2"/><path d="M128 26l2-8" stroke="#3f8a3a" stroke-width="3" stroke-linecap="round"/>${F.steam()}`,
+  banana:() => `${F.plate()}${[0, 1, 2].map(i => `<path d="M${36 + i * 6} ${64 + i * 6}c10 26 50 30 80 10l4 4c-30 26-82 22-90-12z" fill="${['#ffe14a', '#ffd21e', '#f7c600'][i]}" stroke="#d9a400" stroke-width="2" stroke-linejoin="round"/>`).join('')}<path d="M36 62l-6-8 8 2z" fill="#6a4a1a"/><path d="M118 76l6 2-2 6z" fill="#6a4a1a"/>`,
+  mixjuice:() => F.glass('#ffb43a', '<path d="M55 38h50l-1.6 22H56.6z" fill="#ff7a8a" opacity=".85"/><path d="M57 60h46l-1.8 24H58.8z" fill="#ffd23f" opacity=".8"/><circle cx="102" cy="22" r="10" fill="#ffe14a" stroke="#f0b81e" stroke-width="2"/><path d="M96 14c6-6 12-4 14 0" stroke="#3f8a3a" stroke-width="3" fill="none"/><circle cx="62" cy="20" r="7" fill="#e8302a"/>'),
+  milkbottle:() => `${F.sh(112, 26)}<path d="M64 14h32v14c0 6 10 10 10 22v52c0 4-4 8-8 8H62c-4 0-8-4-8-8V50c0-12 10-16 10-22z" fill="#f4f8ff" stroke="#c9d6e6" stroke-width="2"/><path d="M58 52h44v50c0 3-3 5-6 5H64c-3 0-6-2-6-5z" fill="#fff"/><rect x="62" y="8" width="36" height="10" rx="4" fill="#e8f0fa" stroke="#c9d6e6" stroke-width="2"/><circle cx="80" cy="13" r="4" fill="#4aa0e8"/>
+    <rect x="62" y="64" width="36" height="24" rx="4" fill="#4aa0e8"/><path d="M70 80c3-8 6-8 10-2 4-6 7-6 10 2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M62 30l4 70" stroke="#fff" stroke-width="3" opacity=".7"/>`,
+  coldtea:() => F.glass('#b9d66a', '<path d="M100 10c6 2 8 8 4 12-4 4-10 2-12-2 0-4 2-8 8-10z" fill="#5aa34a"/><path d="M100 10l-4 12" stroke="#3f7a3a" stroke-width="1.5"/>'),
+  spoonfork:() => `<rect x="20" y="28" width="120" height="80" rx="10" fill="#fff" stroke="#e3e7ee" stroke-width="2"/><path d="M20 44h120M20 92h120" stroke="#ffd3a6" stroke-width="4"/>
+    <g transform="rotate(-28 80 68)"><ellipse cx="62" cy="40" rx="11" ry="16" fill="#cfd6df" stroke="#9aa4b0" stroke-width="2"/><rect x="59" y="54" width="6" height="52" rx="3" fill="#b5bec9" stroke="#9aa4b0" stroke-width="1.5"/></g>
+    <g transform="rotate(28 80 68)"><path d="M88 22v20c0 8 6 12 10 12s10-4 10-12V22M94 22v18M102 22v18" stroke="#9aa4b0" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="95" y="52" width="6" height="54" rx="3" fill="#b5bec9" stroke="#9aa4b0" stroke-width="1.5"/></g>`,
+  knife:() => `<rect x="20" y="28" width="120" height="80" rx="10" fill="#fff" stroke="#e3e7ee" stroke-width="2"/><path d="M20 44h120M20 92h120" stroke="#ffd3a6" stroke-width="4"/>
+    <g transform="rotate(-24 80 68)"><path d="M40 62h62c6 0 10 4 6 10l-2 2H40z" fill="#dfe5ec" stroke="#9aa4b0" stroke-width="2"/><path d="M44 66h56" stroke="#fff" stroke-width="2"/><rect x="104" y="62" width="34" height="12" rx="5" fill="#6a4a2a"/><circle cx="114" cy="68" r="2" fill="#d9b88a"/><circle cx="126" cy="68" r="2" fill="#d9b88a"/></g>
+    <path d="M120 14l18 30h-36z" fill="#ffd23f" stroke="#e0a000" stroke-width="2" stroke-linejoin="round"/><path d="M120 24v10M120 38v1" stroke="#5a3a00" stroke-width="3" stroke-linecap="round"/>`,
+  bill:() => `${F.sh(110, 40)}<path d="M50 10h60v94l-7-5-8 5-8-5-7 5-8-5-7 5-8-5-7 5z" fill="#fff" stroke="#dde2ea" stroke-width="2"/><path d="M60 26h40M60 38h30M60 50h40M60 62h24" stroke="#c9ced8" stroke-width="3" stroke-linecap="round"/><path d="M60 78h40" stroke="#2b2b33" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="112" cy="84" r="20" fill="#ffd23f" stroke="#e0a000" stroke-width="3"/><path d="M104 74l8 10 8-10M112 84v12M105 86h14M105 91h14" stroke="#a36a00" stroke-width="3" fill="none" stroke-linecap="round"/>`
+});
+Object.assign(FOOD_NAMES, {teihamburg:'ハンバーグ定食', teiomu:'オムライス定食', teiegg:'目玉焼き定食', teiyaki:'焼肉定食', medamayaki:'目玉焼き', yakiniku:'焼肉', bigmeat:'大きなお肉', tuna:'ツナ缶', pumpkin:'かぼちゃスープ', banana:'バナナ', mixjuice:'ミックスジュース', milkbottle:'牛乳びん', coldtea:'冷たいお茶', spoonfork:'スプーンとフォーク', knife:'ナイフ', bill:'お会計'});
+
+const FOOD_KEYS = Object.keys(FOOD);
 function foodSVG(key){ const f = FOOD[key] || FOOD.curry; return `<svg class="food" viewBox="0 0 160 120">${f()}</svg>`; }
 function itemPic(it){ return it && it.img ? `<img class="food" src="${it.img}" alt="">` : foodSVG(it && it.art); }
 
@@ -636,7 +667,7 @@ async function dbEnsure(s, force){
   } catch(e){ dbErr(e); return null; }
 }
 /* 見本のメニュー（管理画面から読み込んだときだけ） */
-async function dbSample(s){ const b = DB.fs.batch(); DEF_ITEMS.forEach(it => { const x = Object.assign({allergy:[], note:''}, it); delete x.id; b.set(sref(s).collection('items').doc(it.id), x); }); await b.commit(); }
+async function dbSample(s){ const b = DB.fs.batch(); b.set(sref(s), {cats:DEF_STORE.cats}, {merge:true}); DEF_ITEMS.forEach(it => { const x = Object.assign({allergy:[], note:''}, it); delete x.id; b.set(sref(s).collection('items').doc(it.id), x); }); await b.commit(); }
 async function dbAddOrder(s, o){ const id = Date.now().toString(36) + uid(4); o.id = id; await sref(s).collection('orders').doc(id).set(o); return id; }
 
 /* ===================== もう1台とつなぐ（Firebase ＋ 予備の中継サーバー MQTT） =====================
@@ -794,6 +825,7 @@ async function startSession(){
 /* ---------- 商品の詳細とオプション（セットはステップ式） ---------- */
 function itemDlg(id, ui){
   const it = S.items.find(x => x.id === id); if (!it) return;
+  if (it.action === 'bill'){ SFX.tap(); openBill(ui); return; }
   if (it.soldout){ SFX.err(); toast('申し訳ございません。こちらの商品は売り切れです'); return; }
   const groups = it.opts || [], sel = {}; groups.forEach(g => { sel[g.id] = g.type === 'one' && g.req && g.ch.length ? [Math.max(0, g.ch.findIndex(c => !c.p))] : []; });
   let q = 1, step = 0; const isSet = !!it.set && groups.length > 0;
@@ -856,7 +888,7 @@ async function sendOrder(ui, skip){
   if (!ok) return;
   const cats = catsOf();
   try {
-    const items = S.cart.map(l => { const it = S.items.find(x => x.id === l.id); return {id:l.id, name:l.name, unit:lineUnit(l), q:l.q, opts:l.opts, k:it ? catKind(cats, it.cat) : 'f'}; });
+    const items = S.cart.map(l => { const it = S.items.find(x => x.id === l.id); return {id:l.id, name:l.name, unit:lineUnit(l), q:l.q, opts:l.opts, k:it ? (it.k || catKind(cats, it.cat)) : 'f'}; });
     await dbAddOrder(S.store, {table:S.t, session:S.tdoc.session, items, total:cartTotal(), count:cartCount(), at:Date.now(), day:dayKey(), status:'new', from:S.from});
   } catch(e){ dbErr(e); SFX.err(); toast('注文を送信できませんでした。もう一度お試しください', 3500); return; }
   cartClear(); SFX.send(); say('ご注文ありがとうございます');
@@ -881,6 +913,11 @@ function deliverNotice(names){
   clearTimeout(deliverNotice.t); deliverNotice.t = setTimeout(() => n.classList.remove('on'), 7000);
 }
 /* ---------- お会計（なかよしレジ） ---------- */
+function openBill(ui){
+  if (billPending()) return;
+  if (ui === 'tab'){ TV.view = 'bill'; tabDraw(); return; }
+  dialog(`<div class="msheet"><div class="mgrab"></div><h2>${IC.receipt()}お会計の明細</h2>${billDetailHTML('mob')}<button class="btn gray" data-d="x">もどる</button></div>`, () => closeDlg(), 'sheet');
+}
 function billItems(){
   const m = {};
   sessOrders().filter(o => o.status !== 'cancel').forEach(o => o.items.forEach(l => { const nm = l.name + ((l.opts || []).length ? '（' + l.opts.map(x => x.n).join('・') + '）' : ''), k = nm + '|' + l.unit; m[k] = m[k] || {name:nm, price:l.unit, q:0}; m[k].q += l.q; }));
@@ -1017,7 +1054,7 @@ function numDlg(ui){
       if (d.startsWith('m:')){ mode = d.slice(2); v = ''; msg = ''; SFX.tap(); draw(); return; }
       if (d[0] === 'k'){ const k = d.slice(1); SFX.tap(); msg = ''; if (k === 'C') v = ''; else if (k === '←') v = v.slice(0, -1); else if (v.length < 8) v += k; draw(); return; }
       if (d === 'ok'){
-        if (mode === 'menu'){ const it = S.items.find(x => String(x.no || '') === v); if (!it){ SFX.err(); msg = `メニュー番号「${v}」は見つかりません`; draw(); return; } if (!canOrder(ui)) return; closeDlg(); itemDlg(it.id, ui); return; }
+        if (mode === 'menu'){ const it = S.items.find(x => String(x.no || '') === v); if (!it){ SFX.err(); msg = `メニュー番号「${v}」は見つかりません`; draw(); return; } if (it.action === 'bill'){ closeDlg(); openBill(ui); return; } if (!canOrder(ui)) return; closeDlg(); itemDlg(it.id, ui); return; }
         const er = await couponApply(v); if (er){ SFX.err(); msg = er; draw(); return; }
         closeDlg(); SFX.ok(); say('クーポンを、ご利用いただけます'); toast('クーポンを適用しました。お会計のときに値引きされます', 3500);
       }
@@ -1070,6 +1107,9 @@ const EN = {
   '普通':'Regular', '少なめ':'Less', '大盛り':'Large', 'ごはんの量':'Rice amount', 'めんの量':'Noodle amount', 'トッピング':'Toppings', 'ソース':'Sauce', 'サイズ':'Size', '氷':'Ice', '温度':'Temperature', '辛さ':'Spiciness', 'おもちゃ':'Toy', 'ドレッシング':'Dressing', '種類':'Type',
   'あまくち':'Mild', 'ちゅうから':'Medium', 'からくち':'Hot', 'つめたい':'Cold', 'あたたかい':'Hot', 'チャーシュー':'Roast pork', '味付けたまご':'Seasoned egg', 'のり':'Seaweed', 'コーン':'Corn', 'デミグラス':'Demi-glace', '和風おろし':'Japanese style', 'チーズ':'Cheese',
   '単品':'Single', 'ライスセット':'With rice', 'パンセット':'With bread', 'チョコソース':'Chocolate sauce', 'いちご':'Strawberry', 'ホイップ':'Whipped cream', 'くるま':'Car', 'ぬいぐるみ':'Plush toy', 'シール':'Stickers', 'ごま':'Sesame', '和風':'Japanese', 'フレンチ':'French', 'アイスのせ':'Ice cream topping', 'アイスをのせる':'Add ice cream',
+  'ハンバーグー定食':'Hamburg steak set meal', 'オムライス定食':'Omelet rice set meal', '目玉焼き定食':'Fried egg set meal', 'おにぎり':'Rice ball', 'でかでかお肉':'Giant meat', '激うま焼肉定食':'Super tasty grilled meat set meal', 'ツナ缶':'Canned tuna', 'ポテト':'Fries', 'かぼちゃスープ':'Pumpkin soup', 'バナナ':'Banana', 'MIXジュース':'Mixed juice', 'さわやか茶':'Refreshing tea', 'ミルク':'Milk', 'スプーンとフォーク':'Spoon and fork', 'ナイフ':'Knife',
+  'メインフード':'Main dishes', 'サイドメニュー':'Side dishes', 'デザート・ドリンク':'Desserts & drinks', 'サービス':'Service', '取扱にご注意ください':'Please handle with care', 'お会計へ':'To checkout',
+  'ジューシーなハンバーグに、ごはんとみそ汁が付いた定食です。':'Juicy hamburg steak with rice and miso soup.', 'みんなで食べられる、大きなお肉です。':'A big piece of meat to share.', 'お会計の明細を表示します。':'Shows your bill.',
   'えび':'Shrimp', 'かに':'Crab', 'くるみ':'Walnut', '小麦':'Wheat', 'そば':'Buckwheat', '卵':'Egg', '乳':'Milk', '落花生':'Peanut', '大豆':'Soy', '鶏肉':'Chicken', '豚肉':'Pork', '牛肉':'Beef'
 };
 const EN_RX = [
@@ -1088,7 +1128,7 @@ function tr(t){
   return null;
 }
 /* ふりがな（よく使う言葉の読み） */
-const FURI_D = {'食べ放題':'たべほうだい', '食堂':'しょくどう', '子':'こ', '受付':'うけつけ', '人気':'にんき', '飲み放題':'のみほうだい', '消費税':'しょうひぜい', '調理中':'ちょうりちゅう', '受付済み':'うけつけずみ', '全取消':'ぜんとりけし', '準備中':'じゅんびちゅう', '承りました':'うけたまわりました', '切り替わります':'きりかわります', '読み取って':'よみとって', '売り切れ':'うりきれ', '取り消す':'とりけす', '取り皿':'とりざら', '呼び出し':'よびだし', '割り勘':'わりかん', '締め切り':'しめきり', '味付け':'あじつけ', '申し訳':'もうしわけ', '焼き':'やき', '大盛り':'おおもり', '少なめ':'すくなめ',
+const FURI_D = {'目玉焼き':'めだまやき', '定食':'ていしょく', '焼肉':'やきにく', '取扱':'とりあつかい', '注意':'ちゅうい', '缶詰':'かんづめ', '激':'げき', '缶':'かん', '肉':'にく', '食べ放題':'たべほうだい', '食堂':'しょくどう', '子':'こ', '受付':'うけつけ', '人気':'にんき', '飲み放題':'のみほうだい', '消費税':'しょうひぜい', '調理中':'ちょうりちゅう', '受付済み':'うけつけずみ', '全取消':'ぜんとりけし', '準備中':'じゅんびちゅう', '承りました':'うけたまわりました', '切り替わります':'きりかわります', '読み取って':'よみとって', '売り切れ':'うりきれ', '取り消す':'とりけす', '取り皿':'とりざら', '呼び出し':'よびだし', '割り勘':'わりかん', '締め切り':'しめきり', '味付け':'あじつけ', '申し訳':'もうしわけ', '焼き':'やき', '大盛り':'おおもり', '少なめ':'すくなめ',
   '注文':'ちゅうもん', '送信':'そうしん', '会計':'かいけい', '店員':'てんいん', '呼出':'よびだし', '番号':'ばんごう', '入力':'にゅうりょく', '合計':'ごうけい', '税込':'ぜいこみ', '履歴':'りれき', '確認':'かくにん', '料理':'りょうり', '商品':'しょうひん', '取消':'とりけし', '追加':'ついか', '選択':'せんたく', '人数':'にんずう', '大人':'おとな', '来店':'らいてん', '本日':'ほんじつ', '利用':'りよう', '方法':'ほうほう', '画面':'がめん', '表示':'ひょうじ', '準備':'じゅんび', '完了':'かんりょう', '明細':'めいさい', '点数':'てんすう', '金額':'きんがく', '支払':'しはら', '自動':'じどう', '質問':'しつもん', '対応':'たいおう', '協力':'きょうりょく', '時間':'じかん', '終了':'しゅうりょう', '対象':'たいしょう', '放題':'ほうだい', '用件':'ようけん', '一緒':'いっしょ', '少々':'しょうしょう', '閉':'と', '決定':'けってい', '検索':'けんさく', '結果':'けっか', '名前':'なまえ', '管理':'かんり', '設定':'せってい', '人気':'にんき', '一人':'ひとり', '内容':'ないよう', '最初':'さいしょ', '写真':'しゃしん', '右側':'みぎがわ', '変更':'へんこう', '今日':'きょう', '定番':'ていばん', '丼':'どん', '普通':'ふつう', '種類':'しゅるい', '温度':'おんど', '辛':'から', '和風':'わふう', '単品':'たんぴん', '果汁':'かじゅう', '親子':'おやこ', '牛乳':'ぎゅうにゅう', '緑茶':'りょくちゃ', '麦茶':'むぎちゃ', '汁':'しる', '茶':'ちゃ', '小麦':'こむぎ', '卵':'たまご', '乳':'にゅう', '落花生':'らっかせい', '大豆':'だいず', '鶏肉':'とりにく', '豚肉':'ぶたにく', '牛肉':'ぎゅうにく', '氷':'こおり', '水':'みず', '箸':'はし', '味':'あじ', '星':'ほし', '残':'のこ', '量':'りょう', '番':'ばん', '円':'えん', '名':'めい', '分':'ふん', '点':'てん', '位':'い', '様':'さま', '大':'だい', '中':'ちゅう', '小':'しょう', '済':'ず', '待':'ま', '届':'とど', '選':'えら', '押':'お', '書':'か', '見':'み', '来':'き', '過':'す', '行':'おこな', '伝':'つた', '終':'お', '心':'こころ', '使':'つか', '始':'はじ', '探':'さが', '切':'き', '開':'ひら', '数':'かず', '内':'うち', '実':'じつ', '後':'あと', '前':'まえ', '上':'うえ', '下':'した', '何':'なに', '方':'かた', '人':'にん', '品':'ひん', '席':'せき', '店':'みせ', '申':'もう', '協':'きょう', '力':'りょく', '受':'う', '付':'つ', '取':'と', '読':'よ', '消':'け', '入':'い', '出':'だ', '持':'も', '増':'ふ', '減':'へ', '自':'じ', '動':'どう'};
 const FURI_RX = new RegExp(Object.keys(FURI_D).sort((a, b) => b.length - a.length).join('|'), 'g');
 const SKIP = new Set(['SCRIPT', 'STYLE', 'RUBY', 'RT', 'INPUT', 'TEXTAREA', 'svg', 'SVG', 'TITLE']);
@@ -1162,7 +1202,7 @@ function tabDraw(){
 function tabCard(it){
   const free = planCovers(it);
   return `<button class="tcard ${it.soldout ? 'sold' : ''}" data-titem="${it.id}">${it.rank ? `<span class="crown r${it.rank}">${IC.crown()}<b>${it.rank}</b></span>` : ''}${it.rec && !it.rank ? `<span class="recb">${IC.star()}おすすめ</span>` : ''}${it.set ? '<span class="setb2">セット</span>' : ''}
-    <div class="tpic">${itemPic(it)}${it.soldout ? '<span class="soldb">売り切れ</span>' : ''}${free ? '<span class="planb">放題</span>' : ''}${it.no ? `<span class="nob">No.${esc(it.no)}</span>` : ''}</div><div class="tci"><b>${esc(it.name)}</b><span><em>${yen(basePrice(it))}</em><small>（税込）</small></span></div>${(it.opts || []).length ? `<i class="optb">${IC.list()}</i>` : ''}</button>`;
+    <div class="tpic">${itemPic(it)}${it.soldout ? '<span class="soldb">売り切れ</span>' : ''}${free ? '<span class="planb">放題</span>' : ''}${it.no ? `<span class="nob">No.${esc(it.no)}</span>` : ''}</div><div class="tci"><b>${esc(it.name)}</b><span>${it.action === 'bill' ? '<em class="tobill">お会計へ</em>' : `<em>${yen(basePrice(it))}</em><small>（税込）</small>`}</span></div>${(it.opts || []).length ? `<i class="optb">${IC.list()}</i>` : ''}</button>`;
 }
 function tabTop(name){
   const rec = S.items.filter(it => it.rec).slice(0, 6);
@@ -1201,7 +1241,7 @@ document.addEventListener('click', e => {
   const t = e.target;
   const c = t.closest('[data-tcat]'); if (c){ SFX.tap(); TV.cat = c.dataset.tcat; TV.sub = ''; TV.view = 'menu'; tabDraw(); const g = $('#tgrid'); if (g) g.scrollTop = 0; return; }
   const sb = t.closest('[data-tsub]'); if (sb){ SFX.tap(); TV.sub = sb.dataset.tsub; tabDraw(); return; }
-  const it = t.closest('[data-titem]'); if (it){ if (!(S.tdoc && S.tdoc.session)){ SFX.err(); toast('はじめに、ご来店の人数をお選びください'); return; } itemDlg(it.dataset.titem, 'tab'); return; }
+  const it = t.closest('[data-titem]'); if (it){ const x = S.items.find(y => y.id === it.dataset.titem); if (x && x.action === 'bill'){ openBill('tab'); return; } if (!(S.tdoc && S.tdoc.session)){ SFX.err(); toast('はじめに、ご来店の人数をお選びください'); return; } itemDlg(it.dataset.titem, 'tab'); return; }
   const q = t.closest('[data-tq]'); if (q){ const [i, d] = q.dataset.tq.split(':').map(Number); cartQty(i, d); tabDraw(); return; }
   const v = t.closest('[data-tview]'); if (v){ SFX.tap(); TV.view = v.dataset.tview; tabDraw(); return; }
   if (t.closest('[data-tlist]')){ SFX.tap(); TV.list = !TV.list; tabDraw(); return; }
@@ -1223,7 +1263,7 @@ const MV = {search:false, q:'', act:'', sheet:''};
 function startMobile(store, table){ MV.search = false; MV.q = ''; MV.sheet = ''; startOrder(store, table, 'mobile', mobDraw); }
 function mobRow(it){
   return `<button class="mrow ${it.soldout ? 'sold' : ''}" data-mitem="${it.id}"><div class="mpic">${itemPic(it)}${it.soldout ? '<span class="soldb">売り切れ</span>' : ''}${planCovers(it) ? '<span class="planb">放題</span>' : ''}</div>
-    <div class="mri"><b>${it.no ? `<u class="mno">No.${esc(it.no)}</u>` : ''}${esc(it.name)}${it.set ? '<u class="msetb">セット</u>' : ''}</b>${it.desc ? `<small>${esc(it.desc)}</small>` : ''}<span><em>${yen(basePrice(it))}</em><i>（税込）</i>${it.rank ? `<u class="mrank">${IC.crown()}人気${it.rank}位</u>` : ''}</span></div>${it.soldout ? '' : `<i class="madd">${IC.plus()}</i>`}</button>`;
+    <div class="mri"><b>${it.no ? `<u class="mno">No.${esc(it.no)}</u>` : ''}${esc(it.name)}${it.set ? '<u class="msetb">セット</u>' : ''}</b>${it.desc ? `<small>${esc(it.desc)}</small>` : ''}<span>${it.action === 'bill' ? '<em class="tobill">お会計へ</em>' : `<em>${yen(basePrice(it))}</em><i>（税込）</i>`}${it.rank ? `<u class="mrank">${IC.crown()}人気${it.rank}位</u>` : ''}</span></div>${it.soldout ? '' : `<i class="madd">${it.action === 'bill' ? IC.next() : IC.plus()}</i>`}</button>`;
 }
 function mobDraw(){
   if (ROUTE.page !== 'm') return;
@@ -1517,7 +1557,7 @@ setInterval(() => { if (ROUTE.page === 'w'){ const c = $('.wclock'); if (c) c.te
 
 /* ===================== メニュー・設定（管理） ===================== */
 const AV = {tab:'menu', items:[], info:null, np:0};
-const SAMPLE_IDS = new Set(DEF_ITEMS.map(it => it.id));
+const SAMPLE_IDS = new Set(DEF_ITEMS.map(it => it.id).concat(OLD_SAMPLE_IDS));
 const CAT_ICONS = ['star', 'rice', 'noodle', 'bowl', 'drumstick', 'salad', 'kids', 'ice', 'cup', 'fork', 'water', 'sparkle'];
 function startAdmin(store){
   Object.assign(AV, {items:[], info:null});
@@ -1636,7 +1676,7 @@ document.addEventListener('click', async e => {
   const tb = t.closest('[data-atab]'); if (tb){ SFX.tap(); AV.tab = tb.dataset.atab; admDraw(); return; }
   const ed = t.closest('[data-aedit]'); if (ed){ SFX.tap(); itemEdit(ed.dataset.aedit); return; }
   const so = t.closest('[data-asold]'); if (so){ const it = AV.items.find(x => x.id === so.dataset.asold); if (it){ SFX.tap(); dbSaveItem(st, Object.assign({}, it, {soldout:!it.soldout})); } return; }
-  if (t.closest('[data-asample]')){ if (await ask('見本のメニュー（32品）を読み込みますか？', '読み込む', 'やめる', 'あとから編集・削除できます')){ try { await dbSample(st); toast('見本のメニューを読み込みました'); } catch(er){ dbErr(er); } } return; }
+  if (t.closest('[data-asample]')){ if (await ask(`見本のメニュー（${DEF_ITEMS.length}品）を読み込みますか？`, '読み込む', 'やめる', 'カテゴリーも見本の内容（メインフード・サイドメニュー・デザート・ドリンク・サービス）になります。あとから編集・削除できます')){ try { await dbSample(st); toast('見本のメニューを読み込みました'); } catch(er){ dbErr(er); } } return; }
   if (t.closest('[data-aupd]')){ checkUpdate(true); return; }
   if (t.closest('[data-asdel]')){ const l = AV.items.filter(it => SAMPLE_IDS.has(it.id)); if (await ask(`見本のメニュー（${l.length}品）を消しますか？`, '消す', 'やめる', 'ご自分で追加したメニューは残ります')){ const b = DB.fs.batch(); l.forEach(it => b.delete(sref(st).collection('items').doc(it.id))); try { await b.commit(); SFX.ok(); toast('見本のメニューを消しました'); } catch(er){ dbErr(er); } } return; }
   /* プラン */

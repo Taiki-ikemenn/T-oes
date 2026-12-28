@@ -34,7 +34,7 @@ async function dbEnsure(s, force){
   } catch(e){ dbErr(e); return null; }
 }
 /* 見本のメニュー（管理画面から読み込んだときだけ） */
-async function dbSample(s){ const b = DB.fs.batch(); DEF_ITEMS.forEach(it => { const x = Object.assign({allergy:[], note:''}, it); delete x.id; b.set(sref(s).collection('items').doc(it.id), x); }); await b.commit(); }
+async function dbSample(s){ const b = DB.fs.batch(); b.set(sref(s), {cats:DEF_STORE.cats}, {merge:true}); DEF_ITEMS.forEach(it => { const x = Object.assign({allergy:[], note:''}, it); delete x.id; b.set(sref(s).collection('items').doc(it.id), x); }); await b.commit(); }
 async function dbAddOrder(s, o){ const id = Date.now().toString(36) + uid(4); o.id = id; await sref(s).collection('orders').doc(id).set(o); return id; }
 
 /* ===================== もう1台とつなぐ（Firebase ＋ 予備の中継サーバー MQTT） =====================
